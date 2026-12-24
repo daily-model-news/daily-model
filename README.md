@@ -3,7 +3,7 @@
 A personal AI newspaper for the phone. Each morning a Python script collects the
 news and builds one short edition. The app shows it, and keeps it for offline reading.
 
-No AI, database, login or server is involved.
+No AI, database, account or server is involved. A passcode keeps the editions private.
 
 ## Set up
 
@@ -21,7 +21,7 @@ npm install
 |---|---|
 | Build today's edition | `.venv/bin/python -m collector` |
 | Build a past day | `.venv/bin/python -m collector --day 2026-12-23` |
-| Put the app and editions together in `site/` | `.venv/bin/python -m collector.site` |
+| Lock the editions and put the app together in `site/` (asks for your passcode) | `.venv/bin/python -m collector.site` |
 | Open the app at http://localhost:4178 | `python3 -m http.server 4178 --bind 127.0.0.1 --directory site` |
 | Run every check and test | `./check.sh` |
 

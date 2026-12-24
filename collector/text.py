@@ -22,9 +22,12 @@ COMMON_WORDS = frozenset(
 
 def plain_text(markup: str) -> str:
     """Removes HTML tags and extra spaces."""
-    text = BeautifulSoup(markup, "html.parser").get_text(" ")
-    text = re.sub(r"\s+", " ", html.unescape(text)).strip()
-    return re.sub(r"\s+([,.;:!?])", r"\1", text)
+    soup = BeautifulSoup(markup, "html.parser")
+    # Lines and paragraphs need a space between them. Bold words and links don't.
+    for block in soup.find_all(["br", "p", "div", "li", "h1", "h2", "h3", "h4"]):
+        block.insert_after(" ")
+    text = re.sub(r"\s+", " ", html.unescape(soup.get_text())).strip()
+    return text.replace("\u2060", "").replace("(opens in a new window)", "")
 
 
 def paragraphs(markup: str) -> list[str]:
@@ -35,14 +38,14 @@ def paragraphs(markup: str) -> list[str]:
     soup = BeautifulSoup(markup, "html.parser")
     for unwanted in soup(["script", "style", "figure", "iframe", "form", "button"]):
         unwanted.decompose()
-    blocks = soup.find_all(["p", "h2", "h3", "li", "blockquote"])
+    blocks = soup.find_all(["p", "h2", "h3", "h4", "li", "blockquote"])
     # A list item or quote can hold paragraphs of its own. Keep only the innermost block.
     innermost = [block for block in blocks if not block.find(["p", "li"])]
     texts = []
     for block in innermost:
         text = plain_text(str(block))
         if len(text) > 1:
-            texts.append(HEADING_MARK + text if block.name in ("h2", "h3") else text)
+            texts.append(HEADING_MARK + text if block.name in ("h2", "h3", "h4") else text)
     return texts
 
 

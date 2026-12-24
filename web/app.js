@@ -10,10 +10,12 @@
 
 import { icon } from './design/icons.js';
 import { loadArchive, loadEdition } from './editions.js';
+import { LockedError, unlockWith } from './lock.js';
 import { emptyMessage, loadingScreen, sectionName } from './parts.js';
 import { findSaved, isSaved, listSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
 import { pastEditionScreen, todayScreen } from './screens/edition.js';
 import { archiveScreen, savedScreen, sectionScreen, sectionsScreen } from './screens/lists.js';
+import { passcodeScreen } from './screens/passcode.js';
 import { storyScreen } from './screens/story.js';
 import { shortDate, today, weekday } from './text.js';
 
@@ -161,8 +163,11 @@ async function showCurrentRoute() {
   try {
     markup = await drawScreen(route);
   } catch (problem) {
-    console.error(problem);
-    markup = emptyMessage('This page couldn’t load', 'Check your connection, then try again.');
+    if (!(problem instanceof LockedError)) console.error(problem);
+    markup =
+      problem instanceof LockedError
+        ? passcodeScreen()
+        : emptyMessage('This page couldn’t load', 'Check your connection, then try again.');
   }
   // Another tap may have moved on while this screen was loading.
   if (currentRoute !== route) return;
@@ -184,10 +189,53 @@ function revealCurrentSection() {
   if (strip && current) strip.scrollLeft = current.offsetLeft - strip.clientWidth / 3;
 }
 
+/* The passcode */
+
+screenElement.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = /** @type {HTMLFormElement} */ (event.target);
+  const input = /** @type {HTMLInputElement} */ (form.querySelector('input'));
+  const button = /** @type {HTMLButtonElement} */ (form.querySelector('[type="submit"]'));
+  const message = /** @type {HTMLElement} */ (form.querySelector('[role="alert"]'));
+
+  message.textContent = '';
+  if (!input.value.trim()) {
+    message.textContent = 'Enter your passcode.';
+    input.focus();
+    return;
+  }
+  button.disabled = true;
+  button.textContent = 'Opening…';
+  try {
+    if (await unlockWith(input.value)) {
+      await showCurrentRoute();
+      return;
+    }
+    message.textContent = 'That passcode didn’t match. Check it and try again.';
+    input.select();
+  } catch (problem) {
+    console.error(problem);
+    message.textContent = 'Couldn’t reach the news. Check your connection, then try again.';
+  }
+  button.disabled = false;
+  button.textContent = 'Open';
+});
+
+/** @param {HTMLElement} button */
+function togglePasscodeVisibility(button) {
+  const input = /** @type {HTMLInputElement} */ (button.parentElement?.querySelector('input'));
+  const willShow = input.type === 'password';
+  input.type = willShow ? 'text' : 'password';
+  button.textContent = willShow ? 'Hide' : 'Show';
+  input.focus();
+}
+
 /* Taps */
 
 screenElement.addEventListener('click', async (event) => {
   const target = /** @type {Element} */ (event.target);
+  const showButton = /** @type {HTMLElement | null} */ (target.closest('[data-show-passcode]'));
+  if (showButton) return togglePasscodeVisibility(showButton);
   const button = /** @type {HTMLElement | null} */ (target.closest('[data-save]'));
   if (!button) return;
   const { save: id = '', date = '' } = button.dataset;
@@ -225,7 +273,10 @@ screenElement.innerHTML = loadingScreen;
 // The service worker takes over after the first visit's news has loaded. Loading it
 // again lets the worker keep a copy, so the app opens offline from then on.
 navigator.serviceWorker?.addEventListener('controllerchange', () => {
-  loadNews().catch(console.error);
+  loadNews().catch((problem) => {
+    // Before the passcode is entered there is nothing to keep yet.
+    if (!(problem instanceof LockedError)) console.error(problem);
+  });
 });
 navigator.serviceWorker?.register('service-worker.js').catch(console.error);
 await loadSavedStories().catch(console.error); // Without storage, reading still works.

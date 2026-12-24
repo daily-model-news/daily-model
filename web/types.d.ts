@@ -47,6 +47,12 @@ export interface SavedStory {
   story: Story;
 }
 
+/** How to turn the passcode into a key. Written by collector/lock.py. */
+export interface LockSettings {
+  salt: string;
+  rounds: number;
+}
+
 /** Everything a screen needs to draw itself. */
 export interface ScreenContext {
   edition: Edition;

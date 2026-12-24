@@ -11,7 +11,7 @@ import feedparser
 
 from collector.models import Link, Story
 from collector.sections import choose_section
-from collector.settings import FEEDS, NEWS_MAX_AGE_HOURS, STORIES_PER_FEED, Feed
+from collector.settings import FEEDS, NEWS_MAX_AGE_HOURS, SHORTEST_ARTICLE, STORIES_PER_FEED, Feed
 from collector.text import clean_url, paragraphs, plain_text, shorten
 from collector.web import download_or_fail
 
@@ -21,7 +21,6 @@ MENTIONS_AI = re.compile(
     re.I,
 )
 LONGEST_SUMMARY = 600
-SHORTEST_ARTICLE = 1_200
 
 
 def fetch_all_feeds(now: datetime) -> tuple[list[Story], list[str]]:

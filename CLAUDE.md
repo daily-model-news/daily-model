@@ -11,4 +11,5 @@ A one-person AI news app. Simple and reliable beats clever.
 - Build screens only from the components in `web/design/`.
 - One bad source must never stop an edition.
 - Text from the internet goes through `escapeText` and links through `safeUrl` before display.
-- Never commit `data/editions/`, keys or passwords.
+- Never commit `data/editions/`, keys or passwords. Only locked copies may enter `site/`.
+- `collector/lock.py` and `web/lock.js` must always match.

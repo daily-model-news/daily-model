@@ -293,6 +293,70 @@ button {
   font-weight: 550;
 }
 
+/* Passcode form */
+
+.passcode-form {
+  margin: 0 var(--page-margin);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-text);
+}
+
+.passcode-form label {
+  display: block;
+  margin-top: var(--space-6);
+  font-size: var(--text-label);
+  font-weight: 650;
+}
+
+.passcode-form__field {
+  display: flex;
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-secondary);
+}
+
+.passcode-form__field:focus-within {
+  outline: 2px solid var(--color-accent);
+}
+
+.passcode-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: 400 max(16px, var(--text-summary)) var(--font-interface); /* iPhones zoom in below 16px */
+}
+
+.passcode-form button {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: 600 var(--text-summary) var(--font-interface);
+}
+
+.passcode-form [type='submit'] {
+  width: 100%;
+  background: var(--color-accent);
+  color: var(--color-page);
+}
+
+.passcode-form [type='submit']:disabled {
+  opacity: 0.7;
+}
+
+.passcode-form__message {
+  min-height: calc(3 * var(--text-label));
+  margin: var(--space-2) 0;
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
 /* Notice bar */
 
 .notice-bar {

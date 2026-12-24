@@ -3,6 +3,7 @@
  * drawn twice so light and dark can be compared.
  */
 
+import { passcodeScreen } from '../screens/passcode.js';
 import { icon } from './icons.js';
 
 const sourceLine = (text, isSaved = false) => `
@@ -259,6 +260,13 @@ addComponent(
   'End of edition',
   'A clear finish, so you know you’re caught up.',
   editionEnd,
+);
+
+addComponent(
+  'components',
+  'Passcode form',
+  'Shown once on a new phone. Any problem is explained under the field.',
+  passcodeScreen(),
 );
 
 addComponent(

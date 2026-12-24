@@ -4,9 +4,11 @@ version = "0.1.0"
 description = "Collects each day's AI news into an edition for The Daily Model app"
 requires-python = ">=3.11"
 dependencies = [
+  "cryptography",   # locks editions with the passcode
   "beautifulsoup4", # reads TLDR's web pages
   "feedparser",     # reads news feeds, including slightly broken ones
   "imagesize",      # checks a picture's shape without opening it
+  "trafilatura",    # picks the article out of a web page
   "requests",       # downloads pages
 ]
 

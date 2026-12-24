@@ -11,6 +11,7 @@ This follows one edition from the sources to the phone.
 | Read the feeds | `feeds.py` | Reads the other sources, keeping stories from the last 36 hours |
 | Combine | `merge.py` | Joins stories that share a link or most of their headline words |
 | Check links | `links.py` | Opens every link. See below |
+| Bring in articles | `articles.py` | Opens each TLDR link and picks out the full article. See below |
 | Find pictures | `pictures.py` | For big stories only, takes the picture the page offers for sharing. Logos and site banners are skipped |
 | Arrange | `edition.py` | Ranks stories, leaves out those from earlier days, and saves the edition |
 
@@ -28,14 +29,39 @@ A story with no links left is dropped.
 
 ### Full articles
 
-Articles appear in full only when the source puts them in its own feed for readers
-(`shares_full_articles` in `settings.py`). Other pages aren't copied: that breaks whenever
-a site changes, and many publishers don't allow it.
+TLDR stories show the article from the page TLDR links to. The script reads only what a site
+shows everyone. The story keeps just its summary and link when:
+
+- the site's `robots.txt` asks scripts to stay away, or the site blocks them
+- the page says it needs a subscription
+- the page has no article in it, such as a PDF, a video or a page built entirely by JavaScript
+
+Pictures, tables and some code samples inside articles are left out.
+
+Other sources appear in full only when they put whole articles in their own feed
+(`shares_full_articles` in `settings.py`).
 
 ## 2. Building the site (`python -m collector.site`)
 
-Copies the app and editions into `site/`. The app's version is made from its files' contents,
-so phones update whenever any file changes.
+Copies the app into `site/`, and adds a locked copy of every edition. The app's version is made
+from its files' contents, so phones update whenever any file changes.
+
+### The lock
+
+The site is public, so its editions are locked with a passcode (`lock.py`, and `web/lock.js` on
+the phone).
+
+- The readable editions never leave `data/editions/`.
+- The passcode comes from the `DAILY_MODEL_PASSCODE` setting, or the script asks for it. It is never
+  saved in the project.
+- It must have at least 16 characters, because anyone can download the locked files and keep guessing.
+- The phone keeps a key made from the passcode, not the passcode itself.
+- `data/lock.json` isn't secret. Keep it, because replacing it signs the phone out.
+- A forgotten passcode can't be recovered. Build the site again with a new one, then enter it on
+  the phone. Saved stories aren't affected.
+
+What stays visible to anyone: the app's code, the dates of editions, and their file sizes.
+In git, `data/archive.json` also shows each day's lead headline.
 
 ## 3. Reading (`web/`)
 

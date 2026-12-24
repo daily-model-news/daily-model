@@ -28,7 +28,14 @@ REPEAT_CHECK_DAYS = 14
 
 REQUEST_TIMEOUT_SECONDS = 15
 LARGEST_DOWNLOAD_BYTES = 6_000_000
-USER_AGENT = "Mozilla/5.0 (compatible; DailyModelReader/1.0; personal news reader)"
+USER_AGENT_NAME = "DailyModelReader"
+USER_AGENT = f"Mozilla/5.0 (compatible; {USER_AGENT_NAME}/1.0; personal news reader)"
+
+# Anything with fewer characters is a teaser rather than a full article.
+SHORTEST_ARTICLE = 1_200
+
+# TLDR links here to a page about a paper, not to the paper itself.
+SITES_WITHOUT_ARTICLES = {"arxiv.org"}
 
 
 @dataclass(frozen=True)
