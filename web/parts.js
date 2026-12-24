@@ -50,7 +50,7 @@ const labelAbove = (text) => (text ? `<p class="story-label">${escapeText(text)}
 /** @param {Story} story @param {string} className @param {'eager' | 'lazy'} [loading] */
 export const pictureOf = (story, className, loading = 'lazy') =>
   story.picture
-    ? `<img class="${className}" src="${safeUrl(story.picture.url)}" alt="" loading="${loading}"
+    ? `<img class="${className}" src="${safeUrl(story.picture.url)}" alt="" loading="${loading}" decoding="async"
         width="${Number(story.picture.width)}" height="${Number(story.picture.height)}" referrerpolicy="no-referrer">`
     : '';
 
@@ -151,6 +151,7 @@ export const emptyMessage = (title, advice, iconName = 'today') => `
     <p class="summary">${escapeText(advice)}</p>
   </div>`;
 
+/** Holds a screen's place while its news loads. */
 export const loadingScreen = `
   <div class="lead-story" role="status" aria-label="Loading">
     <div class="wide-picture"></div>

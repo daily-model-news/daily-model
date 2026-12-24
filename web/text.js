@@ -1,4 +1,8 @@
-/* Makes news text safe to show, and formats dates. */
+/* Small helpers: makes news text safe to show, formats dates, and waits. */
+
+/** @param {number} milliseconds @returns {Promise<void>} */
+export const pause = (milliseconds) =>
+  new Promise((resolve) => setTimeout(resolve, Math.max(0, milliseconds)));
 
 /** Turns text into harmless characters, so nothing in a story can act as code. */
 export const escapeText = (/** @type {string} */ text) =>

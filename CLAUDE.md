@@ -25,6 +25,7 @@ news sites → collector/ → data/editions/*.json → data/locked/*.locked → 
 | The passcode lock | `collector/lock.py` and `web/lock.js`, which must match; `collector/vault.py` |
 | Which screen shows | `web/routes.js`, then `web/draw-screen.js`; `web/app.js` puts it on display |
 | Following | `web/interests.js`, `web/matching.js`, `web/following-feed.js`, `web/screens/following.js` |
+| The opening screen | `web/index.html` and `web/opening.js` |
 | Movement between screens | `web/movement.js` and `web/design/movement.css` |
 | A screen | `web/screens/` |
 | Shared pieces of a screen | `web/parts.js` |

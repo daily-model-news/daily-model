@@ -87,6 +87,15 @@
   animation-name: fade-in;
 }
 
+/* Settle: the news fades in over the placeholder, which stays until it is covered. */
+[data-movement='settle']::view-transition-old(screen) {
+  animation: none;
+}
+
+[data-movement='settle']::view-transition-new(screen) {
+  animation-name: fade-in;
+}
+
 @keyframes slide-in {
   from {
     transform: translateX(100%);
@@ -182,7 +191,42 @@
   }
 }
 
-/* Pictures fade in as they arrive. */
-img {
+/* Pictures fade in the first time they arrive. */
+.just-arrived {
   animation: fade-in var(--motion-screen);
+}
+
+/* Opening: the logo's full stop breathes while the news gets ready, then the logo gives way. */
+
+.opening__dot {
+  animation: breathe 900ms ease-in-out infinite alternate;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.opening,
+.opening__logo {
+  transition:
+    opacity var(--motion-screen),
+    transform var(--motion-screen);
+}
+
+.opening--leaving {
+  opacity: 0;
+}
+
+.opening--leaving .opening__logo {
+  transform: scale(1.15);
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening__dot {
+    animation: none;
+  }
 }

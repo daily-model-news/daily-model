@@ -12,14 +12,15 @@ import {
   toggleInterest,
 } from './interests.js';
 import { LockedError } from './lock.js';
-import { moveTo, movementBetween, scrollBehavior } from './movement.js';
-import { emptyMessage, loadingScreen } from './parts.js';
-import { readRoute } from './routes.js';
+import { moveTo, movementBetween, scrollBehavior, whenStill } from './movement.js';
+import { finishOpening, firstPicture } from './opening.js';
+import { emptyMessage, loadingScreen, topBar } from './parts.js';
+import { labelFor, readRoute } from './routes.js';
 import { findSaved, isSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
 import { olderDay } from './screens/edition.js';
 import { followedStories, olderStories, submitKeyword } from './screens/following.js';
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
-import { today, weekday } from './text.js';
+import { pause, today, weekday } from './text.js';
 
 /** @typedef {import('./types').ScreenContext} ScreenContext */
 
@@ -29,7 +30,7 @@ const tabsElement = /** @type {HTMLElement} */ (document.getElementById('tabs'))
 // The second morning run finishes by now, so an older edition is truly late.
 const editionIsLateAfterHour = 11;
 const checkAgainAfterMinutes = 10;
-const showLoadingAfter = 300; // milliseconds
+const startMovingWithin = 50; // milliseconds, too short to notice
 
 /** @type {ScreenContext | null} */
 let context = null;
@@ -86,6 +87,7 @@ async function refreshNews() {
     if (!(problem instanceof LockedError)) return; // Keep showing what we have.
     context = null; // The passcode has changed, so ask for the new one.
   }
+  await whenStill();
   // Redrawing a story would interrupt reading, so only lists are refreshed.
   if (currentRoute.startsWith('story-')) return;
   if (JSON.stringify(context) === JSON.stringify(previous)) return;
@@ -133,32 +135,40 @@ async function showCurrentRoute() {
   if (!route.startsWith('story-')) listRoute = route;
   drawTabs();
 
-  // A screen that takes a while shows that it is on its way.
-  let isDrawn = false;
-  const slowly = setTimeout(() => {
-    if (currentRoute !== route || shownRoute === '' || shownRoute === route) return;
-    moveTo(movement, () => {
-      if (!isDrawn) showScreen(route, loadingScreen, true);
-    });
-  }, showLoadingAfter);
-
-  let markup = '';
-  try {
-    markup = await drawScreen(route, listRoute, getContext);
-  } catch (problem) {
-    if (!(problem instanceof LockedError)) console.error(problem);
-    markup =
-      problem instanceof LockedError
-        ? passcodeScreen()
-        : emptyMessage('This page couldn’t load', 'Check your connection, then try again.');
+  // The movement starts at once. If the news isn't ready, it moves to a placeholder.
+  const drawing = drawOrExplain(route);
+  const isReady = await Promise.race([drawing.then(() => true), pause(startMovingWithin)]);
+  const isNewScreen = route !== shownRoute && shownRoute !== '';
+  if (!isReady && isNewScreen && currentRoute === route) {
+    await moveTo(movement, () => showScreen(route, placeholderFor(route), true));
   }
-  isDrawn = true;
-  clearTimeout(slowly);
+
+  const markup = await drawing;
+  // The news never arrives in the middle of a movement.
+  if (!isReady) await whenStill();
   // Another tap may have moved on while this screen was loading.
   if (currentRoute !== route) return;
-  // Redrawing the same screen, such as when news arrives, isn't going anywhere.
-  await moveTo(route === shownRoute ? 'none' : movement, () => showScreen(route, markup));
-  prepareOlderDay();
+  await moveTo(route === shownRoute ? 'settle' : movement, () => showScreen(route, markup));
+  whenStill().then(prepareOlderDay);
+}
+
+/** The screen's markup, or a message when it can't be drawn. @param {string} route */
+async function drawOrExplain(route) {
+  try {
+    return await drawScreen(route, listRoute, getContext);
+  } catch (problem) {
+    if (problem instanceof LockedError) return passcodeScreen();
+    console.error(problem);
+    return emptyMessage('This page couldn’t load', 'Check your connection, then try again.');
+  }
+}
+
+/** Shows the way back at once, since the reader may change their mind. @param {string} route */
+function placeholderFor(route) {
+  const { kind } = readRoute(route);
+  if (kind === 'story') return topBar(listRoute, labelFor(listRoute)) + loadingScreen;
+  if (kind === 'edition') return topBar('archive', labelFor('archive')) + loadingScreen;
+  return loadingScreen;
 }
 
 /** @param {string} route @param {string} markup @param {boolean} [isLoading] */
@@ -224,6 +234,7 @@ async function showOlderStories() {
   const route = shownRoute;
   const { id } = readRoute(route);
   const { found, olderThan } = await openOlder(context.archive, id);
+  await whenStill();
   if (!foot.isConnected) return; // The reader has moved on.
   const showsInterest = route === 'following' && listInterests().length > 1;
   foot.outerHTML =
@@ -288,6 +299,19 @@ tabsElement.addEventListener('click', (event) => {
   }
 });
 
+// A picture fades in the first time only, so coming back to a screen doesn't flicker.
+/** @type {Set<string>} */
+const seenPictures = new Set();
+screenElement.addEventListener(
+  'load',
+  (event) => {
+    if (!(event.target instanceof HTMLImageElement)) return;
+    event.target.classList.toggle('just-arrived', !seenPictures.has(event.target.src));
+    seenPictures.add(event.target.src);
+  },
+  true,
+);
+
 // A picture that won't load is removed, leaving no gap.
 screenElement.addEventListener(
   'error',
@@ -322,4 +346,5 @@ await loadInterests().catch(console.error);
 await loadSavedNews();
 const openedFromCopy = context !== null;
 await showCurrentRoute();
-if (openedFromCopy) await refreshNews();
+const newerNews = openedFromCopy ? refreshNews() : Promise.resolve();
+await finishOpening(newerNews.then(() => firstPicture(screenElement)));

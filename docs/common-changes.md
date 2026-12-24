@@ -31,6 +31,10 @@ Open `web/design/index.html` through a local server to see every component.
 **Change the front page.** `frontPage` in `web/screens/edition.js` decides how many stories are large, small or
 swiped. The movement between screens is in `web/movement.js` and `web/design/movement.css`.
 
+**Change the logo.** Edit `web/images/app-icon.svg`, save it again as the two PNG sizes beside it, and copy
+its shapes into the opening screen in `web/index.html`. Phones show a new icon only after the app is
+added to the home screen again.
+
 **Change the passcode.**
 
 1. Run `git pull`, then `.venv/bin/python -m collector.vault unlock` with the old passcode.

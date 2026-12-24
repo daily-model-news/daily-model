@@ -4,7 +4,8 @@
  *   forward   deeper in, such as opening a story: the new screen slides in from the right
  *   back      out again: the screen slides away to the right
  *   next, previous   sideways between tabs, sections or days: a short glide that way
- *   appear    the first screen, or one with no place of its own: a soft fade
+ *   appear    a screen with no place of its own: a soft fade
+ *   settle    the same screen with its news filled in: only what changed is noticeable
  *
  * The movements themselves are in design/movement.css. Phones that can't animate
  * between screens, or that have Reduce Motion on, simply show the new one.
@@ -54,13 +55,21 @@ const prefersLessMovement = () => matchMedia('(prefers-reduced-motion: reduce)')
 /** "smooth", unless the reader prefers less movement. @returns {ScrollBehavior} */
 export const scrollBehavior = () => (prefersLessMovement() ? 'auto' : 'smooth');
 
+// Changing the page during a movement makes it stutter, so other work waits for this.
+let movementEnd = Promise.resolve();
+export const whenStill = () => movementEnd;
+
+/** The logo covers the first screen, so nothing needs to move behind it. */
+const isOpening = () => document.getElementById('opening') !== null;
+
 /**
  * Swaps the screen, with movement where the phone allows it.
  * @param {string} movement
  * @param {() => void} swap
  */
 export async function moveTo(movement, swap) {
-  if (!document.startViewTransition || prefersLessMovement() || movement === 'none') {
+  const isStill = movement === 'none' || prefersLessMovement() || isOpening();
+  if (isStill || !document.startViewTransition) {
     swap();
     return;
   }
@@ -68,6 +77,9 @@ export async function moveTo(movement, swap) {
   const transition = document.startViewTransition(swap);
   // A quick second tap cuts the first movement short, which is fine.
   transition.ready.catch(() => {});
-  transition.finished.catch(() => {});
+  movementEnd = transition.finished.then(
+    () => {},
+    () => {},
+  );
   await transition.updateCallbackDone;
 }
