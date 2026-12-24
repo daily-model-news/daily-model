@@ -1,6 +1,5 @@
 """Locking the site, so nothing readable is ever published."""
 
-import json
 from datetime import date
 from pathlib import Path
 
@@ -11,6 +10,7 @@ from collector.edition import arrange_edition, save_edition
 from collector.lock import PASSCODE_SETTING, PasscodeError, lock, make_key, read_passcode, unlock
 from collector.models import Link, Story
 from collector.site import build_site
+from collector.vault import change_passcode, lock_editions, unlock_editions
 
 PASSCODE = "example words for tests only"
 SALT = b"0123456789abcdef"
@@ -49,28 +49,64 @@ def test_short_passcodes_are_refused(monkeypatch: pytest.MonkeyPatch) -> None:
             read_passcode()
 
 
-def test_the_site_holds_no_readable_news(tmp_path: Path) -> None:
-    data, site = tmp_path / "data", tmp_path / "site"
+def make_data(folder: Path) -> None:
     stories = [
         Story(f"Secretheadline {number}", [Link("News", f"https://news.com/{number}")])
         for number in range(6)
     ]
-    save_edition(arrange_edition(date(2026, 1, 5), stories, set(), []), data)
-    build_site(PASSCODE, data, site)
+    save_edition(arrange_edition(date(2026, 1, 5), stories, set(), []), folder)
+
+
+def test_the_site_holds_no_readable_news(tmp_path: Path) -> None:
+    data, site = tmp_path / "data", tmp_path / "site"
+    make_data(data)
+    lock_editions(PASSCODE, data)
+    build_site(data, site)
 
     files = [path for path in site.rglob("*") if path.is_file()]
     assert not any(b"Secretheadline" in path.read_bytes() for path in files)
-    assert sorted(
-        path.relative_to(site / "data").as_posix()
-        for path in files
-        if "data" in path.parts[len(site.parts) :]
-    ) == [
+    news = [path for path in (site / "data").rglob("*") if path.is_file()]
+    assert sorted(path.name for path in news) == [
+        "2026-01-05.locked",
         "archive.locked",
-        "editions/2026-01-05.locked",
         "lock.json",
     ]
 
-    settings = (data / "lock.json").read_text()
-    build_site(PASSCODE, data, site)
-    assert (data / "lock.json").read_text() == settings, "a new salt would sign the phone out"
-    assert set(json.loads(settings)) == {"salt", "rounds"}
+
+def test_a_fresh_computer_can_restore_every_edition(tmp_path: Path) -> None:
+    make_data(tmp_path)
+    edition, archive = tmp_path / "editions" / "2026-01-05.json", tmp_path / "archive.json"
+    originals = edition.read_bytes(), archive.read_bytes()
+    lock_editions(PASSCODE, tmp_path)
+    edition.unlink()
+    archive.unlink()
+
+    with pytest.raises(PasscodeError, match="unlock command first"):
+        lock_editions(PASSCODE, tmp_path)
+    unlock_editions(PASSCODE, tmp_path)
+    assert (edition.read_bytes(), archive.read_bytes()) == originals
+
+
+def test_only_changed_files_are_locked_again(tmp_path: Path) -> None:
+    make_data(tmp_path)
+    assert lock_editions(PASSCODE, tmp_path) == 2
+    assert lock_editions(PASSCODE, tmp_path) == 0
+
+
+def test_a_mistyped_passcode_changes_nothing(tmp_path: Path) -> None:
+    make_data(tmp_path)
+    lock_editions(PASSCODE, tmp_path)
+    before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+    for action in (lock_editions, unlock_editions):
+        with pytest.raises(PasscodeError, match="doesn't match"):
+            action("a different set of words", tmp_path)
+    assert before == {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+
+
+def test_the_passcode_can_be_changed_without_a_new_salt(tmp_path: Path) -> None:
+    make_data(tmp_path)
+    lock_editions(PASSCODE, tmp_path)
+    salt = (tmp_path / "locked" / "lock.json").read_bytes()
+    change_passcode("a different set of words", tmp_path)
+    assert unlock_editions("a different set of words", tmp_path) == 2
+    assert (tmp_path / "locked" / "lock.json").read_bytes() == salt

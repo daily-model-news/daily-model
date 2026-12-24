@@ -77,6 +77,16 @@ def recently_printed_ids(data_folder: Path, today: date) -> set[str]:
     return printed
 
 
+def is_poorer_than_saved(edition: Edition, data_folder: Path) -> bool:
+    """True when today's saved edition has more from TLDR, which was probably down this time."""
+    path = edition_path(data_folder, edition.date)
+    if not path.exists():
+        return False
+    saved = json.loads(path.read_text())["stories"]
+    count_saved = sum(story["is_from_tldr"] for story in saved)
+    return count_saved > sum(story.is_from_tldr for story in edition.stories)
+
+
 def edition_path(data_folder: Path, day: date) -> Path:
     return data_folder / "editions" / f"{day.isoformat()}.json"
 

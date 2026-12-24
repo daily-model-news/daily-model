@@ -9,6 +9,7 @@ import base64
 import gzip
 import json
 import os
+import sys
 import unicodedata
 from getpass import getpass
 from pathlib import Path
@@ -35,12 +36,27 @@ class PasscodeError(Exception):
 
 def read_passcode() -> str:
     """Uses the secret setting if there is one. Otherwise asks, without showing the typing."""
-    passcode = os.environ.get(PASSCODE_SETTING)
-    if passcode is None:
-        try:
-            passcode = getpass("Choose or enter your passcode (nothing shows as you type): ")
-        except EOFError as problem:
-            raise PasscodeError(f"No passcode. Set {PASSCODE_SETTING}.") from problem
+    passcode = os.environ.get(PASSCODE_SETTING, "")
+    if not passcode:
+        passcode = ask("Your passcode (nothing shows as you type): ")
+    return check_length(passcode)
+
+
+def read_new_passcode() -> str:
+    """Asks twice, because a hidden typing mistake would lock the reader out."""
+    passcode = check_length(ask("New passcode (nothing shows as you type): "))
+    if tidy(ask("The same passcode again: ")) != tidy(passcode):
+        raise PasscodeError("Those didn't match, so nothing was changed.")
+    return passcode
+
+
+def ask(question: str) -> str:
+    if not sys.stdin.isatty():
+        raise PasscodeError(f"No passcode was given. Add it as a secret named {PASSCODE_SETTING}.")
+    return getpass(question)
+
+
+def check_length(passcode: str) -> str:
     if len(tidy(passcode)) < SHORTEST_PASSCODE:
         raise PasscodeError(
             f"Use at least {SHORTEST_PASSCODE} characters. Four or five random words work well."

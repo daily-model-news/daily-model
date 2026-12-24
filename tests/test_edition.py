@@ -8,6 +8,7 @@ import pytest
 from collector.edition import (
     EditionTooSmallError,
     arrange_edition,
+    is_poorer_than_saved,
     list_archive,
     recently_printed_ids,
     save_edition,
@@ -102,3 +103,12 @@ def test_every_source_is_heard_before_any_source_repeats() -> None:
         item.place_in_feed = 1
     edition = arrange_edition(MONDAY, [*second_helping, *many(5, "quiet-source")], set(), [])
     assert all(item.headline.startswith("quiet") for item in edition.stories[:5])
+
+
+def test_a_rerun_without_tldr_does_not_replace_a_fuller_edition(tmp_path: Path) -> None:
+    full = arrange_edition(MONDAY, [*many(5), story("tldr", True)], set(), [])
+    without_tldr = arrange_edition(MONDAY, many(9), set(), ["TLDR AI"])
+    assert not is_poorer_than_saved(full, tmp_path)
+    save_edition(full, tmp_path)
+    assert is_poorer_than_saved(without_tldr, tmp_path)
+    assert not is_poorer_than_saved(full, tmp_path)

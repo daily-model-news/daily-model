@@ -3,6 +3,8 @@
 A personal AI newspaper for the phone. Each morning a Python script collects the
 news and builds one short edition. The app shows it, and keeps it for offline reading.
 
+GitHub runs it three times a day and hosts the app.
+
 No AI, database, account or server is involved. A passcode keeps the editions private.
 
 ## Set up
@@ -21,7 +23,9 @@ npm install
 |---|---|
 | Build today's edition | `.venv/bin/python -m collector` |
 | Build a past day | `.venv/bin/python -m collector --day 2026-12-23` |
-| Lock the editions and put the app together in `site/` (asks for your passcode) | `.venv/bin/python -m collector.site` |
+| Lock new editions | `.venv/bin/python -m collector.vault lock` |
+| Get the newest editions from GitHub | `git pull`, then `.venv/bin/python -m collector.vault unlock` |
+| Put the app and locked editions together in `site/` | `.venv/bin/python -m collector.site` |
 | Open the app at http://localhost:4178 | `python3 -m http.server 4178 --bind 127.0.0.1 --directory site` |
 | Run every check and test | `./check.sh` |
 
@@ -32,8 +36,9 @@ npm install
 | `collector/` | The Python script. Start with `__main__.py`, which lists the steps |
 | `web/` | The app. Start with `app.js` |
 | `web/design/` | The design system: colors, type, spacing and components |
-| `data/` | The editions, plus `archive.json`, which lists them |
+| `data/locked/` | The locked editions, which are the only copies shared |
+| `.github/workflows/daily.yml` | The job GitHub runs each day |
 | `tests/` | Tests for the collector |
 | `docs/` | [How it works](docs/how-it-works.md) and [common changes](docs/common-changes.md) |
 
-Editions stay out of git because they contain other publishers' writing.
+Readable editions stay out of git because they contain other publishers' writing.

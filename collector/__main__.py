@@ -24,6 +24,7 @@ from collector.big_stories import mark_big_stories
 from collector.edition import (
     EditionTooSmallError,
     arrange_edition,
+    is_poorer_than_saved,
     recently_printed_ids,
     save_edition,
 )
@@ -74,6 +75,9 @@ def build_edition(now: datetime) -> int:
         print(f"Not saved, so the last edition stays up: {problem}")
         return 1
 
+    if is_poorer_than_saved(edition, DATA_FOLDER):
+        print("Kept today's earlier edition, which has more stories from TLDR")
+        return 0
     path = save_edition(edition, DATA_FOLDER)
     from_tldr = sum(story.is_from_tldr for story in edition.stories)
     print(f"Saved {len(edition.stories)} stories ({from_tldr} from TLDR) to {path}")

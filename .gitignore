@@ -1,7 +1,9 @@
 .venv/
 node_modules/
 site/
+# Readable editions stay on this computer. Only data/locked/ is shared.
 data/editions/
+data/archive.json
 *.egg-info/
 __pycache__/
 .mypy_cache/
