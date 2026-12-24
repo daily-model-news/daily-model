@@ -5,6 +5,7 @@ import test from 'node:test';
 
 import { movementBetween } from '../../web/movement.js';
 import { labelFor, readRoute } from '../../web/routes.js';
+import { pastEditionScreen } from '../../web/screens/edition.js';
 import { storyScreen } from '../../web/screens/story.js';
 
 test('reads each kind of address', () => {
@@ -50,4 +51,24 @@ test('each tap moves in the direction it leads', () => {
   assert.equal(movementBetween('section-research', 'section-launches'), 'previous');
   assert.equal(movementBetween('saved', 'today'), 'previous');
   assert.equal(movementBetween('edition-2026-01-05', 'archive'), 'back');
+  assert.equal(movementBetween('today', 'edition-2026-01-05'), 'previous');
+  assert.equal(movementBetween('edition-2026-01-04', 'edition-2026-01-05'), 'next');
+  assert.equal(movementBetween('edition-2026-01-05', 'today'), 'next');
+});
+
+test('arrows lead to the days on either side, skipping days without an edition', () => {
+  const archive = ['2026-01-07', '2026-01-05', '2026-01-02'].map((date) => ({
+    date,
+    story_count: 1,
+    lead_headline: '',
+  }));
+  /** @param {string} date */
+  const arrowsOn = (date) =>
+    [
+      ...pastEditionScreen({ date, stories: [], lead_id: '' }, archive).matchAll(
+        /masthead__arrow" href="#([^"]+)"/g,
+      ),
+    ].map((match) => match[1]);
+  assert.deepEqual(arrowsOn('2026-01-05'), ['edition-2026-01-02', 'today']);
+  assert.deepEqual(arrowsOn('2026-01-02'), ['edition-2026-01-05']);
 });

@@ -78,7 +78,7 @@ export function savedScreen() {
 
 /** @param {ScreenContext} context */
 export const archiveScreen = ({ archive }) =>
-  topBar('sections', 'Sections') +
+  topBar('today', 'Today') +
   screenTitle('Past editions') +
   rowList(
     archive.map((entry) => ({

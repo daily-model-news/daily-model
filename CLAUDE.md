@@ -24,6 +24,7 @@ news sites → collector/ → data/editions/*.json → data/locked/*.locked → 
 | Opening web pages safely | `collector/web.py`, `collector/links.py`, `collector/pictures.py` |
 | The passcode lock | `collector/lock.py` and `web/lock.js`, which must match; `collector/vault.py` |
 | Which screen shows | `web/routes.js`, then `web/app.js` |
+| Movement between screens | `web/movement.js` and `web/design/movement.css` |
 | A screen | `web/screens/` |
 | Shared pieces of a screen | `web/parts.js` |
 | Colors, type, spacing, components | `web/design/` |

@@ -1,5 +1,6 @@
 /* Today's front page. Past editions use the same layout, with a back bar on top. */
 
+import { icon } from '../design/icons.js';
 import {
   groupHeading,
   leadStory,
@@ -10,21 +11,22 @@ import {
   topBar,
   wideStory,
 } from '../parts.js';
-import { escapeText, longDate } from '../text.js';
+import { escapeText, longDate, shortDate } from '../text.js';
 
 /** @typedef {import('../types').Edition} Edition */
 /** @typedef {import('../types').Story} Story */
+/** @typedef {import('../types').ArchiveEntry} ArchiveEntry */
 
 const wideTopStories = 2; // below the lead story
 const smallTopStories = 4;
 const fewestToSwipe = 3;
 
 /** @param {import('../types').ScreenContext} context */
-export function todayScreen({ edition, notice }) {
+export function todayScreen({ edition, archive, notice }) {
   const filledSections = edition.stories.map((story) => story.section);
   return `
     ${notice ? `<p class="notice-bar" role="status">${escapeText(notice)}</p>` : ''}
-    ${masthead(edition.date)}
+    ${masthead(edition.date, archive)}
     ${sectionStrip('today', filledSections)}
     ${frontPage(edition, true)}
     <footer class="edition-end">
@@ -34,19 +36,37 @@ export function todayScreen({ edition, notice }) {
     </footer>`;
 }
 
-/** @param {Edition} edition */
-export const pastEditionScreen = (edition) => `
+/** @param {Edition} edition @param {ArchiveEntry[]} archive */
+export const pastEditionScreen = (edition, archive) => `
   ${topBar('archive', 'Past editions')}
-  ${masthead(edition.date)}
+  ${masthead(edition.date, archive)}
   ${frontPage(edition, false)}
   <footer class="edition-end"><p>End of this edition</p></footer>`;
 
-/** @param {string} date */
-const masthead = (date) => `
+/** The name and date, between arrows to the days on either side. @param {string} date @param {ArchiveEntry[]} archive */
+const masthead = (date, archive) => `
   <header class="masthead">
-    <h1 class="masthead__name" tabindex="-1">The Daily Model</h1>
-    <p class="masthead__date">${longDate(date)}</p>
+    ${dayArrow(olderDay(date, archive), 'back', 'Earlier')}
+    <div>
+      <h1 class="masthead__name" tabindex="-1">The Daily Model</h1>
+      <p class="masthead__date">${longDate(date)}</p>
+    </div>
+    ${dayArrow(newerDay(date, archive), 'forward', 'Later', archive[0]?.date)}
   </header>`;
+
+/** The archive lists the newest day first. @param {string} date @param {ArchiveEntry[]} archive */
+export const olderDay = (date, archive) => archive.find((entry) => entry.date < date)?.date;
+
+/** @param {string} date @param {ArchiveEntry[]} archive */
+const newerDay = (date, archive) => archive.findLast((entry) => entry.date > date)?.date;
+
+/** The newest day is always Today. @param {string | undefined} date @param {string} iconName @param {string} label @param {string} [newest] */
+function dayArrow(date, iconName, label, newest) {
+  if (!date) return '<span></span>'; // keeps the name centered
+  const route = date === newest ? 'today' : `edition-${date}`;
+  return `<a class="masthead__arrow" href="#${escapeText(route)}"
+    aria-label="${label}: ${shortDate(date)}">${icon(iconName)}</a>`;
+}
 
 /**
  * Pictures lead and words follow: the lead story, more top stories, then a group for each

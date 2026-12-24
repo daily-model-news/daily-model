@@ -8,17 +8,26 @@ import { loadLockedFile } from './lock.js';
 /** @type {Map<string, Edition>} */
 const loadedEditions = new Map();
 
-/** @returns {Promise<ArchiveEntry[]>} newest first */
-export const loadArchive = () => loadLockedFile('archive.locked');
-
 /**
- * @param {string} date
- * @param {boolean} [checkForChanges] fetch again, since today's edition can gain stories
- * @returns {Promise<Edition>}
+ * The newest edition and the list of all of them.
+ * @param {boolean} [fromCopy] use only what this phone already has, which is almost instant
+ * @returns {Promise<{archive: ArchiveEntry[], edition: Edition}>}
  */
-export async function loadEdition(date, checkForChanges = false) {
+export async function loadNewest(fromCopy = false) {
+  /** @type {ArchiveEntry[]} newest first */
+  const archive = await loadLockedFile('archive.locked', fromCopy);
+  if (!archive[0]) throw new Error('No editions yet');
+  const { date } = archive[0];
+  // Always read again, since today's edition can gain stories.
+  const edition = await loadLockedFile(`editions/${date}.locked`, fromCopy);
+  loadedEditions.set(date, edition);
+  return { archive, edition };
+}
+
+/** @param {string} date @returns {Promise<Edition>} */
+export async function loadEdition(date) {
   const loaded = loadedEditions.get(date);
-  if (loaded && !checkForChanges) return loaded;
+  if (loaded) return loaded;
   const edition = await loadLockedFile(`editions/${date}.locked`);
   loadedEditions.set(date, edition);
   return edition;
