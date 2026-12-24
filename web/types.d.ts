@@ -38,6 +38,23 @@ export interface ArchiveEntry {
   lead_headline: string;
 }
 
+export interface DatedStory {
+  story: Story;
+  date: string;
+}
+
+/** A company or keyword the reader follows. */
+export interface Interest {
+  id: string;
+  name: string;
+  alsoFinds: string[];
+}
+
+export interface FollowedStory extends DatedStory {
+  /** The name of the first interest it matched. */
+  interest: string;
+}
+
 /** A saved story is a full copy, so it outlives the edition it came from. */
 export interface SavedStory {
   id: string;

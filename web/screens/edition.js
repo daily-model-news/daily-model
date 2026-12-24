@@ -104,5 +104,5 @@ function frontPage({ date, stories, lead_id }, linksToSections) {
 /** Enough stories make a row to swipe. Fewer are easier to see one under another. @param {Story[]} group @param {string} date */
 function groupOf(group, date) {
   if (group.length >= fewestToSwipe) return swipeRow(group, date);
-  return group.map((story) => storyRow(story, date, { showSection: false })).join('');
+  return group.map((story) => storyRow(story, date, { label: '' })).join('');
 }

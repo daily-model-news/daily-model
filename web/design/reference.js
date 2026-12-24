@@ -16,6 +16,7 @@ import {
   wideStory,
 } from '../parts.js';
 import { todayScreen } from '../screens/edition.js';
+import { chooseScreen } from '../screens/following.js';
 import { passcodeScreen } from '../screens/passcode.js';
 import { storyScreen } from '../screens/story.js';
 import { icon } from './icons.js';
@@ -31,6 +32,13 @@ const artwork = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 const date = '2026-12-24';
+/**
+ * @param {string} id
+ * @param {string} section
+ * @param {string} headline
+ * @param {string} source
+ * @returns {import('../types').Story}
+ */
 const sampleStory = (id, section, headline, source, hasPicture = true) => ({
   id,
   section,
@@ -65,12 +73,13 @@ const stories = [
   ...['g', 'h', 'i', 'j', 'k', 'l'].map((id) => ({ ...maths, id })),
   quote,
 ];
-const showArtwork = (markup) => markup.replaceAll('src="https://example.com"', `src="${artwork}"`);
+const showArtwork = (/** @type {string} */ markup) =>
+  markup.replaceAll('src="https://example.com"', `src="${artwork}"`);
 
 const bottomTabs = `
   <nav class="bottom-tabs" aria-label="Main">
     <a class="bottom-tabs__link" href="#components" aria-current="page">${icon('today')}Today</a>
-    <a class="bottom-tabs__link" href="#components">${icon('sections')}Sections</a>
+    <a class="bottom-tabs__link" href="#components">${icon('following')}Following</a>
     <a class="bottom-tabs__link" href="#components">${icon('saved')}Saved</a>
   </nav>`;
 
@@ -83,7 +92,7 @@ const colors = [
   ['Wash', 'wash', 'text', '#F3F5F8', '#1D2126'],
 ];
 
-const colorSwatches = (mode) => `
+const colorSwatches = (/** @type {string} */ mode) => `
   <div class="swatches">
     ${colors
       .map(
@@ -93,7 +102,16 @@ const colorSwatches = (mode) => `
       .join('')}
   </div>`;
 
-/** Draws one sample in light and again in dark inside the given container. */
+/** @typedef {string | ((mode: string) => string)} Sample markup, or a function that draws it for one mode */
+
+/** Finds part of the page, which index.html always has. @param {string} selector @param {ParentNode} [parent] */
+function find(selector, parent = document) {
+  const element = parent.querySelector(selector);
+  if (!element) throw new Error(`${selector} is missing from the page`);
+  return element;
+}
+
+/** Draws one sample in light and again in dark. @param {Element} container @param {Sample} sample */
 function drawPair(container, sample, isPhone = false) {
   container.innerHTML = ['light', 'dark']
     .map(
@@ -105,22 +123,28 @@ function drawPair(container, sample, isPhone = false) {
     .join('');
 }
 
-/** Adds a named component, a note on its use, and its light and dark samples. */
+/**
+ * Adds a named component, a note on its use, and its light and dark samples.
+ * @param {string} sectionId
+ * @param {string} name
+ * @param {string} note
+ * @param {Sample} sample
+ */
 function addComponent(sectionId, name, note, sample) {
   const block = document.createElement('div');
   block.innerHTML = `<h3 class="component-name">${name}</h3><p>${note}</p><div class="pair"></div>`;
-  drawPair(block.querySelector('.pair'), sample);
-  document.getElementById(sectionId).append(block);
+  drawPair(find('.pair', block), sample);
+  find(`#${sectionId}`).append(block);
 }
 
 drawPair(
-  document.querySelector('[data-sample="today-screen"]'),
+  find('[data-sample="today-screen"]'),
   `<div class="phone__screen" tabindex="0" aria-label="Today screen sample">${todayScreen({ edition: { date, stories, lead_id: 'a' }, archive: [], notice: '' })}</div>${bottomTabs}`,
   true,
 );
-drawPair(document.querySelector('[data-sample="colors"]'), colorSwatches);
+drawPair(find('[data-sample="colors"]'), colorSwatches);
 
-document.getElementById('type-scale').innerHTML = [
+find('#type-scale').innerHTML = [
   ['lead', 'reading', 650, 1.12, 'Lead headline, 30', 'ChatGPT learns to make sound'],
   ['large', 'reading', 600, 1.15, 'Large headline, 25', 'A model that broke the rules'],
   [
@@ -155,7 +179,7 @@ document.getElementById('type-scale').innerHTML = [
   )
   .join('');
 
-document.getElementById('spacing-scale').innerHTML = [4, 8, 12, 16, 24, 32, 48]
+find('#spacing-scale').innerHTML = [4, 8, 12, 16, 24, 32, 48]
   .map(
     (step) => `<div class="space-row"><span>${step}</span><i style="width: ${step}px"></i></div>`,
   )
@@ -189,16 +213,31 @@ addComponent(
   'components',
   'Story page',
   'Back names where it leads. Next story lets you keep reading.',
-  storyScreen({ ...sound, article: [] }, date, rubin, { route: 'components', label: 'Today' }),
+  storyScreen(
+    { ...sound, article: [] },
+    date,
+    { story: rubin, date },
+    { route: 'components', label: 'Today' },
+  ),
 );
 addComponent(
   'components',
   'Screen title and row list',
-  'One row for each section or past edition.',
-  screenTitle('Sections') +
+  'One row for each past edition.',
+  screenTitle('Past editions') +
     rowList([
-      { href: '#components', title: 'Launches', note: '3 stories', detail: sound.headline },
-      { href: '#components', title: 'Research', note: '6 stories', detail: rules.headline },
+      {
+        href: '#components',
+        title: 'Thursday, December 24',
+        note: '3 stories',
+        detail: sound.headline,
+      },
+      {
+        href: '#components',
+        title: 'Wednesday, December 23',
+        note: '6 stories',
+        detail: rules.headline,
+      },
     ]),
 );
 addComponent('components', 'Top bar', 'Replaces the masthead.', topBar('components', 'Today'));
@@ -208,6 +247,13 @@ addComponent(
   'Passcode form',
   'Shown once on a new phone. Any problem is explained under the field.',
   passcodeScreen(),
+);
+
+addComponent(
+  'components',
+  'Keyword form and follow buttons',
+  'A plus follows and a tick shows what is followed. Each company lists what else it finds.',
+  chooseScreen(),
 );
 
 addComponent(
@@ -237,18 +283,19 @@ addComponent(
 
 // Let save buttons and tabs respond, so the samples feel like the real thing.
 document.addEventListener('click', (event) => {
-  const saveButton = event.target.closest('.save-button');
+  const target = /** @type {Element} */ (event.target);
+  const saveButton = target.closest('.save-button');
   if (saveButton) {
     const isSaved = saveButton.getAttribute('aria-pressed') === 'true';
     saveButton.setAttribute('aria-pressed', String(!isSaved));
   }
 
-  const sampleLink = event.target.closest('.sample a');
+  const sampleLink = target.closest('.sample a');
   if (sampleLink) event.preventDefault();
 
-  const tab = event.target.closest('.section-strip__link, .bottom-tabs__link');
+  const tab = target.closest('.section-strip__link, .bottom-tabs__link');
   if (tab) {
-    tab.parentElement.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    tab.parentElement?.querySelector('[aria-current]')?.removeAttribute('aria-current');
     tab.setAttribute('aria-current', 'true');
   }
 });

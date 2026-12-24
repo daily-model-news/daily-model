@@ -44,8 +44,8 @@ function sourceLine(story, date, note = '') {
     </div>`;
 }
 
-/** @param {Story} story */
-const sectionLabel = (story) => `<p class="story-label">${sectionName(story.section)}</p>`;
+/** A few words above a headline. @param {string} text */
+const labelAbove = (text) => (text ? `<p class="story-label">${escapeText(text)}</p>` : '');
 
 /** @param {Story} story @param {string} className @param {'eager' | 'lazy'} [loading] */
 export const pictureOf = (story, className, loading = 'lazy') =>
@@ -62,32 +62,32 @@ const headlineLink = (story, date) =>
 export const leadStory = (story, date) => `
   <article class="lead-story">
     ${pictureOf(story, 'wide-picture', 'eager')}
-    ${sectionLabel(story)}
+    ${labelAbove(sectionName(story.section))}
     <h2 class="lead-story__headline">${headlineLink(story, date)}</h2>
     ${story.teaser ? `<p class="summary summary--short">${escapeText(story.teaser)}</p>` : ''}
     ${sourceLine(story, date)}
   </article>`;
 
-/** A big story: a picture across the page, and a headline. @param {Story} story @param {string} date @param {boolean} [showSection] */
-export const wideStory = (story, date, showSection = true) => `
+/**
+ * How a story looks in a list. The label is its section unless told otherwise.
+ * @typedef {{label?: string, note?: string}} RowOptions
+ */
+
+/** A big story: a picture across the page, and a headline. @param {Story} story @param {string} date @param {RowOptions} [options] */
+export const wideStory = (story, date, { label = sectionName(story.section), note } = {}) => `
   <article class="story-row">
     ${pictureOf(story, 'wide-picture')}
-    ${showSection ? sectionLabel(story) : ''}
+    ${labelAbove(label)}
     <h3 class="story-row__headline story-row__headline--large">${headlineLink(story, date)}</h3>
-    ${sourceLine(story, date)}
+    ${sourceLine(story, date, note)}
   </article>`;
 
-/**
- * A smaller story: a headline, with its picture on the right.
- * @param {Story} story
- * @param {string} date
- * @param {{showSection?: boolean, note?: string}} [options]
- */
-export const storyRow = (story, date, { showSection = true, note = '' } = {}) => `
+/** A smaller story: a headline, with its picture on the right. @param {Story} story @param {string} date @param {RowOptions} [options] */
+export const storyRow = (story, date, { label = sectionName(story.section), note } = {}) => `
   <article class="story-row">
     <div class="story-row__body">
       <div class="story-row__words">
-        ${showSection ? sectionLabel(story) : ''}
+        ${labelAbove(label)}
         <h3 class="story-row__headline">${headlineLink(story, date)}</h3>
       </div>
       ${pictureOf(story, 'story-row__picture')}
@@ -116,18 +116,23 @@ export const groupHeading = (title, route = '') => `
     ${route ? `<a href="#${escapeText(route)}">${escapeText(title)}${icon('forward')}</a>` : escapeText(title)}
   </h2>`;
 
-/** @param {string} currentRoute @param {string[]} filledSections */
-export const sectionStrip = (currentRoute, filledSections) => `
-  <nav class="section-strip" aria-label="Sections">
-    ${[{ id: 'today', name: 'Top stories' }, ...sections]
-      .filter(({ id }) => id === 'today' || filledSections.includes(id))
-      .map(({ id, name }) => {
-        const route = id === 'today' ? 'today' : `section-${id}`;
+/** Links that scroll sideways, with the current one underlined. @param {string} label @param {{route: string, name: string}[]} links @param {string} currentRoute */
+export const strip = (label, links, currentRoute) => `
+  <nav class="section-strip" aria-label="${label}">
+    ${links
+      .map(({ route, name }) => {
         const current = route === currentRoute ? 'aria-current="page"' : '';
-        return `<a class="section-strip__link" href="#${route}" ${current}>${name}</a>`;
+        return `<a class="section-strip__link" href="#${escapeText(route)}" ${current}>${escapeText(name)}</a>`;
       })
       .join('')}
   </nav>`;
+
+/** @param {string} currentRoute @param {string[]} filledSections */
+export function sectionStrip(currentRoute, filledSections) {
+  const filled = sections.filter(({ id }) => filledSections.includes(id));
+  const links = filled.map(({ id, name }) => ({ route: `section-${id}`, name }));
+  return strip('Sections', [{ route: 'today', name: 'Top stories' }, ...links], currentRoute);
+}
 
 /** @param {string} backRoute @param {string} backLabel @param {string} [action] */
 export const topBar = (backRoute, backLabel, action = '') => `

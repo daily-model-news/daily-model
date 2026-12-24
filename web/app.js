@@ -1,16 +1,24 @@
-/* Starts the app, draws the screen for the current address, and handles taps. */
+/* Starts the app, shows the screen for the current address, and handles taps. */
 
 import { icon } from './design/icons.js';
+import { drawScreen } from './draw-screen.js';
 import { loadEdition, loadNewest } from './editions.js';
+import { openOlder } from './following-feed.js';
+import {
+  addKeyword,
+  isFollowed,
+  listInterests,
+  loadInterests,
+  toggleInterest,
+} from './interests.js';
 import { LockedError } from './lock.js';
 import { moveTo, movementBetween, scrollBehavior } from './movement.js';
 import { emptyMessage, loadingScreen } from './parts.js';
-import { labelFor, readRoute } from './routes.js';
-import { findSaved, isSaved, listSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
-import { olderDay, pastEditionScreen, todayScreen } from './screens/edition.js';
-import { archiveScreen, savedScreen, sectionScreen, sectionsScreen } from './screens/lists.js';
+import { readRoute } from './routes.js';
+import { findSaved, isSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
+import { olderDay } from './screens/edition.js';
+import { followedStories, olderStories, submitKeyword } from './screens/following.js';
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
-import { storyScreen } from './screens/story.js';
 import { today, weekday } from './text.js';
 
 /** @typedef {import('./types').ScreenContext} ScreenContext */
@@ -21,6 +29,7 @@ const tabsElement = /** @type {HTMLElement} */ (document.getElementById('tabs'))
 // The second morning run finishes by now, so an older edition is truly late.
 const editionIsLateAfterHour = 11;
 const checkAgainAfterMinutes = 10;
+const showLoadingAfter = 300; // milliseconds
 
 /** @type {ScreenContext | null} */
 let context = null;
@@ -31,6 +40,7 @@ let lastCheckedAt = 0;
 const scrollPositions = new Map();
 let currentRoute = ''; // the screen asked for
 let shownRoute = ''; // the screen on display, which can be a moment behind
+let isShowingLoading = false;
 // iPhones animate a swipe back by themselves, so the app must not do it twice.
 let phoneAlreadyMoved = false;
 
@@ -43,6 +53,12 @@ async function loadNews() {
   const { archive, edition } = await loadNewest();
   context = { archive, edition, notice: noticeFor(edition.date) };
   lastCheckedAt = Date.now();
+}
+
+async function getContext() {
+  if (!context) await loadNews();
+  if (!context) throw new Error('The news did not load');
+  return context;
 }
 
 /** Shows what this phone already has, so the app opens without waiting. */
@@ -93,54 +109,13 @@ function prepareOlderDay() {
 
 /* Moving between screens */
 
-/** @param {string} route @returns {Promise<string>} the screen's markup */
-async function drawScreen(route) {
-  const { kind, date, id } = readRoute(route);
-  // Saved stories need nothing from the network.
-  if (kind === 'saved') return savedScreen();
-  if (kind === 'story') return drawStory(date, id);
-
-  if (!context) await loadNews();
-  if (!context) throw new Error('The news did not load');
-  if (kind === 'sections') return sectionsScreen(context);
-  if (kind === 'section') return sectionScreen(context, id);
-  if (kind === 'archive') return archiveScreen(context);
-  if (kind === 'edition') {
-    return pastEditionScreen(await loadEdition(date), context.archive);
-  }
-  return todayScreen(context);
-}
-
-/** @param {string} date @param {string} id */
-async function drawStory(date, id) {
-  const back = { route: listRoute, label: labelFor(listRoute) };
-  const saved = findSaved(id);
-  if (saved && listRoute === 'saved') {
-    const list = listSaved();
-    const next = list[list.indexOf(saved) + 1];
-    // The next saved story may be from another day, so it brings its own date.
-    return storyScreen(saved.story, date, next?.date === date ? next.story : undefined, back);
-  }
-  const edition = await loadEdition(date);
-  const stories = storiesInReadingOrder(edition.stories);
-  const index = stories.findIndex((story) => story.id === id);
-  const story = stories[index] ?? saved?.story;
-  if (!story) throw new Error('That story is not in the edition');
-  return storyScreen(story, date, index >= 0 ? stories[index + 1] : undefined, back);
-}
-
-/** Inside a section, "next story" stays in that section. @param {import('./types').Story[]} stories */
-function storiesInReadingOrder(stories) {
-  const { kind, id } = readRoute(listRoute);
-  return kind === 'section' ? stories.filter((story) => story.section === id) : stories;
-}
-
 function drawTabs() {
   const kind = readRoute(listRoute).kind;
-  const activeTab = { section: 'sections', archive: 'today', edition: 'today' }[kind] ?? kind;
+  const isOwnTab = ['following', 'saved'].includes(kind);
+  const activeTab = kind === 'choose' ? 'following' : isOwnTab ? kind : 'today';
   tabsElement.innerHTML = [
     ['today', 'Today'],
-    ['sections', 'Sections'],
+    ['following', 'Following'],
     ['saved', 'Saved'],
   ]
     .map(([id = '', label]) => {
@@ -158,9 +133,18 @@ async function showCurrentRoute() {
   if (!route.startsWith('story-')) listRoute = route;
   drawTabs();
 
+  // A screen that takes a while shows that it is on its way.
+  let isDrawn = false;
+  const slowly = setTimeout(() => {
+    if (currentRoute !== route || shownRoute === '' || shownRoute === route) return;
+    moveTo(movement, () => {
+      if (!isDrawn) showScreen(route, loadingScreen, true);
+    });
+  }, showLoadingAfter);
+
   let markup = '';
   try {
-    markup = await drawScreen(route);
+    markup = await drawScreen(route, listRoute, getContext);
   } catch (problem) {
     if (!(problem instanceof LockedError)) console.error(problem);
     markup =
@@ -168,6 +152,8 @@ async function showCurrentRoute() {
         ? passcodeScreen()
         : emptyMessage('This page couldn’t load', 'Check your connection, then try again.');
   }
+  isDrawn = true;
+  clearTimeout(slowly);
   // Another tap may have moved on while this screen was loading.
   if (currentRoute !== route) return;
   // Redrawing the same screen, such as when news arrives, isn't going anywhere.
@@ -175,16 +161,18 @@ async function showCurrentRoute() {
   prepareOlderDay();
 }
 
-/** @param {string} route @param {string} markup */
-function showScreen(route, markup) {
+/** @param {string} route @param {string} markup @param {boolean} [isLoading] */
+function showScreen(route, markup, isLoading = false) {
   if (currentRoute !== route) return;
   const isFirstScreen = shownRoute === '';
-  if (!isFirstScreen) rememberPosition(shownRoute);
+  if (!isFirstScreen && !isShowingLoading) rememberPosition(shownRoute);
   shownRoute = route;
+  isShowingLoading = isLoading;
 
   screenElement.innerHTML = markup;
   restorePosition(route);
   revealCurrentSection();
+  watchForOlderStories();
   // Tells VoiceOver that a new screen has opened.
   const heading = /** @type {HTMLElement | null} */ (
     screenElement.querySelector('[tabindex="-1"]')
@@ -214,11 +202,45 @@ function revealCurrentSection() {
   if (strip && current) strip.scrollLeft = current.offsetLeft - strip.clientWidth / 3;
 }
 
+/* Following: older stories load as the reader nears the end of the list */
+
+const footWatcher = new IntersectionObserver(
+  (entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) showOlderStories();
+  },
+  { root: screenElement, rootMargin: '0px 0px 800px 0px' },
+);
+
+function watchForOlderStories() {
+  footWatcher.disconnect();
+  const foot = screenElement.querySelector('[data-older="auto"]');
+  if (foot) footWatcher.observe(foot);
+}
+
+async function showOlderStories() {
+  footWatcher.disconnect(); // one week at a time
+  const foot = screenElement.querySelector('[data-older]');
+  if (!foot || !context) return;
+  const route = shownRoute;
+  const { id } = readRoute(route);
+  const { found, olderThan } = await openOlder(context.archive, id);
+  if (!foot.isConnected) return; // The reader has moved on.
+  const showsInterest = route === 'following' && listInterests().length > 1;
+  foot.outerHTML =
+    followedStories(found, showsInterest) + olderStories(found.length > 0, olderThan);
+  watchForOlderStories();
+}
+
 /* Taps */
 
 screenElement.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (await submitPasscode(/** @type {HTMLFormElement} */ (event.target))) {
+  const form = /** @type {HTMLFormElement} */ (event.target);
+  if (form.matches('.keyword-form')) {
+    if (!(await submitKeyword(form, addKeyword))) return;
+    await showCurrentRoute();
+    screenElement.querySelector('input')?.focus({ preventScroll: true }); // ready for another
+  } else if (await submitPasscode(form)) {
     shownRoute = '';
     await showCurrentRoute();
   }
@@ -228,8 +250,23 @@ screenElement.addEventListener('click', async (event) => {
   const target = /** @type {Element} */ (event.target);
   const showButton = /** @type {HTMLElement | null} */ (target.closest('[data-show-passcode]'));
   if (showButton) return togglePasscodeVisibility(showButton);
-  const button = /** @type {HTMLElement | null} */ (target.closest('[data-save]'));
-  if (!button) return;
+  if (target.closest('[data-look-further]')) return showOlderStories();
+  const followButton = /** @type {HTMLElement | null} */ (target.closest('[data-follow]'));
+  if (followButton) return followOrStop(followButton);
+  const saveButton = /** @type {HTMLElement | null} */ (target.closest('[data-save]'));
+  if (saveButton) return saveOrRemove(saveButton);
+});
+
+/** @param {HTMLElement} button */
+async function followOrStop(button) {
+  const { follow: id = '', name = '' } = button.dataset;
+  await toggleInterest(id, name).catch(console.error);
+  // A stopped keyword stays listed until you leave, so a mistaken tap can be undone.
+  button.setAttribute('aria-pressed', String(isFollowed(id)));
+}
+
+/** @param {HTMLElement} button */
+async function saveOrRemove(button) {
   const { save: id = '', date = '' } = button.dataset;
   try {
     const story =
@@ -241,7 +278,7 @@ screenElement.addEventListener('click', async (event) => {
   // The row stays on the Saved screen until you leave, so a mistaken tap can be undone.
   button.setAttribute('aria-pressed', String(isSaved(id)));
   button.toggleAttribute('data-just-saved', isSaved(id));
-});
+}
 
 // Tapping the tab you're already on returns to the top, as iPhone apps do.
 tabsElement.addEventListener('click', (event) => {
@@ -281,6 +318,7 @@ navigator.serviceWorker?.addEventListener('controllerchange', () => {
 });
 navigator.serviceWorker?.register('service-worker.js').catch(console.error);
 await loadSavedStories().catch(console.error); // Without storage, reading still works.
+await loadInterests().catch(console.error);
 await loadSavedNews();
 const openedFromCopy = context !== null;
 await showCurrentRoute();

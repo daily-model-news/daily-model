@@ -11,5 +11,5 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"]
   },
   "include": ["web"],
-  "exclude": ["web/design/mockup*", "web/design/reference.js", "web/service-worker.js"]
+  "exclude": ["web/service-worker.js"]
 }

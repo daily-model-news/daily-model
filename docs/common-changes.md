@@ -14,7 +14,10 @@ They're checked from top to bottom, and the first match wins.
 goes in `Section` in `collector/models.py`.
 
 **Add a screen.** Write it in `web/screens/`, add its address to `web/routes.js`, and draw it in
-`drawScreen` in `web/app.js`.
+`web/draw-screen.js`.
+
+**Add a company to follow, or a product it should also find.** Edit `companies` in `web/interests.js`.
+Never change a company's `id`, because phones remember it. How words match is in `web/matching.js`.
 
 **Add another kind of news, such as sports.** Every edition already carries a `topic`. Give each entry in
 `FEEDS` a topic, build one edition per topic in `collector/__main__.py`, and save them in a folder each.

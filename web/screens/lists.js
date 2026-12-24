@@ -1,4 +1,4 @@
-/* The screens that list things: Sections, one section, Saved, and Past editions. */
+/* The screens that list things: one section, Saved, and Past editions. */
 
 import {
   countStories,
@@ -7,7 +7,6 @@ import {
   screenTitle,
   sectionName,
   sectionStrip,
-  sections,
   storyRow,
   topBar,
   wideStory,
@@ -17,29 +16,6 @@ import { longDate, shortDate } from '../text.js';
 
 /** @typedef {import('../types').ScreenContext} ScreenContext */
 /** @typedef {import('../types').Story} Story */
-
-/** @param {ScreenContext} context */
-export function sectionsScreen({ edition, archive }) {
-  const rows = sections.flatMap(({ id, name }) => {
-    const stories = edition.stories.filter((story) => story.section === id);
-    if (!stories[0]) return [];
-    return [
-      {
-        href: `#section-${id}`,
-        title: name,
-        note: countStories(stories.length),
-        detail: stories[0].headline,
-      },
-    ];
-  });
-  const pastEditions = {
-    href: '#archive',
-    title: 'Past editions',
-    note: `${archive.length} kept`,
-    detail: 'Every edition since the app began',
-  };
-  return screenTitle('Sections') + rowList([...rows, pastEditions]);
-}
 
 /** @param {ScreenContext} context @param {string} id */
 export function sectionScreen({ edition }, id) {
@@ -51,7 +27,7 @@ export function sectionScreen({ edition }, id) {
     ${
       stories.length
         ? storiesInSection(stories, edition.date)
-        : emptyMessage('Nothing here today', 'Try another section.', 'sections')
+        : emptyMessage('Nothing here today', 'Try another section.')
     }`;
 }
 
@@ -60,8 +36,8 @@ function storiesInSection(stories, date) {
   const opener = stories.find((story) => story.picture);
   const others = stories.filter((story) => story !== opener);
   return `
-    ${opener ? wideStory(opener, date, false) : ''}
-    ${others.map((story) => storyRow(story, date, { showSection: false })).join('')}`;
+    ${opener ? wideStory(opener, date, { label: '' }) : ''}
+    ${others.map((story) => storyRow(story, date, { label: '' })).join('')}`;
 }
 
 export function savedScreen() {

@@ -3,11 +3,13 @@
 /** @type {Record<string, string>} */
 const iconPaths = {
   today: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 8.5h7M7 12h7M7 15.5h4',
-  sections: 'M4 6h16M4 12h16M4 18h10',
+  following: 'M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11',
   saved: 'M7 4h10v16l-5-4-5 4z',
   outward: 'M8 16 16 8M9 8h7v7',
   back: 'M15 5l-7 7 7 7',
   forward: 'M9 5l7 7-7 7',
+  add: 'M12 5v14M5 12h14',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
 };
 
 /**

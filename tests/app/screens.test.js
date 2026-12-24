@@ -34,7 +34,12 @@ test('hostile text and links in a story stay harmless', () => {
     links: [{ name: attack, url: 'javascript:alert(1)', status: /** @type {const} */ ('working') }],
     picture: null,
   };
-  const markup = storyScreen(story, attack, story, { route: attack, label: attack });
+  const markup = storyScreen(
+    story,
+    attack,
+    { story, date: attack },
+    { route: attack, label: attack },
+  );
   assert.ok(!markup.includes('<img'));
   assert.ok(!markup.includes('javascript:'));
 });
@@ -45,8 +50,8 @@ test('each tap moves in the direction it leads', () => {
   assert.equal(movementBetween('today', story), 'forward');
   assert.equal(movementBetween(story, 'story-2026-01-05-cd34'), 'forward');
   assert.equal(movementBetween(story, 'section-research'), 'back');
-  assert.equal(movementBetween('sections', 'section-research'), 'forward');
-  assert.equal(movementBetween('section-research', 'sections'), 'back');
+  assert.equal(movementBetween('section-research', 'following'), 'next');
+  assert.equal(movementBetween('following', 'choose'), 'forward');
   assert.equal(movementBetween('today', 'section-launches'), 'next');
   assert.equal(movementBetween('section-research', 'section-launches'), 'previous');
   assert.equal(movementBetween('saved', 'today'), 'previous');

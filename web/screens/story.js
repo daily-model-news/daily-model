@@ -12,7 +12,7 @@ const headingMark = '## ';
 /**
  * @param {Story} story
  * @param {string} date
- * @param {Story | undefined} next
+ * @param {import('../types').DatedStory | undefined} next
  * @param {{route: string, label: string}} back
  */
 export const storyScreen = (story, date, next, back) => `
@@ -33,7 +33,7 @@ export const storyScreen = (story, date, next, back) => `
         .join('')}
     </div>
   </article>
-  ${next ? nextStory(next, date) : ''}`;
+  ${next ? nextStory(next) : ''}`;
 
 /** Some sources use an article's opening as its summary, which would print it twice. @param {Story} story */
 const isArticleOpening = (story) =>
@@ -58,8 +58,8 @@ function fullArticle(story) {
     <h2>Full article from ${escapeText(story.article_source)}</h2>${blocks.join('')}</section>`;
 }
 
-/** @param {Story} story @param {string} date */
-const nextStory = (story, date) => `
+/** It may be from another day, on lists that mix them. @param {import('../types').DatedStory} next */
+const nextStory = ({ story, date }) => `
   <a class="next-story" href="${storyRoute(story, date)}">
     <span><small>Next story</small><b>${escapeText(story.headline)}</b></span>${icon('forward')}
   </a>`;

@@ -23,12 +23,13 @@ news sites → collector/ → data/editions/*.json → data/locked/*.locked → 
 | Choosing and ordering stories | `collector/big_stories.py`, `merge.py`, `sections.py`, `edition.py` |
 | Opening web pages safely | `collector/web.py`, `collector/links.py`, `collector/pictures.py` |
 | The passcode lock | `collector/lock.py` and `web/lock.js`, which must match; `collector/vault.py` |
-| Which screen shows | `web/routes.js`, then `web/app.js` |
+| Which screen shows | `web/routes.js`, then `web/draw-screen.js`; `web/app.js` puts it on display |
+| Following | `web/interests.js`, `web/matching.js`, `web/following-feed.js`, `web/screens/following.js` |
 | Movement between screens | `web/movement.js` and `web/design/movement.css` |
 | A screen | `web/screens/` |
 | Shared pieces of a screen | `web/parts.js` |
 | Colors, type, spacing, components | `web/design/` |
-| What is stored on the phone | `web/storage.js`, `web/saved-stories.js`, `web/service-worker.js` |
+| What is stored on the phone | `web/storage.js`, `web/saved-stories.js`, `web/interests.js`, `web/service-worker.js` |
 | The schedule and publishing | `.github/workflows/daily.yml` |
 
 ## Rules

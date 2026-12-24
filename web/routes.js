@@ -1,7 +1,8 @@
 /*
  * Reads the address after "#", which decides the screen that shows:
  *
- *   #today  #sections  #saved  #archive
+ *   #today  #following  #saved  #archive  #choose
+ *   #following-openai
  *   #section-research
  *   #edition-2026-12-24
  *   #story-2026-12-24-<story id>
@@ -18,7 +19,9 @@ export function readRoute(route) {
   if (edition) return { kind: 'edition', date: edition[1] ?? '', id: '' };
   const section = route.match(/^section-(\w+)$/);
   if (section) return { kind: 'section', date: '', id: section[1] ?? '' };
-  const isKnown = ['sections', 'saved', 'archive'].includes(route);
+  const interest = route.match(/^following-(.+)$/);
+  if (interest) return { kind: 'following', date: '', id: interest[1] ?? '' };
+  const isKnown = ['following', 'saved', 'archive', 'choose'].includes(route);
   return { kind: isKnown ? route : 'today', date: '', id: '' };
 }
 
@@ -27,5 +30,5 @@ export function labelFor(route) {
   const { kind, date, id } = readRoute(route);
   if (kind === 'section') return sectionName(id);
   if (kind === 'edition') return shortDate(date);
-  return { sections: 'Sections', saved: 'Saved', archive: 'Past editions' }[kind] ?? 'Today';
+  return { following: 'Following', saved: 'Saved', archive: 'Past editions' }[kind] ?? 'Today';
 }

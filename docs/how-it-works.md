@@ -91,6 +91,9 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
   Pictures load as you scroll near them, and long lists are drawn the same way.
 - Arrows beside the date lead to the days on either side. The day before is loaded ahead of time.
 - `saved-stories.js` stores a full copy of each saved story on the phone.
+- Following gathers stories about chosen companies and keywords. `interests.js` keeps the choices on the
+  phone, and they never leave it. `matching.js` looks for the words in a story's headline, summary and
+  sources, with no AI. `following-feed.js` reads past editions a week at a time, as you scroll.
 
 ## When something goes wrong
 

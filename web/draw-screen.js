@@ -1,0 +1,58 @@
+/* Chooses the screen for an address, loads what it needs and returns its markup. */
+
+import { loadEdition } from './editions.js';
+import { listFollowedStories, openFeed } from './following-feed.js';
+import { labelFor, readRoute } from './routes.js';
+import { findSaved, listSaved } from './saved-stories.js';
+import { pastEditionScreen, todayScreen } from './screens/edition.js';
+import { chooseScreen, followingScreen } from './screens/following.js';
+import { archiveScreen, savedScreen, sectionScreen } from './screens/lists.js';
+import { storyScreen } from './screens/story.js';
+
+/** @typedef {import('./types').ScreenContext} ScreenContext */
+/** @typedef {import('./types').DatedStory} DatedStory */
+
+/**
+ * @param {string} route
+ * @param {string} listRoute the last list visited, which a story leads back to
+ * @param {() => Promise<ScreenContext>} getContext loads the news, for screens that need it
+ */
+export async function drawScreen(route, listRoute, getContext) {
+  const { kind, date, id } = readRoute(route);
+  if (kind === 'story') return drawStory(date, id, listRoute);
+  // These need nothing from the network.
+  if (kind === 'saved') return savedScreen();
+  if (kind === 'choose') return chooseScreen();
+
+  const context = await getContext();
+  if (kind === 'following') return followingScreen(route, await openFeed(context.archive, id));
+  if (kind === 'section') return sectionScreen(context, id);
+  if (kind === 'archive') return archiveScreen(context);
+  if (kind === 'edition') return pastEditionScreen(await loadEdition(date), context.archive);
+  return todayScreen(context);
+}
+
+/** @param {string} date @param {string} id @param {string} listRoute */
+async function drawStory(date, id, listRoute) {
+  const back = { route: listRoute, label: labelFor(listRoute) };
+  const list = await storiesOn(listRoute, date);
+  const index = list.findIndex(({ story }) => story.id === id);
+  // A story can be opened from its address alone, without its list.
+  const story =
+    list[index]?.story ??
+    findSaved(id)?.story ??
+    (await loadEdition(date)).stories.find((item) => item.id === id);
+  if (!story) throw new Error('That story is not in the edition');
+  return storyScreen(story, date, index >= 0 ? list[index + 1] : undefined, back);
+}
+
+/** The stories on a list in reading order, so "next story" stays on it. @param {string} listRoute @param {string} date @returns {Promise<DatedStory[]>} */
+async function storiesOn(listRoute, date) {
+  const { kind, id } = readRoute(listRoute);
+  if (kind === 'saved') return listSaved();
+  if (kind === 'following') return listFollowedStories();
+  const { stories } = await loadEdition(date);
+  return stories
+    .filter((story) => kind !== 'section' || story.section === id)
+    .map((story) => ({ story, date }));
+}

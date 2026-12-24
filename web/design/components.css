@@ -322,7 +322,7 @@ button {
   margin-top: auto;
 }
 
-/* Source line, always paired with a save button. Only a long source name is cut short. */
+/* Source line, always paired with a save button. A long source name is cut short first. */
 
 .source-line {
   display: flex;
@@ -333,13 +333,17 @@ button {
   white-space: pre;
 }
 
-.source-line__name {
+.source-line__name,
+.source-line__detail {
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.source-line__name {
+  flex-shrink: 1000;
+}
+
 .source-line__detail {
-  flex: none;
   margin-right: auto;
 }
 
@@ -393,32 +397,25 @@ button {
   font-weight: 550;
 }
 
-/* Passcode form */
+/* Text field, with a button inside it */
 
-.passcode-form {
-  margin: 0 var(--page-margin);
-  padding-top: var(--space-4);
-  border-top: 2px solid var(--color-text);
-}
-
-.passcode-form label {
+:is(.passcode-form, .keyword-form) label {
   display: block;
-  margin-top: var(--space-6);
   font-size: var(--text-label);
   font-weight: 650;
 }
 
-.passcode-form__field {
+.text-field {
   display: flex;
   margin-top: var(--space-2);
   border: 1px solid var(--color-secondary);
 }
 
-.passcode-form__field:focus-within {
+.text-field:focus-within {
   outline: 2px solid var(--color-accent);
 }
 
-.passcode-form input {
+.text-field input {
   flex: 1;
   min-width: 0;
   min-height: var(--touch-target);
@@ -430,14 +427,35 @@ button {
   font: 400 max(16px, var(--text-summary)) var(--font-interface); /* iPhones zoom in below 16px */
 }
 
-.passcode-form button {
+.text-field input::placeholder {
+  color: var(--color-secondary);
+}
+
+.text-field button,
+.passcode-form [type='submit'] {
   min-height: var(--touch-target);
   padding: 0 var(--space-4);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
   color: var(--color-accent);
   font: 600 var(--text-summary) var(--font-interface);
+}
+
+.form-message {
+  margin: var(--space-2) 0;
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
+/* Passcode and keyword forms */
+
+.passcode-form,
+.keyword-form {
+  margin: 0 var(--page-margin);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-text);
+}
+
+.passcode-form .summary {
+  margin-bottom: var(--space-6);
 }
 
 .passcode-form [type='submit'] {
@@ -450,11 +468,61 @@ button {
   opacity: 0.7;
 }
 
-.passcode-form__message {
+/* Room for two lines, so the button below never moves. */
+.passcode-form .form-message {
   min-height: calc(3 * var(--text-label));
-  margin: var(--space-2) 0;
+}
+
+/* Follow button: one company or keyword, followed or not */
+
+.follow-list {
+  margin-inline: var(--page-margin);
+}
+
+.follow-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2) 0;
+  text-align: left;
+}
+
+.follow-button + .follow-button {
+  border-top: 1px solid var(--color-rule);
+}
+
+.follow-button b {
+  display: block;
+  font: 600 var(--text-brief) / 1.3 var(--font-reading);
+  overflow-wrap: anywhere;
+}
+
+.follow-button small {
+  color: var(--color-secondary);
   font-size: var(--text-label);
-  line-height: 1.5;
+}
+
+.follow-button .icon {
+  color: var(--color-secondary);
+}
+
+.follow-button[aria-pressed='true'] .icon {
+  color: var(--color-accent);
+}
+
+.follow-button[aria-pressed='true'] .icon:nth-last-child(2),
+.follow-button[aria-pressed='false'] .icon:last-child {
+  display: none;
+}
+
+/* The foot of the Following list, where older stories arrive */
+
+.older-stories {
+  min-height: var(--touch-target);
+  padding: var(--space-4) var(--page-margin) var(--space-8);
+  text-align: center;
 }
 
 /* Notice bar */
@@ -577,6 +645,24 @@ button {
   padding: var(--space-6) var(--page-margin) var(--space-4);
   font: 700 var(--text-lead) / 1.1 var(--font-reading);
   letter-spacing: -0.015em;
+}
+
+/* A title with a link on the right */
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap; /* for very large text */
+  align-items: center;
+  justify-content: space-between;
+  padding-right: var(--page-margin);
+}
+
+.title-row .text-link {
+  margin: 0 0 0 var(--page-margin);
+}
+
+.centered {
+  text-align: center;
 }
 
 /* Section list */

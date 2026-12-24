@@ -10,11 +10,12 @@
  * between screens, or that have Reduce Motion on, simply show the new one.
  */
 
+import { listInterests } from './interests.js';
 import { sections } from './parts.js';
 import { readRoute } from './routes.js';
 
-const depths = { archive: 1, edition: 2, story: 3 };
-const tabs = ['today', 'sections', 'saved'];
+const depths = { archive: 1, choose: 1, edition: 2, story: 3 };
+const tabs = ['today', 'following', 'saved'];
 
 /** @param {string} route */
 const depthOf = (route) => depths[/** @type {keyof typeof depths} */ (readRoute(route).kind)] ?? 0;
@@ -28,8 +29,12 @@ function dayOf(route) {
 /** Where a screen sits from left to right, among others just as deep. @param {string} route */
 function placeOf(route) {
   const { kind, id } = readRoute(route);
-  // Sections follow Top stories in the strip, and come before the Sections tab.
+  // Sections follow Top stories in their strip, and come before the next tab.
   if (kind === 'section') return (sections.findIndex((item) => item.id === id) + 1) / 10;
+  if (kind === 'following' && id) {
+    const place = listInterests().findIndex((item) => encodeURIComponent(item.id) === id);
+    return tabs.indexOf(kind) + (place + 1) / 100;
+  }
   return tabs.indexOf(kind);
 }
 
@@ -41,9 +46,6 @@ export function movementBetween(from, to) {
   const deeper = depthOf(to) - depthOf(from);
   if (deeper) return deeper > 0 ? 'forward' : 'back';
   if (readRoute(to).kind === 'story') return 'forward'; // "Next story"
-  // The Sections tab lists the sections, so opening one from there goes further in.
-  if (from === 'sections' && readRoute(to).kind === 'section') return 'forward';
-  if (to === 'sections' && readRoute(from).kind === 'section') return 'back';
   return placeOf(to) > placeOf(from) ? 'next' : 'previous';
 }
 
