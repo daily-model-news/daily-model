@@ -3,7 +3,7 @@
  *
  *   forward   deeper in, such as opening a story: the new screen slides in from the right
  *   back      out again: the screen slides away to the right
- *   next, previous   sideways between tabs or sections: a short glide that way
+ *   next, previous   sideways between tabs, sections or days: a short glide that way
  *   appear    the first screen, or one with no place of its own: a soft fade
  *
  * The movements themselves are in design/movement.css. Phones that can't animate
@@ -19,6 +19,12 @@ const tabs = ['today', 'sections', 'saved'];
 /** @param {string} route */
 const depthOf = (route) => depths[/** @type {keyof typeof depths} */ (readRoute(route).kind)] ?? 0;
 
+/** Days sit side by side, with Today as the newest. @param {string} route */
+function dayOf(route) {
+  const { kind, date } = readRoute(route);
+  return kind === 'today' ? 'today' : date && kind === 'edition' ? date : '';
+}
+
 /** Where a screen sits from left to right, among others just as deep. @param {string} route */
 function placeOf(route) {
   const { kind, id } = readRoute(route);
@@ -30,6 +36,8 @@ function placeOf(route) {
 /** @param {string} from @param {string} to */
 export function movementBetween(from, to) {
   if (!from) return 'appear';
+  const [fromDay, toDay] = [dayOf(from), dayOf(to)];
+  if (fromDay && toDay) return toDay > fromDay ? 'next' : 'previous';
   const deeper = depthOf(to) - depthOf(from);
   if (deeper) return deeper > 0 ? 'forward' : 'back';
   if (readRoute(to).kind === 'story') return 'forward'; // "Next story"

@@ -62,8 +62,24 @@ button {
 /* Masthead */
 
 .masthead {
-  padding: var(--space-4) var(--page-margin) var(--space-3);
+  display: grid;
+  grid-template-columns: var(--touch-target) 1fr var(--touch-target);
+  align-items: center;
+  padding: var(--space-4) var(--space-2) var(--space-3);
   text-align: center;
+}
+
+/* Arrows to the days on either side: quiet, and always in the same place. */
+.masthead__arrow {
+  display: grid;
+  place-items: center;
+  height: var(--touch-target);
+  color: var(--color-secondary);
+}
+
+.masthead__arrow .icon {
+  width: 20px;
+  height: 20px;
 }
 
 .masthead__name {
@@ -570,6 +586,12 @@ button {
   padding: 0;
   border-top: 2px solid var(--color-text);
   list-style: none;
+}
+
+/* The phone draws only the rows near the screen, so a list of many years still opens fast. */
+.section-list li {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 104px;
 }
 
 .section-list li + li {

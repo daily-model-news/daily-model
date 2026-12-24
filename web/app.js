@@ -1,13 +1,13 @@
 /* Starts the app, draws the screen for the current address, and handles taps. */
 
 import { icon } from './design/icons.js';
-import { loadArchive, loadEdition } from './editions.js';
+import { loadEdition, loadNewest } from './editions.js';
 import { LockedError } from './lock.js';
 import { moveTo, movementBetween, scrollBehavior } from './movement.js';
 import { emptyMessage, loadingScreen } from './parts.js';
 import { labelFor, readRoute } from './routes.js';
 import { findSaved, isSaved, listSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
-import { pastEditionScreen, todayScreen } from './screens/edition.js';
+import { olderDay, pastEditionScreen, todayScreen } from './screens/edition.js';
 import { archiveScreen, savedScreen, sectionScreen, sectionsScreen } from './screens/lists.js';
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
 import { storyScreen } from './screens/story.js';
@@ -40,12 +40,18 @@ let listRoute = 'today';
 /* Loading news */
 
 async function loadNews() {
-  const archive = await loadArchive();
-  const newest = archive[0];
-  if (!newest) throw new Error('No editions yet');
-  const edition = await loadEdition(newest.date, true);
+  const { archive, edition } = await loadNewest();
   context = { archive, edition, notice: noticeFor(edition.date) };
   lastCheckedAt = Date.now();
+}
+
+/** Shows what this phone already has, so the app opens without waiting. */
+async function loadSavedNews() {
+  try {
+    context = { ...(await loadNewest(true)), notice: '' };
+  } catch {
+    // The first visit has no copy, and a locked phone has no key.
+  }
 }
 
 /** @param {string} editionDate */
@@ -55,19 +61,34 @@ function noticeFor(editionDate) {
   return isLate ? `Today’s edition is running late. This is ${weekday(editionDate)}’s.` : '';
 }
 
-/** Looks for a newer edition when the app is reopened after a while. */
-async function checkForNews() {
-  const minutesSinceCheck = (Date.now() - lastCheckedAt) / 60_000;
-  if (document.visibilityState !== 'visible' || minutesSinceCheck < checkAgainAfterMinutes) return;
-  const previousDate = context?.edition.date;
+/** Looks for newer news, and redraws only if there is some. */
+async function refreshNews() {
+  const previous = context;
   try {
     await loadNews();
-  } catch {
-    return; // Keep showing what we have.
+  } catch (problem) {
+    if (!(problem instanceof LockedError)) return; // Keep showing what we have.
+    context = null; // The passcode has changed, so ask for the new one.
   }
-  if (context?.edition.date !== previousDate) scrollPositions.delete('today');
   // Redrawing a story would interrupt reading, so only lists are refreshed.
-  if (!currentRoute.startsWith('story-')) await showCurrentRoute();
+  if (currentRoute.startsWith('story-')) return;
+  if (JSON.stringify(context) === JSON.stringify(previous)) return;
+  if (context?.edition.date !== previous?.edition.date) screenElement.scrollTop = 0;
+  await showCurrentRoute();
+}
+
+function refreshWhenReopened() {
+  const minutesSinceCheck = (Date.now() - lastCheckedAt) / 60_000;
+  if (document.visibilityState !== 'visible' || minutesSinceCheck < checkAgainAfterMinutes) return;
+  refreshNews();
+}
+
+/** Loads the day before the one on screen, so its arrow answers at once. */
+function prepareOlderDay() {
+  const { kind, date } = readRoute(shownRoute);
+  if (!context || !['today', 'edition'].includes(kind)) return;
+  const older = olderDay(date || context.edition.date, context.archive);
+  if (older) loadEdition(older).catch(() => {}); // Tapping the arrow will try again.
 }
 
 /* Moving between screens */
@@ -84,7 +105,9 @@ async function drawScreen(route) {
   if (kind === 'sections') return sectionsScreen(context);
   if (kind === 'section') return sectionScreen(context, id);
   if (kind === 'archive') return archiveScreen(context);
-  if (kind === 'edition') return pastEditionScreen(await loadEdition(date));
+  if (kind === 'edition') {
+    return pastEditionScreen(await loadEdition(date), context.archive);
+  }
   return todayScreen(context);
 }
 
@@ -114,7 +137,7 @@ function storiesInReadingOrder(stories) {
 
 function drawTabs() {
   const kind = readRoute(listRoute).kind;
-  const activeTab = ['section', 'archive', 'edition'].includes(kind) ? 'sections' : kind;
+  const activeTab = { section: 'sections', archive: 'today', edition: 'today' }[kind] ?? kind;
   tabsElement.innerHTML = [
     ['today', 'Today'],
     ['sections', 'Sections'],
@@ -149,6 +172,7 @@ async function showCurrentRoute() {
   if (currentRoute !== route) return;
   // Redrawing the same screen, such as when news arrives, isn't going anywhere.
   await moveTo(route === shownRoute ? 'none' : movement, () => showScreen(route, markup));
+  prepareOlderDay();
 }
 
 /** @param {string} route @param {string} markup */
@@ -245,7 +269,7 @@ window.addEventListener('popstate', (event) => {
 window.addEventListener('hashchange', showCurrentRoute);
 // iPhones show pressed styles only when a page listens for touches.
 document.addEventListener('touchstart', () => {}, { passive: true });
-document.addEventListener('visibilitychange', checkForNews);
+document.addEventListener('visibilitychange', refreshWhenReopened);
 screenElement.innerHTML = loadingScreen;
 // The service worker takes over after the first visit's news has loaded. Loading it
 // again lets the worker keep a copy, so the app opens offline from then on.
@@ -257,4 +281,7 @@ navigator.serviceWorker?.addEventListener('controllerchange', () => {
 });
 navigator.serviceWorker?.register('service-worker.js').catch(console.error);
 await loadSavedStories().catch(console.error); // Without storage, reading still works.
+await loadSavedNews();
+const openedFromCopy = context !== null;
 await showCurrentRoute();
+if (openedFromCopy) await refreshNews();

@@ -87,6 +87,9 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
   section. Stories without a picture gather under "In brief".
 - `movement.js` moves forward, back or sideways between screens, and not at all with Reduce Motion on.
 - `service-worker.js` keeps copies for offline use. News comes from the network first, then the copy.
+- The app opens from the phone's own copy, then checks for newer news and redraws only if there is some.
+  Pictures load as you scroll near them, and long lists are drawn the same way.
+- Arrows beside the date lead to the days on either side. The day before is loaded ahead of time.
 - `saved-stories.js` stores a full copy of each saved story on the phone.
 
 ## When something goes wrong

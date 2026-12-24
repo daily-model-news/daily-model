@@ -17,6 +17,13 @@ const fewestRounds = 600_000; // the same as KEY_ROUNDS in collector/lock.py
 /** @type {CryptoKey | undefined} */
 let key;
 
+/** The copy the service worker kept, which opens without waiting for the network. @param {string} path */
+async function savedCopy(path) {
+  const copy = await caches.match(path);
+  if (!copy) throw new Error(`${path} has no saved copy`);
+  return copy;
+}
+
 /** @param {string} path */
 async function download(path) {
   // "no-cache" asks whether the file has changed, instead of trusting an old copy.
@@ -25,10 +32,10 @@ async function download(path) {
   return response;
 }
 
-/** @param {string} name @param {CryptoKey} keyToUse */
-async function openFile(name, keyToUse) {
-  const locked = await (await download(`data/${name}`)).arrayBuffer();
-  return unlockFile(locked, name, keyToUse);
+/** @param {string} name @param {CryptoKey} keyToUse @param {boolean} [fromCopy] */
+async function openFile(name, keyToUse, fromCopy = false) {
+  const response = await (fromCopy ? savedCopy : download)(`data/${name}`);
+  return unlockFile(await response.arrayBuffer(), name, keyToUse);
 }
 
 /**
@@ -53,11 +60,11 @@ export async function unlockFile(locked, name, keyToUse) {
   return new Response(unzipped).json();
 }
 
-/** @param {string} name such as "archive.locked" */
-export async function loadLockedFile(name) {
+/** @param {string} name such as "archive.locked" @param {boolean} [fromCopy] */
+export async function loadLockedFile(name, fromCopy = false) {
   key ??= await useStore('keys', 'readonly', (store) => store.get('news')).catch(() => undefined);
   if (!key) throw new LockedError('No passcode has been entered');
-  return openFile(name, key);
+  return openFile(name, key, fromCopy);
 }
 
 /**
