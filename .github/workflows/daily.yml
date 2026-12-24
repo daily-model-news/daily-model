@@ -1,7 +1,8 @@
 # Builds each day's edition and publishes the app.
 #
-# On a schedule, or when started by hand: collect the news, lock it, save it, publish it.
-# When code is pushed: run every check, then publish the app with the editions it has.
+# Every run checks the code first. Then:
+#   on a schedule, or when started by hand: collect the news, lock it, save it, publish it
+#   when code is pushed: publish the app with the editions it already has
 
 name: Daily edition
 
@@ -25,11 +26,13 @@ permissions:
 
 jobs:
   check:
-    if: github.event_name == 'push'
+    # Runs every time, so code that fails can't be published by a later scheduled run.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
@@ -42,28 +45,41 @@ jobs:
           npm ci --ignore-scripts --silent
       - run: ./check.sh
 
-  publish:
+  build:
     needs: check
-    # The checks are skipped on scheduled runs, and a skipped job still counts as fine.
-    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
-      contents: write # saves the locked edition
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      contents: write # for the last step, which saves the locked edition
+    env:
+      # Web pages are read inside this sealed container. The digest pins its exact contents.
+      SANDBOX: python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+      PACKAGES: ${{ github.workspace }}/../sandbox-packages
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main # the newest editions, even if this run had to wait
+          persist-credentials: false
+      - name: Use the newest locked editions
+        run: |
+          git fetch --quiet origin main
+          git checkout --quiet FETCH_HEAD -- data/locked
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      - run: pip install --quiet --require-hashes -r requirements.txt
+      - name: Install the lock
+        run: |
+          pip install --quiet --require-hashes --only-binary :all: -r requirements-lock.txt
 
+      - name: Prepare the sealed container
+        if: github.event_name != 'push'
+        run: |
+          mkdir -p "$PACKAGES"
+          docker run --rm --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp \
+            --volume "$PWD/requirements.txt:/requirements.txt:ro" \
+            --volume "$PACKAGES:/packages" \
+            "$SANDBOX" pip install --quiet --no-cache-dir --require-hashes \
+            --only-binary :all: --target /packages -r /requirements.txt
       - name: Unlock past editions
         if: github.event_name != 'push'
         env:
@@ -71,15 +87,41 @@ jobs:
         run: python -m collector.vault unlock
       - name: Collect today's news
         if: github.event_name != 'push'
-        run: python -m collector
+        timeout-minutes: 8
+        # The container can change only the readable editions. It can't see the passcode, the
+        # permission to save or publish, or any other file on this machine.
+        run: |
+          docker run --rm --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges --memory 4g --pids-limit 256 \
+            --user "$(id -u):$(id -g)" --workdir /app \
+            --env HOME=/tmp --env GITHUB_ACTIONS=true \
+            --env PYTHONPATH=/packages --env PYTHONDONTWRITEBYTECODE=1 \
+            --volume "$PACKAGES:/packages:ro" \
+            --volume "$PWD/collector:/app/collector:ro" \
+            --volume "$PWD/data:/app/data" \
+            --volume "$PWD/data/locked:/app/data/locked:ro" \
+            "$SANDBOX" python -m collector
       - name: Lock today's edition
         if: github.event_name != 'push'
         env:
           DAILY_MODEL_PASSCODE: ${{ secrets.DAILY_MODEL_PASSCODE }}
         run: python -m collector.vault lock
+
+      - name: Put the site together
+        run: python -m collector.site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
       - name: Save the locked edition
         if: github.event_name != 'push'
+        env:
+          TOKEN: ${{ github.token }}
         run: |
+          mv data/locked "$RUNNER_TEMP/locked"
+          git fetch --quiet origin main
+          git checkout --quiet --force -B main FETCH_HEAD
+          rm -rf data/locked
+          mv "$RUNNER_TEMP/locked" data/locked
           git add data/locked
           if git diff --cached --quiet; then
             echo "Nothing new to save"
@@ -88,12 +130,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit --quiet -m "Save the edition for $(TZ=America/Sao_Paulo date +%F)"
-          git pull --quiet --rebase origin main
-          git push --quiet
+          git push --quiet "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" main
 
-      - run: python -m collector.site
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: site
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

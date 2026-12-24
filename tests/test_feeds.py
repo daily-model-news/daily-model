@@ -1,6 +1,7 @@
 """Reading news feeds, including broken ones."""
 
 from datetime import UTC, datetime
+from pathlib import Path
 
 from collector.feeds import collect_feeds
 from collector.settings import Feed
@@ -61,3 +62,21 @@ def test_one_broken_feed_does_not_stop_the_others() -> None:
     stories, unavailable = collect_feeds(feeds, NOW, fetch)
     assert len(stories) == 1
     assert unavailable == ["Down", "Odd"]
+
+
+def test_one_malformed_link_does_not_cost_the_whole_feed() -> None:
+    bad = entry("Bad link").replace("https://news.com/Bad-link", "https://[oops")
+    content = feed_with(bad, entry("Fresh news"))
+    stories, unavailable = collect_feeds([Feed("News", "https://n.com")], NOW, lambda url: content)
+    assert [story.headline for story in stories] == ["Fresh news"]
+    assert unavailable == []
+
+
+def test_a_feed_cannot_name_a_file_on_this_computer(tmp_path: Path) -> None:
+    local = tmp_path / "local.xml"
+    local.write_bytes(feed_with(entry("Private file")))
+    stories, unavailable = collect_feeds(
+        [Feed("News", "https://n.com")], NOW, lambda url: str(local).encode()
+    )
+    assert stories == []
+    assert unavailable == ["News"]

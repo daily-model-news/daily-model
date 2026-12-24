@@ -1,5 +1,6 @@
 """Reads recent stories from the news feeds listed in settings.py."""
 
+import io
 import re
 from calendar import timegm
 from collections.abc import Callable
@@ -9,6 +10,7 @@ from typing import Any
 
 import feedparser
 
+from collector.log import note
 from collector.models import Link, Story
 from collector.sections import choose_section
 from collector.settings import FEEDS, NEWS_MAX_AGE_HOURS, SHORTEST_ARTICLE, STORIES_PER_FEED, Feed
@@ -36,7 +38,7 @@ def collect_feeds(
         try:
             return read_feed(feed, fetch(feed.url), now)
         except Exception as problem:
-            print(f"  {feed.name}: unavailable ({problem})")
+            note(f"{feed.name} was unavailable", str(problem))
             return None
 
     with ThreadPoolExecutor(max_workers=8) as workers:
@@ -48,7 +50,7 @@ def collect_feeds(
 
 def read_feed(feed: Feed, content: bytes, now: datetime) -> list[Story]:
     """Turns one feed into stories, newest first."""
-    parsed = feedparser.parse(content)
+    parsed = feedparser.parse(io.BytesIO(content))  # never a file name
     if not parsed.entries:
         raise ValueError("the feed had no stories")
 
@@ -73,7 +75,10 @@ def published_at(entry: Any) -> datetime | None:
 
 def read_entry(feed: Feed, entry: Any) -> Story | None:
     headline = plain_text(entry.get("title", ""))
-    url = clean_url(entry.get("link", ""))
+    try:
+        url = clean_url(entry.get("link", ""))
+    except ValueError:  # One malformed link shouldn't cost the whole feed.
+        return None
     body = entry["content"][0]["value"] if entry.get("content") else ""
     summary = shorten(plain_text(entry.get("summary", "") or body), LONGEST_SUMMARY)
     if not headline or not url:

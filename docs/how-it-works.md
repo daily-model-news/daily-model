@@ -49,12 +49,16 @@ The site and code are public, so editions are locked with a passcode (`lock.py` 
 - Readable editions never enter git or the site.
 - The passcode comes from the `DAILY_MODEL_PASSCODE` secret on GitHub. On a computer, the script asks.
 - It must have at least 16 characters, because anyone can download the locked files and keep guessing.
+  Five words chosen at random are strong enough. A phrase you thought of may not be.
+- Changing it protects only what is locked afterwards. Older copies stay in git history and still open
+  with the old passcode.
 - A passcode that doesn't fit the locked editions stops the job and changes nothing.
 - The phone keeps a key made from the passcode, not the passcode itself.
 - `data/locked/lock.json` isn't secret. Keep it, because replacing it signs the phone out.
 - A forgotten passcode can't be recovered from the locked files.
 
-What stays visible to anyone: the app's code, the dates of editions, and their file sizes.
+What stays visible to anyone: the app's code, the dates of editions, their file sizes, and which
+sources were unavailable. The first commits also list the lead headlines of December 21–24, 2026.
 
 ## 3. Publishing (`.github/workflows/daily.yml`)
 
@@ -63,7 +67,18 @@ collects the news, locks the result, saves it to the repository, and publishes t
 `python -m collector.site` puts the app and the locked editions together in `site/`. The app's version
 is made from its files' contents, so phones update whenever any file changes.
 
-When code is pushed, every check runs first. Code that fails is never published.
+Every run checks the code first. Code that fails is never published.
+
+The work is split so that a hostile web page has nothing to steal:
+
+| Part | Can read web pages | Can see the passcode | Can change the site |
+|---|---|---|---|
+| Sealed container that collects the news | Yes | No | No |
+| Lock and save | No | Yes | Saves locked editions |
+| Publish | No | No | Yes |
+
+`web.py` treats every page as hostile. It opens only secure public sites, checks each redirect, and stops
+at a fixed size and time. Story details never appear in GitHub's logs, which are public.
 
 ## 4. Reading (`web/`)
 

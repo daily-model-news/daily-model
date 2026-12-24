@@ -12,6 +12,7 @@ import { useStore } from './storage.js';
 export class LockedError extends Error {}
 
 const nonceBytes = 12;
+const fewestRounds = 600_000; // the same as KEY_ROUNDS in collector/lock.py
 
 /** @type {CryptoKey | undefined} */
 let key;
@@ -73,8 +74,12 @@ export async function unlockWith(passcode) {
 
 /** @param {string} passcode @param {import('./types').LockSettings} settings */
 async function makeKey(passcode, { salt, rounds }) {
+  if (!(rounds >= fewestRounds)) throw new Error('The lock settings are too weak to trust');
   // Forgives stray spaces, such as the one iPhone keyboards add after a word.
-  const tidy = passcode.normalize('NFKC').trim().split(/\s+/).join(' ');
+  const tidy = passcode
+    .normalize('NFKC')
+    .replace(/[ \t\r\n]+/g, ' ')
+    .replace(/^ | $/g, '');
   const material = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(tidy),

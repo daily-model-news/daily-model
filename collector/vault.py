@@ -14,7 +14,7 @@ from cryptography.exceptions import InvalidTag
 
 from collector.lock import (
     PasscodeError,
-    load_or_create_salt,
+    load_or_create_settings,
     lock,
     make_key,
     read_new_passcode,
@@ -58,7 +58,7 @@ def unlock_editions(passcode: str, data_folder: Path = DATA_FOLDER) -> int:
 
 def change_passcode(new_passcode: str, data_folder: Path = DATA_FOLDER) -> int:
     check_nothing_is_missing(data_folder)
-    key = make_key(new_passcode, load_or_create_salt(salt_path(data_folder)))
+    key = make_key(new_passcode, load_or_create_settings(settings_path(data_folder)))
     files = readable_files(data_folder)
     for path, name in files:
         locked_path = data_folder / LOCKED_FOLDER_NAME / name
@@ -68,7 +68,7 @@ def change_passcode(new_passcode: str, data_folder: Path = DATA_FOLDER) -> int:
 
 def open_vault(passcode: str, data_folder: Path) -> bytes:
     """Returns the key, after making sure it fits the editions that are already locked."""
-    key = make_key(passcode, load_or_create_salt(salt_path(data_folder)))
+    key = make_key(passcode, load_or_create_settings(settings_path(data_folder)))
     for locked_path, name in locked_files(data_folder):
         try:
             unlock(locked_path.read_bytes(), name, key)
@@ -90,8 +90,11 @@ def check_nothing_is_missing(data_folder: Path) -> None:
 
 def readable_files(data_folder: Path) -> list[tuple[Path, str]]:
     paths = [data_folder / "archive.json", *sorted((data_folder / "editions").glob("*.json"))]
+    # The collector never makes shortcuts, so one could only be an attempt to read another file.
     return [
-        (path, path.relative_to(data_folder).with_suffix(".locked").as_posix()) for path in paths
+        (path, path.relative_to(data_folder).with_suffix(".locked").as_posix())
+        for path in paths
+        if not path.is_symlink()
     ]
 
 
@@ -102,7 +105,7 @@ def locked_files(data_folder: Path) -> list[tuple[Path, str]]:
     ]
 
 
-def salt_path(data_folder: Path) -> Path:
+def settings_path(data_folder: Path) -> Path:
     return data_folder / LOCKED_FOLDER_NAME / "lock.json"
 
 

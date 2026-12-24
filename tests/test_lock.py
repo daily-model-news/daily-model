@@ -1,5 +1,6 @@
 """Locking the site, so nothing readable is ever published."""
 
+import json
 from datetime import date
 from pathlib import Path
 
@@ -7,18 +8,29 @@ import pytest
 from cryptography.exceptions import InvalidTag
 
 from collector.edition import arrange_edition, save_edition
-from collector.lock import PASSCODE_SETTING, PasscodeError, lock, make_key, read_passcode, unlock
+from collector.lock import (
+    KEY_ROUNDS,
+    PASSCODE_SETTING,
+    LockSettings,
+    PasscodeError,
+    check_strength,
+    load_or_create_settings,
+    lock,
+    make_key,
+    read_passcode,
+    unlock,
+)
 from collector.models import Link, Story
 from collector.site import build_site
 from collector.vault import change_passcode, lock_editions, unlock_editions
 
 PASSCODE = "example words for tests only"
-SALT = b"0123456789abcdef"
+SETTINGS = LockSettings(b"0123456789abcdef", KEY_ROUNDS)
 
 
 @pytest.fixture(scope="module")
 def key() -> bytes:
-    return make_key(PASSCODE, SALT)
+    return make_key(PASSCODE, SETTINGS)
 
 
 def test_the_right_key_opens_a_file(key: bytes) -> None:
@@ -27,7 +39,7 @@ def test_the_right_key_opens_a_file(key: bytes) -> None:
 
 def test_a_wrong_passcode_does_not(key: bytes) -> None:
     with pytest.raises(InvalidTag):
-        unlock(lock(b"news", "a", key), "a", make_key("some other words", SALT))
+        unlock(lock(b"news", "a", key), "a", make_key("some other words", SETTINGS))
 
 
 def test_altered_or_swapped_files_are_refused(key: bytes) -> None:
@@ -39,7 +51,7 @@ def test_altered_or_swapped_files_are_refused(key: bytes) -> None:
 
 
 def test_stray_spaces_in_a_passcode_are_forgiven(key: bytes) -> None:
-    assert make_key(f"  {PASSCODE.replace(' ', '  ')} ", SALT) == key
+    assert make_key(f"  {PASSCODE.replace(' ', '  ')} ", SETTINGS) == key
 
 
 def test_short_passcodes_are_refused(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -110,3 +122,23 @@ def test_the_passcode_can_be_changed_without_a_new_salt(tmp_path: Path) -> None:
     change_passcode("a different set of words", tmp_path)
     assert unlock_editions("a different set of words", tmp_path) == 2
     assert (tmp_path / "locked" / "lock.json").read_bytes() == salt
+
+
+def test_long_but_guessable_passcodes_are_refused() -> None:
+    for weak in ("aaaaaaaaaaaaaaaaaaaa", "passwordpassword", "1234567890123456"):
+        with pytest.raises(PasscodeError, match="easy to guess"):
+            check_strength(weak)
+    assert check_strength(PASSCODE) == PASSCODE
+
+
+def test_weakened_lock_settings_are_refused(tmp_path: Path) -> None:
+    path = tmp_path / "lock.json"
+    path.write_text(json.dumps({"salt": "MDEyMzQ1Njc4OWFiY2RlZg==", "rounds": 1}))
+    with pytest.raises(PasscodeError, match="weaker"):
+        load_or_create_settings(path)
+
+
+def test_shortcuts_to_other_files_are_not_locked(tmp_path: Path) -> None:
+    make_data(tmp_path)
+    (tmp_path / "editions" / "2026-01-06.json").symlink_to("/etc/hosts")
+    assert lock_editions(PASSCODE, tmp_path) == 2

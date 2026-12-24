@@ -9,11 +9,12 @@ dependencies = [
   "feedparser",     # reads news feeds, including slightly broken ones
   "imagesize",      # checks a picture's shape without opening it
   "trafilatura",    # picks the article out of a web page
-  "requests",       # downloads pages
+  "urllib3",        # downloads pages
+  "certifi",        # the list of trusted certificate authorities
 ]
 
 [project.optional-dependencies]
-checks = ["mypy", "pytest", "ruff", "types-requests"]
+checks = ["mypy", "pytest", "ruff"]
 
 [tool.setuptools]
 packages = ["collector"]

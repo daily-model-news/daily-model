@@ -3,11 +3,10 @@
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
-import requests
-
+from collector.log import note
 from collector.models import Link, LinkStatus, Story
 from collector.text import site_of
-from collector.web import Page, download, is_safe_address
+from collector.web import DownloadError, Page, UnsafeAddressError, download
 
 PAGE_IS_GONE = {404, 410}
 ENOUGH_TO_CHECK_BYTES = 1_000
@@ -24,7 +23,7 @@ def check_links(stories: list[Story]) -> list[Story]:
         for link in story.links:
             link.status = statuses[link.url]
             if link.status == "broken":
-                print(f"  Removed a broken link from “{story.headline}”: {link.url}")
+                note("Removed a broken link", f"{story.headline} {link.url}")
         story.links = [link for link in story.links if link.status != "broken"]
         if story.links:
             kept.append(story)
@@ -32,13 +31,11 @@ def check_links(stories: list[Story]) -> list[Story]:
 
 
 def check_link(url: str) -> LinkStatus:
-    if not is_safe_address(url):
-        return "broken"
     try:
         return judge_page(url, download(url, ENOUGH_TO_CHECK_BYTES))
-    except requests.exceptions.InvalidURL:
+    except UnsafeAddressError:
         return "broken"
-    except requests.RequestException:
+    except DownloadError:
         # The site may only be slow or busy, so the reader can still try it.
         return "unchecked"
 

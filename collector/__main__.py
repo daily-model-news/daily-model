@@ -30,6 +30,7 @@ from collector.edition import (
 )
 from collector.feeds import fetch_all_feeds
 from collector.links import check_links
+from collector.log import note
 from collector.merge import merge_duplicate_stories
 from collector.models import TldrIssue
 from collector.pictures import add_pictures
@@ -56,7 +57,7 @@ def build_edition(now: datetime) -> int:
     try:
         issue = fetch_latest_issue(today)
     except Exception as problem:  # The other sources can still fill an edition.
-        print(f"  TLDR AI: unavailable ({problem})")
+        note("TLDR AI was unavailable", str(problem))
         unavailable.append("TLDR AI")
     if issue:
         mark_big_stories(issue)

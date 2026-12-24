@@ -19,11 +19,11 @@ export const sectionName = (/** @type {string} */ id) =>
   sections.find((section) => section.id === id)?.name ?? 'More news';
 
 /** @param {Story} story @param {string} date */
-export const storyRoute = (story, date) => `#story-${date}-${story.id}`;
+export const storyRoute = (story, date) => `#story-${escapeText(date)}-${escapeText(story.id)}`;
 
 /** @param {Story} story @param {string} date */
 export const saveButton = (story, date) => `
-  <button class="save-button" data-save="${story.id}" data-date="${date}"
+  <button class="save-button" data-save="${escapeText(story.id)}" data-date="${escapeText(date)}"
     aria-pressed="${isSaved(story.id)}" aria-label="Save: ${escapeText(story.headline)}">
     ${icon('saved')}
   </button>`;
@@ -43,7 +43,7 @@ const teaser = (story) =>
 export const pictureOf = (story, className) =>
   story.picture
     ? `<img class="${className}" src="${safeUrl(story.picture.url)}" alt=""
-        width="${story.picture.width}" height="${story.picture.height}" referrerpolicy="no-referrer">`
+        width="${Number(story.picture.width)}" height="${Number(story.picture.height)}" referrerpolicy="no-referrer">`
     : '';
 
 /** @param {Story} story @param {string} date @param {string} [note] */
@@ -95,7 +95,7 @@ export const sectionStrip = (currentRoute, filledSections) => `
 /** @param {string} backRoute @param {string} backLabel @param {string} [action] */
 export const topBar = (backRoute, backLabel, action = '') => `
   <div class="top-bar">
-    <a class="top-bar__back" href="#${backRoute}">${icon('back')}${escapeText(backLabel)}</a>
+    <a class="top-bar__back" href="#${escapeText(backRoute)}">${icon('back')}${escapeText(backLabel)}</a>
     ${action}
   </div>`;
 
@@ -121,7 +121,7 @@ export const rowList = (rows) => `
   <ul class="section-list">
     ${rows
       .map(
-        ({ href, title, note, detail }) => `<li><a href="${href}">
+        ({ href, title, note, detail }) => `<li><a href="${escapeText(href)}">
           <span><b>${escapeText(title)}</b><small>${escapeText(note)}</small></span>
           <p>${escapeText(detail)}</p></a></li>`,
       )

@@ -8,8 +8,10 @@
 const version = '__VERSION__';
 const appFiles = ['__APP_FILES__'];
 
-const appCacheName = `app-${version}`;
-const newsCacheName = 'news';
+// Other sites at this address share the same storage, so these names must be our own.
+const appCachePrefix = 'daily-model-app-';
+const appCacheName = `${appCachePrefix}${version}`;
+const newsCacheName = 'daily-model-news';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -28,7 +30,7 @@ self.addEventListener('activate', (event) => {
       .then((names) =>
         Promise.all(
           names
-            .filter((name) => name.startsWith('app-') && name !== appCacheName)
+            .filter((name) => name.startsWith(appCachePrefix) && name !== appCacheName)
             .map((name) => caches.delete(name)),
         ),
       )
@@ -49,7 +51,8 @@ async function newestNews(request) {
   const cache = await caches.open(newsCacheName);
   try {
     const response = await fetch(request);
-    if (response.ok) await cache.put(request, response.clone());
+    if (!response.ok) return (await cache.match(request)) ?? response;
+    await cache.put(request, response.clone());
     return response;
   } catch (problem) {
     const copy = await cache.match(request);

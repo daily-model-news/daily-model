@@ -1,5 +1,6 @@
 """Reads the latest TLDR AI issue from TLDR's public website."""
 
+import io
 import re
 from datetime import date, timedelta
 
@@ -27,7 +28,7 @@ HEADLINE_NOTE = re.compile(
 
 def fetch_latest_issue(today: date) -> TldrIssue | None:
     """Returns the newest issue, or None when it is too old to be news."""
-    feed = feedparser.parse(download_or_fail(TLDR_FEED))
+    feed = feedparser.parse(io.BytesIO(download_or_fail(TLDR_FEED)))
     dated_links = [
         (date.fromisoformat(match.group(1)), entry.link)
         for entry in feed.entries
@@ -73,7 +74,10 @@ def read_story(article: Tag, heading: str, issue_url: str) -> Story | None:
     if "(sponsor)" in raw_headline.lower():
         return None
 
-    source_url = clean_url(str(anchor["href"]))
+    try:
+        source_url = clean_url(str(anchor["href"]))
+    except ValueError:
+        return None
     headline = HEADLINE_NOTE.sub("", raw_headline)
     summary = plain_text(str(body))
     return Story(

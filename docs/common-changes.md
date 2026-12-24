@@ -27,8 +27,8 @@ Open `web/design/index.html` through a local server to see every component.
 
 **Change when it runs.** Edit the `cron` line in `.github/workflows/daily.yml`.
 
-**Update the pinned Python packages.** Run `pip-compile --generate-hashes --strip-extras` on
-`pyproject.toml` to rebuild `requirements.txt`, and again with `--extra checks` for
-`requirements-checks.txt`.
+**Update the pinned Python packages.** Use `pip-compile --generate-hashes --strip-extras` to rebuild
+`requirements.txt` (from `pyproject.toml`), `requirements-checks.txt` (the same, with `--extra checks`)
+and `requirements-lock.txt` (only `cryptography`, at the same version).
 
 **Change the app's icon.** Edit `web/images/app-icon.svg`, then export it as PNG at 180 and 512.

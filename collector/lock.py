@@ -9,8 +9,10 @@ import base64
 import gzip
 import json
 import os
+import re
 import sys
 import unicodedata
+from dataclasses import dataclass
 from getpass import getpass
 from pathlib import Path
 
@@ -23,7 +25,9 @@ PASSCODE_SETTING = "DAILY_MODEL_PASSCODE"
 # Anyone can download the locked files and guess for as long as they like, so a short
 # code such as a 4-digit PIN would give no real protection.
 SHORTEST_PASSCODE = 16
+FEWEST_DIFFERENT_CHARACTERS = 8
 
+# Never lower this. The phone refuses fewer rounds, because they make guessing cheaper.
 KEY_ROUNDS = 600_000
 KEY_BYTES = 32
 SALT_BYTES = 16
@@ -44,7 +48,7 @@ def read_passcode() -> str:
 
 def read_new_passcode() -> str:
     """Asks twice, because a hidden typing mistake would lock the reader out."""
-    passcode = check_length(ask("New passcode (nothing shows as you type): "))
+    passcode = check_strength(ask("New passcode (nothing shows as you type): "))
     if tidy(ask("The same passcode again: ")) != tidy(passcode):
         raise PasscodeError("Those didn't match, so nothing was changed.")
     return passcode
@@ -59,32 +63,51 @@ def ask(question: str) -> str:
 def check_length(passcode: str) -> str:
     if len(tidy(passcode)) < SHORTEST_PASSCODE:
         raise PasscodeError(
-            f"Use at least {SHORTEST_PASSCODE} characters. Four or five random words work well."
+            f"Use at least {SHORTEST_PASSCODE} characters. Five words chosen at random work well."
         )
     return passcode
 
 
+def check_strength(passcode: str) -> str:
+    """Refuses long passcodes that are still easy to guess, such as one word repeated."""
+    text = check_length(passcode)
+    if len(set(tidy(text))) < FEWEST_DIFFERENT_CHARACTERS or tidy(text).isdigit():
+        raise PasscodeError("That's too easy to guess. Use five words chosen at random.")
+    return text
+
+
 def tidy(passcode: str) -> str:
     """Forgives stray spaces and different ways of typing the same accented letter."""
-    return " ".join(unicodedata.normalize("NFKC", passcode).split())
+    return re.sub(r"[ \t\r\n]+", " ", unicodedata.normalize("NFKC", passcode)).strip(" ")
 
 
-def load_or_create_salt(settings_path: Path) -> bytes:
-    """The salt makes this site's key unique. It isn't secret.
+@dataclass(frozen=True)
+class LockSettings:
+    """What the phone needs, besides the passcode, to make the same key. None of it is secret."""
 
-    It is kept between builds, because a new one would sign the phone out.
-    """
-    if settings_path.exists():
-        return base64.b64decode(json.loads(settings_path.read_text())["salt"])
-    salt = os.urandom(SALT_BYTES)
-    settings = {"salt": base64.b64encode(salt).decode(), "rounds": KEY_ROUNDS}
-    settings_path.parent.mkdir(parents=True, exist_ok=True)
-    settings_path.write_text(json.dumps(settings, indent=2) + "\n")
-    return salt
+    salt: bytes
+    rounds: int
 
 
-def make_key(passcode: str, salt: bytes) -> bytes:
-    calculation = PBKDF2HMAC(algorithm=SHA256(), length=KEY_BYTES, salt=salt, iterations=KEY_ROUNDS)
+def load_or_create_settings(path: Path) -> LockSettings:
+    """These are kept between builds, because new ones would sign the phone out."""
+    if path.exists():
+        saved = json.loads(path.read_text())
+        settings = LockSettings(base64.b64decode(saved["salt"]), saved["rounds"])
+        if settings.rounds < KEY_ROUNDS:
+            raise PasscodeError("The lock settings are weaker than this version allows.")
+        return settings
+    settings = LockSettings(os.urandom(SALT_BYTES), KEY_ROUNDS)
+    contents = {"salt": base64.b64encode(settings.salt).decode(), "rounds": settings.rounds}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(contents, indent=2) + "\n")
+    return settings
+
+
+def make_key(passcode: str, settings: LockSettings) -> bytes:
+    calculation = PBKDF2HMAC(
+        algorithm=SHA256(), length=KEY_BYTES, salt=settings.salt, iterations=settings.rounds
+    )
     return calculation.derive(tidy(passcode).encode())
 
 

@@ -9,12 +9,12 @@ import re
 from urllib.parse import urljoin
 
 import imagesize
-import requests
 from bs4 import BeautifulSoup
 
 from collector.links import main_link
+from collector.log import note
 from collector.models import Picture, Story
-from collector.web import download, is_safe_address
+from collector.web import DownloadError, download, is_safe_address
 
 MEANINGLESS = re.compile(
     r"logo|icon|avatar|default|placeholder|favicon|opengraph\.githubassets|og[-_]?image\.(?:png|jpg)",
@@ -27,10 +27,11 @@ WIDEST_SHAPE = 2.4
 
 def add_pictures(big_stories: list[Story]) -> None:
     for story in big_stories:
+        # One awkward page must never stop the edition, whatever went wrong with it.
         try:
             story.picture = find_picture(story)
-        except requests.RequestException as problem:
-            print(f"  No picture for “{story.headline}” ({problem})")
+        except Exception as problem:
+            note("Skipped a picture", f"{story.headline} ({problem})")
 
 
 def find_picture(story: Story) -> Picture | None:
@@ -61,7 +62,7 @@ def is_site_banner(picture_url: str, page_url: str) -> bool:
     home_url = urljoin(page_url, "/")
     try:
         home = download(home_url)
-    except requests.RequestException:
+    except DownloadError:
         return False
     return picture_url == shared_picture_url(home.content.decode("utf-8", "replace"), home_url)
 

@@ -27,7 +27,9 @@ FEWEST_STORIES = 5
 REPEAT_CHECK_DAYS = 14
 
 REQUEST_TIMEOUT_SECONDS = 15
+DOWNLOAD_SECONDS = 30  # for one whole download, however slowly it arrives
 LARGEST_DOWNLOAD_BYTES = 6_000_000
+LARGEST_ARTICLE_PAGE_BYTES = 3_000_000
 USER_AGENT_NAME = "DailyModelReader"
 USER_AGENT = f"Mozilla/5.0 (compatible; {USER_AGENT_NAME}/1.0; personal news reader)"
 

@@ -9,14 +9,19 @@ from functools import cache
 from urllib.parse import urljoin
 from urllib.robotparser import RobotFileParser
 
-import requests
 import trafilatura
 
 from collector.links import main_link
+from collector.log import note
 from collector.models import Story
-from collector.settings import SHORTEST_ARTICLE, SITES_WITHOUT_ARTICLES, USER_AGENT_NAME
+from collector.settings import (
+    LARGEST_ARTICLE_PAGE_BYTES,
+    SHORTEST_ARTICLE,
+    SITES_WITHOUT_ARTICLES,
+    USER_AGENT_NAME,
+)
 from collector.text import HEADING_MARK, key_words, paragraphs, site_of
-from collector.web import download
+from collector.web import DownloadError, download
 
 LONGEST_LABEL = 60
 
@@ -36,7 +41,7 @@ def add_article(story: Story) -> None:
     try:
         article = fetch_article(main_link(story).url, story.headline)
     except Exception as problem:
-        print(f"  No full article for “{story.headline}” ({problem})")
+        note("Kept only the summary of a story", f"{story.headline} ({problem})")
         return
     story.article = article
     story.article_source = main_link(story).name
@@ -48,7 +53,7 @@ def fetch_article(url: str, headline: str) -> list[str]:
         raise ValueError("its pages only describe the paper")
     if not allows_scripts(url):
         raise ValueError("the site asks scripts not to read it")
-    page = download(url)
+    page = download(url, LARGEST_ARTICLE_PAGE_BYTES)
     if page.status != 200:
         raise ValueError(f"the site answered {page.status}")
     if page.content.startswith(b"%PDF"):
@@ -107,7 +112,7 @@ def read_site_rules(rules_url: str) -> RobotFileParser:
     try:
         page = download(rules_url)
         lines = page.content.decode("utf-8", "replace").splitlines() if page.status == 200 else []
-    except requests.RequestException:
+    except DownloadError:
         lines = []  # No rules to be found, so the usual ones apply.
     rules.parse(lines)
     return rules
