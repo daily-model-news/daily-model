@@ -1,0 +1,81 @@
+"""Builds today's edition. Run it with: python -m collector
+
+To build a missed day instead: python -m collector --day 2026-12-23
+Only stories that are still in the news feeds can be found for a past day.
+
+The steps, in order:
+  1. Read the latest TLDR AI issue and find its big stories.
+  2. Read the other news feeds.
+  3. Combine stories about the same news.
+  4. Check every link.
+  5. Find pictures for the big stories.
+  6. Arrange and save the edition.
+
+No AI is used in any step.
+"""
+
+import argparse
+import sys
+from datetime import UTC, date, datetime, time
+
+from collector.big_stories import mark_big_stories
+from collector.edition import (
+    EditionTooSmallError,
+    arrange_edition,
+    recently_printed_ids,
+    save_edition,
+)
+from collector.feeds import fetch_all_feeds
+from collector.links import check_links
+from collector.merge import merge_duplicate_stories
+from collector.models import TldrIssue
+from collector.pictures import add_pictures
+from collector.settings import DATA_FOLDER, TIMEZONE
+from collector.tldr import fetch_latest_issue
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Builds an edition of The Daily Model.")
+    parser.add_argument("--day", type=date.fromisoformat, help="a past day, such as 2026-12-23")
+    past_day: date | None = parser.parse_args().day
+    if past_day:
+        return build_edition(datetime.combine(past_day, time(23, 59), TIMEZONE))
+    return build_edition(datetime.now(UTC))
+
+
+def build_edition(now: datetime) -> int:
+    """Returns 0 when an edition was saved, or 1 so that GitHub reports a failure."""
+    today = now.astimezone(TIMEZONE).date()
+    print(f"Building the edition for {today}")
+
+    unavailable = []
+    issue: TldrIssue | None = None
+    try:
+        issue = fetch_latest_issue(today)
+    except Exception as problem:  # The other sources can still fill an edition.
+        print(f"  TLDR AI: unavailable ({problem})")
+        unavailable.append("TLDR AI")
+    if issue:
+        mark_big_stories(issue)
+
+    feed_stories, failed_feeds = fetch_all_feeds(now)
+    stories = merge_duplicate_stories((issue.stories if issue else []) + feed_stories)
+    stories = check_links(stories)
+    add_pictures([story for story in stories if story.is_big])
+
+    try:
+        edition = arrange_edition(
+            today, stories, recently_printed_ids(DATA_FOLDER, today), unavailable + failed_feeds
+        )
+    except EditionTooSmallError as problem:
+        print(f"Not saved, so the last edition stays up: {problem}")
+        return 1
+
+    path = save_edition(edition, DATA_FOLDER)
+    from_tldr = sum(story.is_from_tldr for story in edition.stories)
+    print(f"Saved {len(edition.stories)} stories ({from_tldr} from TLDR) to {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

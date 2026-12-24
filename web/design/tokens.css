@@ -1,0 +1,74 @@
+/*
+ * Design tokens: every color, size and space used by the app.
+ *
+ * Screens and components never use raw values. To change the look of the
+ * whole app, change a value here.
+ */
+
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('fonts/source-serif-4.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Color: light-dark(light value, dark value) */
+  --color-page: light-dark(#ffffff, #121212);
+  --color-text: light-dark(#121212, #ededed);
+  --color-secondary: light-dark(#5a5a5a, #a6a6a6);
+  --color-accent: light-dark(#1f4e8c, #8db8f0);
+  --color-rule: light-dark(#dcdcdc, #333333);
+  --color-wash: light-dark(#f3f5f8, #1d2126);
+
+  /* Typefaces */
+  --font-reading: 'Source Serif 4', Georgia, serif;
+  --font-interface: 'Inter', system-ui, sans-serif;
+
+  /*
+   * Text sizes. One unit is 1/17 of the root size because 17 is the iPhone's
+   * standard body size, so text follows the phone's own text size setting.
+   */
+  --unit: calc(1rem / 17);
+  --text-lead: calc(30 * var(--unit));
+  --text-headline: calc(21 * var(--unit));
+  --text-brief: calc(18 * var(--unit));
+  --text-summary: calc(16 * var(--unit));
+  --text-label: calc(13 * var(--unit));
+
+  /* Spacing: steps of 4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --page-margin: 20px;
+
+  --touch-target: 44px;
+  --motion: 160ms ease-out;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}

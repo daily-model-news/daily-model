@@ -1,0 +1,55 @@
+"""Puts the app and its editions together in one folder, ready to publish.
+
+Run it with: python -m collector.site
+"""
+
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+from collector.settings import DATA_FOLDER
+
+PROJECT_FOLDER = Path(__file__).parent.parent
+APP_FOLDER = PROJECT_FOLDER / "web"
+SITE_FOLDER = PROJECT_FOLDER / "site"
+
+# Design documents and type notes are for people working on the app, not for the phone.
+LEFT_OUT = ("index.html", "reference.*", "mockup*")
+
+
+def build_site(site_folder: Path = SITE_FOLDER) -> None:
+    if site_folder.exists():
+        shutil.rmtree(site_folder)
+    shutil.copytree(APP_FOLDER, site_folder, ignore=choose_left_out_files)
+    app_files = sorted(
+        path.relative_to(site_folder).as_posix()
+        for path in site_folder.rglob("*")
+        if path.is_file() and path.name != "service-worker.js"
+    )
+    fill_in_service_worker(site_folder, app_files)
+    shutil.copytree(DATA_FOLDER, site_folder / "data")
+
+
+def choose_left_out_files(folder: str, names: list[str]) -> set[str]:
+    left_out = {name for name in names if name.endswith(".d.ts") or name.startswith(".")}
+    if Path(folder).name == "design":
+        left_out |= shutil.ignore_patterns(*LEFT_OUT)(folder, names)
+    return left_out
+
+
+def fill_in_service_worker(site_folder: Path, app_files: list[str]) -> None:
+    """Gives each version of the app its own name, made from the contents of its files."""
+    fingerprint = hashlib.sha256()
+    for name in app_files:
+        fingerprint.update(name.encode() + (site_folder / name).read_bytes())
+    worker = site_folder / "service-worker.js"
+    contents = worker.read_text()
+    fingerprint.update(contents.encode())
+    contents = contents.replace("__VERSION__", fingerprint.hexdigest()[:12])
+    worker.write_text(contents.replace("['__APP_FILES__']", json.dumps(["./", *app_files])))
+
+
+if __name__ == "__main__":
+    build_site()
+    print(f"Built the site in {SITE_FOLDER}")

@@ -1,0 +1,152 @@
+/* Layout of the design reference page only. The app does not load this file. */
+
+body {
+  overflow-x: clip;
+}
+
+.reference {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 max(20px, 4vw);
+}
+
+.reference > header {
+  padding: var(--space-12) 0 var(--space-8);
+}
+
+.reference h1 {
+  max-width: 16ch;
+  margin: 0;
+  font: 700 clamp(36px, 6vw, 52px) / 1.05 var(--font-reading);
+  letter-spacing: -0.02em;
+}
+
+.reference > header p,
+.reference__section > p {
+  max-width: 62ch;
+  margin: var(--space-3) 0 0;
+  color: var(--color-secondary);
+}
+
+.reference__section {
+  margin-top: var(--space-12);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-text);
+}
+
+.reference__section > h2 {
+  margin: 0;
+  font: 650 28px / 1.15 var(--font-reading);
+}
+
+/* The same sample shown in light and dark, side by side. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.sample {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.sample[data-mode='light'] {
+  color-scheme: light;
+}
+
+.sample[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: min(100%, 390px);
+  height: 800px;
+  border-radius: 36px;
+}
+
+.phone__screen {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.component-name {
+  margin: var(--space-8) 0 0;
+  font-weight: 650;
+}
+
+.component-name + p {
+  max-width: 62ch;
+  margin: 2px 0 0;
+  color: var(--color-secondary);
+}
+
+.component-name ~ .pair {
+  margin-top: var(--space-3);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.swatch {
+  min-height: 112px;
+  padding: var(--space-3);
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+.swatch b {
+  display: block;
+}
+
+.type-row {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.type-row small,
+.space-row {
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+.space-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: 6px;
+}
+
+.space-row span {
+  width: 28px;
+}
+
+.space-row i {
+  height: 16px;
+  background: var(--color-accent);
+}
+
+.rules {
+  max-width: 68ch;
+  padding-left: 1.2em;
+}
+
+.rules li {
+  margin-top: var(--space-2);
+}
+
+.reference > footer {
+  padding: var(--space-12) 0;
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}

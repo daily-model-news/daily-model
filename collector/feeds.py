@@ -1,0 +1,96 @@
+"""Reads recent stories from the news feeds listed in settings.py."""
+
+import re
+from calendar import timegm
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
+import feedparser
+
+from collector.models import Link, Story
+from collector.sections import choose_section
+from collector.settings import FEEDS, NEWS_MAX_AGE_HOURS, STORIES_PER_FEED, Feed
+from collector.text import clean_url, paragraphs, plain_text, shorten
+from collector.web import download_or_fail
+
+MENTIONS_AI = re.compile(
+    r"\b(?:AI|A\.I\.|LLMs?|GPT\S*|Claude|Gemini|OpenAI|Anthropic|machine learning|"
+    r"neural|language models?|agents?|agentic)\b",
+    re.I,
+)
+LONGEST_SUMMARY = 600
+SHORTEST_ARTICLE = 1_200
+
+
+def fetch_all_feeds(now: datetime) -> tuple[list[Story], list[str]]:
+    """Reads every feed at once. Returns the stories and the names of feeds that failed."""
+    return collect_feeds(FEEDS, now, download_or_fail)
+
+
+def collect_feeds(
+    feeds: list[Feed], now: datetime, fetch: Callable[[str], bytes]
+) -> tuple[list[Story], list[str]]:
+    def read(feed: Feed) -> list[Story] | None:
+        # One broken feed must never stop the edition, whatever went wrong with it.
+        try:
+            return read_feed(feed, fetch(feed.url), now)
+        except Exception as problem:
+            print(f"  {feed.name}: unavailable ({problem})")
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        results = list(workers.map(read, feeds))
+    stories = [story for result in results if result for story in result]
+    unavailable = [feed.name for feed, result in zip(feeds, results, strict=True) if result is None]
+    return stories, unavailable
+
+
+def read_feed(feed: Feed, content: bytes, now: datetime) -> list[Story]:
+    """Turns one feed into stories, newest first."""
+    parsed = feedparser.parse(content)
+    if not parsed.entries:
+        raise ValueError("the feed had no stories")
+
+    oldest = now - timedelta(hours=NEWS_MAX_AGE_HOURS)
+    recent = [
+        (published, entry)
+        for entry in parsed.entries
+        if (published := published_at(entry)) and oldest <= published <= now
+    ]
+    recent.sort(key=lambda item: item[0], reverse=True)
+    stories = [story for _, entry in recent if (story := read_entry(feed, entry))]
+    stories = stories[:STORIES_PER_FEED]
+    for place, story in enumerate(stories):
+        story.place_in_feed = place
+    return stories
+
+
+def published_at(entry: Any) -> datetime | None:
+    moment = entry.get("published_parsed") or entry.get("updated_parsed")
+    return datetime.fromtimestamp(timegm(moment), UTC) if moment else None
+
+
+def read_entry(feed: Feed, entry: Any) -> Story | None:
+    headline = plain_text(entry.get("title", ""))
+    url = clean_url(entry.get("link", ""))
+    body = entry["content"][0]["value"] if entry.get("content") else ""
+    summary = shorten(plain_text(entry.get("summary", "") or body), LONGEST_SUMMARY)
+    if not headline or not url:
+        return None
+    if feed.covers_other_topics and not MENTIONS_AI.search(f"{headline} {summary}"):
+        return None
+
+    article = paragraphs(body) if feed.shares_full_articles else []
+    if sum(map(len, article)) < SHORTEST_ARTICLE:
+        article = []
+    return Story(
+        headline=headline,
+        summary=summary,
+        summary_source=feed.name,
+        article=article,
+        article_source=feed.name if article else "",
+        section=choose_section(headline, summary),
+        links=[Link(feed.name, url)],
+    )

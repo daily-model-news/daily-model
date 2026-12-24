@@ -1,0 +1,40 @@
+/* The app's frame: a scrolling screen with fixed tabs below it. */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top, 0);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#screen :focus:not(:focus-visible),
+#screen [tabindex='-1']:focus {
+  outline: none;
+}
+
+#screen > .section-strip,
+#screen > .top-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--color-page);
+}
+
+.loading-line + .loading-line {
+  width: 60%;
+}

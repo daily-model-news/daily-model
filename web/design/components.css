@@ -1,0 +1,533 @@
+/*
+ * Components: the building blocks every screen is made from.
+ * All values come from tokens.css.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 106.25%; /* 17px, matching the iPhone's standard body size */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* On touch devices, follow the text size chosen in the phone's settings. */
+@media (hover: none) and (pointer: coarse) {
+  @supports (font: -apple-system-body) {
+    html {
+      font: -apple-system-body;
+    }
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-interface);
+  font-size: var(--text-summary);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Masthead */
+
+.masthead {
+  padding: var(--space-4) var(--page-margin) var(--space-3);
+  text-align: center;
+}
+
+.masthead__name {
+  margin: 0;
+  font: 700 var(--text-lead) / 1.1 var(--font-reading);
+  letter-spacing: -0.015em;
+}
+
+.masthead__date {
+  margin: var(--space-1) 0 0;
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+/* Section strip */
+
+.section-strip {
+  display: flex;
+  overflow-x: auto;
+  padding-inline: calc(var(--page-margin) - var(--space-3));
+  border-block: 1px solid var(--color-rule);
+  scrollbar-width: none;
+}
+
+.section-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.section-strip__link {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: var(--space-3);
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+  font-weight: 500;
+  transition: color var(--motion);
+}
+
+.section-strip__link[aria-current] {
+  color: var(--color-text);
+}
+
+/* The underline is inset so it lines up with the label and the page margin. */
+.section-strip__link[aria-current]::after {
+  position: absolute;
+  right: var(--space-3);
+  bottom: 0;
+  left: var(--space-3);
+  border-top: 2px solid var(--color-text);
+  content: '';
+}
+
+/*
+ * Tapping anywhere on a story opens it: the headline link is stretched over
+ * the whole story, and the save button sits above it.
+ */
+
+.lead-story,
+.story-row {
+  position: relative;
+}
+
+.lead-story__headline a::after,
+.story-row__headline a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+/* Lead story */
+
+.lead-story {
+  padding: var(--space-4) var(--page-margin) var(--space-2);
+}
+
+/* The box keeps its shape before the image loads, so text never jumps. */
+.lead-story__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-4);
+  background: var(--color-wash);
+  object-fit: cover;
+}
+
+.lead-story__headline {
+  margin: 0;
+  font: 650 var(--text-lead) / 1.12 var(--font-reading);
+  letter-spacing: -0.012em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.summary {
+  margin: var(--space-2) 0 0;
+  color: var(--color-secondary);
+  font: 400 var(--text-summary) / 1.45 var(--font-reading);
+}
+
+/* Section heading */
+
+.section-heading {
+  margin: 0 var(--page-margin);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-text);
+  font-size: var(--text-label);
+  font-weight: 650;
+}
+
+/* Story row */
+
+.story-row {
+  margin-inline: var(--page-margin);
+  padding-top: var(--space-4);
+}
+
+.story-row + .story-row {
+  border-top: 1px solid var(--color-rule);
+}
+
+.story-row__headline {
+  margin: 0;
+  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+  letter-spacing: -0.006em;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* Brief list */
+
+.brief-list {
+  margin: 0;
+  padding: var(--space-1) var(--page-margin) var(--space-4);
+  list-style: none;
+}
+
+.brief-list li + li {
+  border-top: 1px solid var(--color-rule);
+}
+
+.brief-list a {
+  display: block;
+  padding-block: var(--space-3);
+  font: 400 var(--text-brief) / 1.4 var(--font-reading);
+}
+
+.brief-list strong {
+  font-weight: 650;
+}
+
+/* Source line, always paired with a save button */
+
+.source-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+.save-button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin-right: calc(var(--space-3) * -1);
+  color: var(--color-secondary);
+  transition: color var(--motion);
+}
+
+.save-button[aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+.save-button[aria-pressed='true'] .icon {
+  fill: currentColor;
+}
+
+/* Story page */
+
+.story-page {
+  padding: var(--space-4) var(--page-margin) var(--space-6);
+}
+
+.story-page__section {
+  margin: 0 0 var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.story-page__brief {
+  margin: var(--space-4) 0 0;
+  font: 400 var(--text-brief) / 1.55 var(--font-reading);
+}
+
+.story-page__why {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  font: 400 var(--text-brief) / 1.55 var(--font-reading);
+}
+
+.story-page__why b {
+  display: block;
+  margin-bottom: var(--space-1);
+  font: 650 var(--text-label) / 1.5 var(--font-interface);
+}
+
+.source-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 52px;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-accent);
+  font-weight: 550;
+}
+
+/* Notice bar */
+
+.notice-bar {
+  margin: 0;
+  padding: var(--space-3) var(--page-margin);
+  background: var(--color-wash);
+  font-size: var(--text-label);
+  text-align: center;
+}
+
+/* Empty message */
+
+.empty-message {
+  padding: var(--space-12) var(--space-8);
+  text-align: center;
+}
+
+.empty-message .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-secondary);
+}
+
+.empty-message .summary {
+  text-wrap: balance;
+}
+
+.empty-message h3 {
+  margin: var(--space-3) 0 0;
+  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+}
+
+/* Loading placeholder */
+
+.loading-line {
+  height: var(--space-4);
+  margin-bottom: var(--space-3);
+  background: var(--color-wash);
+}
+
+/* End-of-edition mark */
+
+.edition-end {
+  padding: var(--space-8) var(--page-margin) var(--space-12);
+  text-align: center;
+}
+
+.edition-end::before {
+  display: block;
+  width: var(--space-12);
+  margin: 0 auto var(--space-4);
+  border-top: 2px solid var(--color-text);
+  content: '';
+}
+
+.edition-end p {
+  margin: 0;
+  font: 600 var(--text-brief) / 1.4 var(--font-reading);
+}
+
+.edition-end small {
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+/* Bottom tabs */
+
+.bottom-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-page);
+}
+
+.bottom-tabs__link {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding-block: var(--space-2);
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.bottom-tabs__link[aria-current] {
+  color: var(--color-accent);
+}
+
+/* Top bar: replaces the masthead inside a story or section */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding-inline: var(--page-margin);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-page);
+}
+
+.top-bar__back {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  margin-left: calc(var(--space-2) * -1);
+  padding-right: var(--space-3);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* Screen title, for screens other than Today */
+
+.screen-title {
+  margin: 0;
+  padding: var(--space-6) var(--page-margin) var(--space-4);
+  font: 700 var(--text-lead) / 1.1 var(--font-reading);
+  letter-spacing: -0.015em;
+}
+
+/* Section list */
+
+.section-list {
+  margin: 0 var(--page-margin);
+  padding: 0;
+  border-top: 2px solid var(--color-text);
+  list-style: none;
+}
+
+.section-list li + li {
+  border-top: 1px solid var(--color-rule);
+}
+
+.section-list a {
+  display: block;
+  padding-block: var(--space-4);
+}
+
+.section-list span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.section-list b {
+  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+}
+
+.section-list small {
+  flex: none;
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+.section-list p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-secondary);
+  font: 400 var(--text-summary) / 1.45 var(--font-reading);
+}
+
+/* Next story, at the foot of a story page */
+
+.next-story {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 var(--page-margin) var(--space-8);
+  padding-block: var(--space-4);
+  border-top: 2px solid var(--color-text);
+}
+
+.next-story small {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+.next-story b {
+  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+}
+
+/* Story page: where the summary came from, and full articles */
+
+.story-page__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-4);
+  background: var(--color-wash);
+}
+
+.story-page__credit {
+  margin: var(--space-2) 0 0;
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+.story-page__article {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  font: 400 var(--text-brief) / 1.55 var(--font-reading);
+  overflow-wrap: break-word;
+}
+
+.story-page__article h2 {
+  margin: 0;
+  font: 650 var(--text-label) / 1.5 var(--font-interface);
+}
+
+.story-page__article h3 {
+  margin: var(--space-6) 0 0;
+  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+}
+
+.story-page__article p {
+  margin: var(--space-4) 0 0;
+}
+
+.story-page__links {
+  margin-top: var(--space-6);
+}
+
+/* Text link: a quiet way onward, such as from Today to past editions */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin-top: var(--space-2);
+  color: var(--color-accent);
+  font-weight: 550;
+}

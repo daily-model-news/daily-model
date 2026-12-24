@@ -1,0 +1,35 @@
+[project]
+name = "daily-model"
+version = "0.1.0"
+description = "Collects each day's AI news into an edition for The Daily Model app"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4", # reads TLDR's web pages
+  "feedparser",     # reads news feeds, including slightly broken ones
+  "imagesize",      # checks a picture's shape without opening it
+  "requests",       # downloads pages
+]
+
+[project.optional-dependencies]
+checks = ["mypy", "pytest", "ruff", "types-requests"]
+
+[tool.setuptools]
+packages = ["collector"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N"]
+ignore = ["SIM905"] # a split string is easier to read than a long list of words
+
+[tool.mypy]
+strict = true
+files = ["collector", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["feedparser", "imagesize"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

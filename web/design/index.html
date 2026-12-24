@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Daily Model design system</title>
+    <meta
+      name="claude:search"
+      content="Design system for The Daily Model, a phone news app about AI. Shows colors, type, spacing, every component and its states in light and dark, in a newspaper front page style with serif headlines and one blue accent. A style guide and component library."
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="components.css" />
+    <link rel="stylesheet" href="reference.css" />
+  </head>
+  <body>
+    <main class="reference">
+      <header>
+        <h1>The Daily Model design system</h1>
+        <p>
+          Everything the app is built from. The headline does the work, blue appears only where you
+          can act or are now, and thin rules do the job of boxes.
+        </p>
+      </header>
+
+      <div class="pair" data-sample="today-screen" data-phone></div>
+
+      <section class="reference__section">
+        <h2>Color</h2>
+        <p>
+          Six colors, each with a light and a dark value. Text colors all pass the 4.5:1 contrast
+          minimum.
+        </p>
+        <div class="pair" data-sample="colors"></div>
+      </section>
+
+      <section class="reference__section">
+        <h2>Type</h2>
+        <p>
+          Source Serif 4 is for reading. Inter is for finding your way. There are five sizes, and
+          they grow with the phone’s text size setting.
+        </p>
+        <div id="type-scale"></div>
+      </section>
+
+      <section class="reference__section">
+        <h2>Spacing</h2>
+        <p>
+          Every gap is one of seven steps. The page margin is 20, and anything you can tap is at
+          least 44 by 44.
+        </p>
+        <div id="spacing-scale" style="margin-top: 16px"></div>
+      </section>
+
+      <section class="reference__section" id="components">
+        <h2>Components</h2>
+      </section>
+
+      <section class="reference__section" id="states">
+        <h2>When things aren’t ideal</h2>
+        <p>Every screen has a designed answer for missing, late or awkward content.</p>
+      </section>
+
+      <section class="reference__section">
+        <h2>Rules of use</h2>
+        <ul class="rules">
+          <li>One lead story per edition. If everything is large, nothing leads.</li>
+          <li>
+            Blue marks the current tab, saved stories, section names on a story, and links out.
+            Nothing else.
+          </li>
+          <li>Separate with space first, then a thin rule. No boxes, shadows or rounded cards.</li>
+          <li>Headlines and labels use sentence case, never all capitals.</li>
+          <li>Movement lasts under 200 milliseconds, and stops when Reduce Motion is on.</li>
+          <li>An edition ends. No endless scrolling.</li>
+        </ul>
+      </section>
+
+      <footer>
+        Sample headlines and summaries are based on stories in TLDR AI, December 24, 2026. The lead
+        illustration is a placeholder.
+      </footer>
+    </main>
+
+    <script type="module" src="reference.js"></script>
+  </body>
+</html>

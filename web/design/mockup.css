@@ -1,0 +1,112 @@
+/* Layout of the clickable mockup only. The app does not load this file. */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.options {
+  flex: none;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-wash);
+  font-size: 14px;
+}
+
+.options summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.options__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 0 20px 14px;
+}
+
+.options label {
+  display: grid;
+  flex: 1 1 130px;
+  gap: 4px;
+  max-width: 220px;
+  color: var(--color-secondary);
+}
+
+.options select {
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--color-secondary);
+  border-radius: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font: 16px var(--font-interface);
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.phone[data-mode='light'] {
+  color-scheme: light;
+}
+
+.phone[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+.phone__screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.phone__screen > :focus,
+.phone__screen :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.phone .section-strip,
+.phone .top-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--color-page);
+}
+
+/* On a wide window, show the app at iPhone size instead of filling the page. */
+@media (min-width: 600px) {
+  .phone {
+    width: 393px;
+    height: min(100% - 40px, 852px);
+    border: 1px solid var(--color-rule);
+    border-radius: 40px;
+  }
+
+  .phone__screen {
+    scrollbar-width: none;
+  }
+}
