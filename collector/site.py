@@ -17,7 +17,7 @@ APP_FOLDER = PROJECT_FOLDER / "web"
 SITE_FOLDER = PROJECT_FOLDER / "site"
 
 # Design documents and type notes are for people working on the app, not for the phone.
-LEFT_OUT = ("index.html", "reference.*", "mockup*")
+LEFT_OUT = ("index.html", "reference.*")
 
 
 def build_site(data_folder: Path = DATA_FOLDER, site_folder: Path = SITE_FOLDER) -> None:

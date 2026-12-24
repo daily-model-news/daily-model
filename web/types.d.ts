@@ -30,7 +30,6 @@ export interface Edition {
   date: string;
   stories: Story[];
   lead_id: string;
-  brief_ids: string[];
 }
 
 export interface ArchiveEntry {

@@ -18,7 +18,6 @@ TLDR_MAX_AGE_DAYS = 3
 
 STORIES_PER_FEED = 3
 STORIES_BEYOND_TLDR = 15
-BRIEF_COUNT = 3
 
 # Fewer stories than this means something is wrong, so the edition isn't saved.
 FEWEST_STORIES = 5
@@ -30,6 +29,7 @@ REQUEST_TIMEOUT_SECONDS = 15
 DOWNLOAD_SECONDS = 30  # for one whole download, however slowly it arrives
 LARGEST_DOWNLOAD_BYTES = 6_000_000
 LARGEST_ARTICLE_PAGE_BYTES = 3_000_000
+LARGEST_PICTURE_BYTES = 2_000_000
 USER_AGENT_NAME = "DailyModelReader"
 USER_AGENT = f"Mozilla/5.0 (compatible; {USER_AGENT_NAME}/1.0; personal news reader)"
 

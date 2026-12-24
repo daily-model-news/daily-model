@@ -20,7 +20,7 @@ export const storyScreen = (story, date, next, back) => `
   <article class="story-page">
     <p class="story-page__section">${sectionName(story.section)}</p>
     <h1 class="lead-story__headline" tabindex="-1">${escapeText(story.headline)}</h1>
-    ${pictureOf(story, 'story-page__picture')}
+    ${pictureOf(story, 'story-page__picture', 'eager')}
     ${summary(story)}
     ${fullArticle(story)}
     <div class="story-page__links">

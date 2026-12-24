@@ -12,7 +12,7 @@ This follows one edition from the sources to the phone.
 | Combine | `merge.py` | Joins stories that share a link or most of their headline words |
 | Check links | `links.py` | Opens every link. See below |
 | Bring in articles | `articles.py` | Opens each TLDR link and picks out the full article. See below |
-| Find pictures | `pictures.py` | For big stories only, takes the picture the page offers for sharing. Logos and site banners are skipped |
+| Find pictures | `pictures.py` | Takes the picture the page offers for sharing, or else one from inside the article. Logos and site banners are skipped |
 | Arrange | `edition.py` | Ranks stories, leaves out those from earlier days, and saves the edition |
 
 `sections.py` chooses a story's section from its words. `models.py` describes the data.
@@ -83,6 +83,9 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
 ## 4. Reading (`web/`)
 
 - `app.js` reads the address after `#` and draws the matching screen from `screens/`.
+- `screens/edition.js` lays out the front page: the lead, big pictures, small rows, then a group for each
+  section. Stories without a picture gather under "In brief".
+- `movement.js` moves forward, back or sideways between screens, and not at all with Reduce Motion on.
 - `service-worker.js` keeps copies for offline use. News comes from the network first, then the copy.
 - `saved-stories.js` stores a full copy of each saved story on the phone.
 

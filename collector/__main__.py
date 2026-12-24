@@ -9,7 +9,7 @@ The steps, in order:
   3. Combine stories about the same news.
   4. Check every link.
   5. Bring in the full articles behind TLDR's links.
-  6. Find pictures for the big stories.
+  6. Find a picture for each story that has one.
   7. Arrange and save the edition.
 
 No AI is used in any step.
@@ -66,7 +66,7 @@ def build_edition(now: datetime) -> int:
     stories = merge_duplicate_stories((issue.stories if issue else []) + feed_stories)
     stories = check_links(stories)
     add_articles(stories)
-    add_pictures([story for story in stories if story.is_big])
+    add_pictures(stories)
 
     try:
         edition = arrange_edition(

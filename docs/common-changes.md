@@ -23,7 +23,10 @@ Then add a topic strip above the sections in `web/screens/edition.js`.
 **Change a color, size or space.** Edit `web/design/tokens.css`. Everything uses those values.
 Open `web/design/index.html` through a local server to see every component.
 
-**Allow pictures on more stories.** Edit the `add_pictures` line in `collector/__main__.py`.
+**Change which pictures count.** Edit the limits at the top of `collector/pictures.py`.
+
+**Change the front page.** `frontPage` in `web/screens/edition.js` decides how many stories are large, small or
+swiped. The movement between screens is in `web/movement.js` and `web/design/movement.css`.
 
 **Change the passcode.**
 

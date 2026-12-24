@@ -57,5 +57,4 @@ class Edition:
     date: date
     stories: list[Story]
     lead_id: str
-    brief_ids: list[str]
     unavailable_sources: list[str]

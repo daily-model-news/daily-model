@@ -15,7 +15,12 @@ from collector.edition import (
 )
 from collector.merge import merge_duplicate_stories
 from collector.models import Link, Picture, Story
-from collector.pictures import is_good_shape, shared_picture_url
+from collector.pictures import (
+    is_good_shape,
+    picture_urls,
+    remove_repeated_pictures,
+    shared_picture_url,
+)
 from collector.sections import choose_section
 
 MONDAY, TUESDAY = date(2026, 1, 5), date(2026, 1, 6)
@@ -58,7 +63,6 @@ def test_big_stories_come_first_and_one_with_a_picture_leads() -> None:
     edition = arrange_edition(MONDAY, stories, set(), [])
     assert [item.headline for item in edition.stories[:3]] == ["big-1", "big-2", "tldr"]
     assert edition.lead_id == pictured_big.id
-    assert edition.lead_id not in edition.brief_ids
 
 
 def test_a_nearly_empty_edition_is_refused() -> None:
@@ -112,3 +116,20 @@ def test_a_rerun_without_tldr_does_not_replace_a_fuller_edition(tmp_path: Path) 
     save_edition(full, tmp_path)
     assert is_poorer_than_saved(without_tldr, tmp_path)
     assert not is_poorer_than_saved(full, tmp_path)
+
+
+def test_a_picture_used_by_several_stories_is_the_sites_own_and_is_dropped() -> None:
+    stories = many(3)
+    for item, name in zip(stories, ("same", "same", "own"), strict=True):
+        item.picture = Picture(f"https://news.com/{name}.jpg", 1200, 630, "News")
+    remove_repeated_pictures(stories)
+    assert [bool(item.picture) for item in stories] == [False, False, True]
+
+
+def test_a_page_that_shares_only_a_logo_offers_its_article_pictures() -> None:
+    page = """<meta property="og:image" content="/logo.png"><article>
+      <img src="/avatar.jpg"><img src="/chart.png"><img data-src="https://cdn.com/lab.jpg"></article>"""
+    assert picture_urls(page, "https://news.com/story") == [
+        "https://news.com/chart.png",
+        "https://cdn.com/lab.jpg",
+    ]

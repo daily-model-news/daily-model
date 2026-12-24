@@ -125,7 +125,8 @@ button {
  */
 
 .lead-story,
-.story-row {
+.story-row,
+.story-card {
   position: relative;
 }
 
@@ -142,13 +143,13 @@ button {
   padding: var(--space-4) var(--page-margin) var(--space-2);
 }
 
-/* The box keeps its shape before the image loads, so text never jumps. */
-.lead-story__image {
+/* A picture across the page. It keeps its shape before it loads, so text never jumps. */
+.wide-picture {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
   background: var(--color-wash);
   object-fit: cover;
 }
@@ -167,67 +168,163 @@ button {
   font: 400 var(--text-summary) / 1.45 var(--font-reading);
 }
 
-/* Section heading */
+/* The lead story's subtitle is a glimpse, not the whole summary. */
+.summary--short {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 
-.section-heading {
-  margin: 0 var(--page-margin);
-  padding-top: var(--space-3);
-  border-top: 2px solid var(--color-text);
+/* The section's name, above a headline */
+
+.story-label {
+  margin: 0 0 var(--space-1);
+  color: var(--color-accent);
   font-size: var(--text-label);
-  font-weight: 650;
+  font-weight: 550;
+}
+
+/* Group heading, which opens a set of stories */
+
+.group-heading {
+  margin: var(--space-8) var(--page-margin) 0;
+  border-top: 2px solid var(--color-text);
+  font: 650 var(--text-brief) / 1.3 var(--font-interface);
+}
+
+.group-heading:not(:has(a)) {
+  padding-block: var(--space-3);
+}
+
+.group-heading a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch-target);
+}
+
+.group-heading .icon {
+  width: var(--space-4);
+  height: var(--space-4);
 }
 
 /* Story row */
 
 .story-row {
+  container-type: inline-size;
   margin-inline: var(--page-margin);
   padding-top: var(--space-4);
 }
 
-.story-row + .story-row {
+:is(.lead-story, .story-row) + .story-row {
   border-top: 1px solid var(--color-rule);
 }
 
+/* Long headlines are cut short in lists. The story itself shows them whole. */
 .story-row__headline {
+  display: -webkit-box;
+  overflow: hidden;
   margin: 0;
-  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font: 600 var(--text-brief) / 1.25 var(--font-reading);
   letter-spacing: -0.006em;
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
 
-/* Brief list */
-
-.brief-list {
-  margin: 0;
-  padding: var(--space-1) var(--page-margin) var(--space-4);
-  list-style: none;
+.story-row__headline--large {
+  font-size: var(--text-large);
+  line-height: 1.15;
 }
 
-.brief-list li + li {
-  border-top: 1px solid var(--color-rule);
+.story-row__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
 }
 
-.brief-list a {
-  display: block;
-  padding-block: var(--space-3);
-  font: 400 var(--text-brief) / 1.4 var(--font-reading);
+.story-row__words {
+  flex: 1;
+  min-width: 0;
 }
 
-.brief-list strong {
-  font-weight: 650;
+.story-row__picture {
+  flex: none;
+  width: var(--thumbnail);
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: var(--color-wash);
+  object-fit: cover;
 }
 
-/* Source line, always paired with a save button */
+/* With very large text, words need the full width more than the picture does. */
+@container (max-width: 17rem) {
+  .story-row__body {
+    flex-direction: column-reverse;
+    gap: var(--space-3);
+  }
+
+  .story-row__words,
+  .story-row__picture {
+    width: 100%;
+  }
+}
+
+/* Swipe row: the next card always shows a little, which says there is more. */
+
+.swipe-row {
+  display: flex;
+  overflow-x: auto;
+  padding: var(--space-1) var(--page-margin) 0;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--page-margin);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.swipe-row::-webkit-scrollbar {
+  display: none;
+}
+
+.story-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 66%;
+  scroll-snap-align: start;
+}
+
+.story-card + .story-card {
+  margin-left: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-rule);
+}
+
+.story-card .source-line {
+  margin-top: auto;
+}
+
+/* Source line, always paired with a save button. Only a long source name is cut short. */
 
 .source-line {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
   min-height: var(--touch-target);
   color: var(--color-secondary);
   font-size: var(--text-label);
+  white-space: pre;
+}
+
+.source-line__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.source-line__detail {
+  flex: none;
+  margin-right: auto;
 }
 
 .save-button {
@@ -267,19 +364,6 @@ button {
 .story-page__brief {
   margin: var(--space-4) 0 0;
   font: 400 var(--text-brief) / 1.55 var(--font-reading);
-}
-
-.story-page__why {
-  margin: var(--space-6) 0 0;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-rule);
-  font: 400 var(--text-brief) / 1.55 var(--font-reading);
-}
-
-.story-page__why b {
-  display: block;
-  margin-bottom: var(--space-1);
-  font: 650 var(--text-label) / 1.5 var(--font-interface);
 }
 
 .source-link {

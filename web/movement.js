@@ -1,0 +1,63 @@
+/*
+ * Moves between screens, so each tap feels like going somewhere:
+ *
+ *   forward   deeper in, such as opening a story: the new screen slides in from the right
+ *   back      out again: the screen slides away to the right
+ *   next, previous   sideways between tabs or sections: a short glide that way
+ *   appear    the first screen, or one with no place of its own: a soft fade
+ *
+ * The movements themselves are in design/movement.css. Phones that can't animate
+ * between screens, or that have Reduce Motion on, simply show the new one.
+ */
+
+import { sections } from './parts.js';
+import { readRoute } from './routes.js';
+
+const depths = { archive: 1, edition: 2, story: 3 };
+const tabs = ['today', 'sections', 'saved'];
+
+/** @param {string} route */
+const depthOf = (route) => depths[/** @type {keyof typeof depths} */ (readRoute(route).kind)] ?? 0;
+
+/** Where a screen sits from left to right, among others just as deep. @param {string} route */
+function placeOf(route) {
+  const { kind, id } = readRoute(route);
+  // Sections follow Top stories in the strip, and come before the Sections tab.
+  if (kind === 'section') return (sections.findIndex((item) => item.id === id) + 1) / 10;
+  return tabs.indexOf(kind);
+}
+
+/** @param {string} from @param {string} to */
+export function movementBetween(from, to) {
+  if (!from) return 'appear';
+  const deeper = depthOf(to) - depthOf(from);
+  if (deeper) return deeper > 0 ? 'forward' : 'back';
+  if (readRoute(to).kind === 'story') return 'forward'; // "Next story"
+  // The Sections tab lists the sections, so opening one from there goes further in.
+  if (from === 'sections' && readRoute(to).kind === 'section') return 'forward';
+  if (to === 'sections' && readRoute(from).kind === 'section') return 'back';
+  return placeOf(to) > placeOf(from) ? 'next' : 'previous';
+}
+
+const prefersLessMovement = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** "smooth", unless the reader prefers less movement. @returns {ScrollBehavior} */
+export const scrollBehavior = () => (prefersLessMovement() ? 'auto' : 'smooth');
+
+/**
+ * Swaps the screen, with movement where the phone allows it.
+ * @param {string} movement
+ * @param {() => void} swap
+ */
+export async function moveTo(movement, swap) {
+  if (!document.startViewTransition || prefersLessMovement() || movement === 'none') {
+    swap();
+    return;
+  }
+  document.documentElement.dataset.movement = movement;
+  const transition = document.startViewTransition(swap);
+  // A quick second tap cuts the first movement short, which is fine.
+  transition.ready.catch(() => {});
+  transition.finished.catch(() => {});
+  await transition.updateCallbackDone;
+}

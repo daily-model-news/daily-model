@@ -3,6 +3,7 @@
 import { icon } from './design/icons.js';
 import { loadArchive, loadEdition } from './editions.js';
 import { LockedError } from './lock.js';
+import { moveTo, movementBetween, scrollBehavior } from './movement.js';
 import { emptyMessage, loadingScreen } from './parts.js';
 import { labelFor, readRoute } from './routes.js';
 import { findSaved, isSaved, listSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
@@ -25,10 +26,13 @@ const checkAgainAfterMinutes = 10;
 let context = null;
 let lastCheckedAt = 0;
 
-// Where each screen was scrolled to, so going back returns to the same spot.
-/** @type {Map<string, number>} */
+// Where each screen and its swipe rows were, so going back returns to the same spot.
+/** @type {Map<string, {top: number, rows: number[]}>} */
 const scrollPositions = new Map();
-let currentRoute = '';
+let currentRoute = ''; // the screen asked for
+let shownRoute = ''; // the screen on display, which can be a moment behind
+// iPhones animate a swipe back by themselves, so the app must not do it twice.
+let phoneAlreadyMoved = false;
 
 // The last list visited. A story's back link and "next story" follow it.
 let listRoute = 'today';
@@ -125,14 +129,13 @@ function drawTabs() {
 
 async function showCurrentRoute() {
   const route = location.hash.slice(1) || 'today';
-  const isFirstScreen = currentRoute === '';
-  const isStory = route.startsWith('story-');
-  if (!isFirstScreen) scrollPositions.set(currentRoute, screenElement.scrollTop);
+  const movement = phoneAlreadyMoved ? 'none' : movementBetween(shownRoute, route);
+  phoneAlreadyMoved = false;
   currentRoute = route;
-  if (!isStory) listRoute = route;
+  if (!route.startsWith('story-')) listRoute = route;
   drawTabs();
 
-  let markup;
+  let markup = '';
   try {
     markup = await drawScreen(route);
   } catch (problem) {
@@ -144,15 +147,40 @@ async function showCurrentRoute() {
   }
   // Another tap may have moved on while this screen was loading.
   if (currentRoute !== route) return;
+  // Redrawing the same screen, such as when news arrives, isn't going anywhere.
+  await moveTo(route === shownRoute ? 'none' : movement, () => showScreen(route, markup));
+}
+
+/** @param {string} route @param {string} markup */
+function showScreen(route, markup) {
+  if (currentRoute !== route) return;
+  const isFirstScreen = shownRoute === '';
+  if (!isFirstScreen) rememberPosition(shownRoute);
+  shownRoute = route;
 
   screenElement.innerHTML = markup;
-  screenElement.scrollTop = isStory ? 0 : (scrollPositions.get(route) ?? 0);
+  restorePosition(route);
   revealCurrentSection();
   // Tells VoiceOver that a new screen has opened.
   const heading = /** @type {HTMLElement | null} */ (
     screenElement.querySelector('[tabindex="-1"]')
   );
   if (!isFirstScreen) heading?.focus({ preventScroll: true });
+}
+
+const swipeRows = () => [...screenElement.querySelectorAll('.swipe-row')];
+
+/** @param {string} route */
+function rememberPosition(route) {
+  const rows = swipeRows().map((row) => row.scrollLeft);
+  scrollPositions.set(route, { top: screenElement.scrollTop, rows });
+}
+
+/** Stories always open at the top. @param {string} route */
+function restorePosition(route) {
+  const position = route.startsWith('story-') ? undefined : scrollPositions.get(route);
+  screenElement.scrollTop = position?.top ?? 0;
+  swipeRows().forEach((row, index) => (row.scrollLeft = position?.rows[index] ?? 0));
 }
 
 /** Scrolls the section strip sideways so the current section is in view. */
@@ -166,7 +194,10 @@ function revealCurrentSection() {
 
 screenElement.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (await submitPasscode(/** @type {HTMLFormElement} */ (event.target))) await showCurrentRoute();
+  if (await submitPasscode(/** @type {HTMLFormElement} */ (event.target))) {
+    shownRoute = '';
+    await showCurrentRoute();
+  }
 });
 
 screenElement.addEventListener('click', async (event) => {
@@ -185,12 +216,15 @@ screenElement.addEventListener('click', async (event) => {
   }
   // The row stays on the Saved screen until you leave, so a mistaken tap can be undone.
   button.setAttribute('aria-pressed', String(isSaved(id)));
+  button.toggleAttribute('data-just-saved', isSaved(id));
 });
 
 // Tapping the tab you're already on returns to the top, as iPhone apps do.
 tabsElement.addEventListener('click', (event) => {
   const link = /** @type {Element} */ (event.target).closest('a');
-  if (link?.getAttribute('href') === `#${currentRoute}`) screenElement.scrollTo({ top: 0 });
+  if (link?.getAttribute('href') === `#${currentRoute}`) {
+    screenElement.scrollTo({ top: 0, behavior: scrollBehavior() });
+  }
 });
 
 // A picture that won't load is removed, leaving no gap.
@@ -204,7 +238,13 @@ screenElement.addEventListener(
 
 /* Start */
 
+// This arrives just before "hashchange", and says whether the phone has shown a movement.
+window.addEventListener('popstate', (event) => {
+  phoneAlreadyMoved = event.hasUAVisualTransition;
+});
 window.addEventListener('hashchange', showCurrentRoute);
+// iPhones show pressed styles only when a page listens for touches.
+document.addEventListener('touchstart', () => {}, { passive: true });
 document.addEventListener('visibilitychange', checkForNews);
 screenElement.innerHTML = loadingScreen;
 // The service worker takes over after the first visit's news has loaded. Loading it

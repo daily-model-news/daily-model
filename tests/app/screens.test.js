@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { movementBetween } from '../../web/movement.js';
 import { labelFor, readRoute } from '../../web/routes.js';
 import { storyScreen } from '../../web/screens/story.js';
 
@@ -35,4 +36,18 @@ test('hostile text and links in a story stay harmless', () => {
   const markup = storyScreen(story, attack, story, { route: attack, label: attack });
   assert.ok(!markup.includes('<img'));
   assert.ok(!markup.includes('javascript:'));
+});
+
+test('each tap moves in the direction it leads', () => {
+  const story = 'story-2026-01-05-ab12';
+  assert.equal(movementBetween('', 'today'), 'appear');
+  assert.equal(movementBetween('today', story), 'forward');
+  assert.equal(movementBetween(story, 'story-2026-01-05-cd34'), 'forward');
+  assert.equal(movementBetween(story, 'section-research'), 'back');
+  assert.equal(movementBetween('sections', 'section-research'), 'forward');
+  assert.equal(movementBetween('section-research', 'sections'), 'back');
+  assert.equal(movementBetween('today', 'section-launches'), 'next');
+  assert.equal(movementBetween('section-research', 'section-launches'), 'previous');
+  assert.equal(movementBetween('saved', 'today'), 'previous');
+  assert.equal(movementBetween('edition-2026-01-05', 'archive'), 'back');
 });

@@ -10,11 +10,13 @@ import {
   sections,
   storyRow,
   topBar,
+  wideStory,
 } from '../parts.js';
 import { listSaved } from '../saved-stories.js';
 import { longDate, shortDate } from '../text.js';
 
 /** @typedef {import('../types').ScreenContext} ScreenContext */
+/** @typedef {import('../types').Story} Story */
 
 /** @param {ScreenContext} context */
 export function sectionsScreen({ edition, archive }) {
@@ -46,12 +48,20 @@ export function sectionScreen({ edition }, id) {
   return `
     ${sectionStrip(`section-${id}`, filledSections)}
     ${screenTitle(sectionName(id))}
-    <div class="section-heading"></div>
     ${
       stories.length
-        ? stories.map((story) => storyRow(story, edition.date)).join('')
+        ? storiesInSection(stories, edition.date)
         : emptyMessage('Nothing here today', 'Try another section.', 'sections')
     }`;
+}
+
+/** The first story with a picture opens the section. @param {Story[]} stories @param {string} date */
+function storiesInSection(stories, date) {
+  const opener = stories.find((story) => story.picture);
+  const others = stories.filter((story) => story !== opener);
+  return `
+    ${opener ? wideStory(opener, date, false) : ''}
+    ${others.map((story) => storyRow(story, date, { showSection: false })).join('')}`;
 }
 
 export function savedScreen() {
@@ -60,8 +70,10 @@ export function savedScreen() {
     const advice = 'Tap the bookmark on any story to keep it here.';
     return screenTitle('Saved') + emptyMessage('Nothing saved yet', advice, 'saved');
   }
-  const rows = items.map(({ story, date }) => storyRow(story, date, ` · ${shortDate(date)}`));
-  return `${screenTitle('Saved')}<div class="section-heading"></div>${rows.join('')}`;
+  const rows = items.map(({ story, date }) =>
+    storyRow(story, date, { note: ` · ${shortDate(date)}` }),
+  );
+  return `${screenTitle('Saved')}${rows.join('')}`;
 }
 
 /** @param {ScreenContext} context */

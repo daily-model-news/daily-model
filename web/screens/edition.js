@@ -1,9 +1,23 @@
 /* Today's front page. Past editions use the same layout, with a back bar on top. */
 
-import { briefList, leadStory, sectionStrip, sections, storyRow, topBar } from '../parts.js';
+import {
+  groupHeading,
+  leadStory,
+  sectionStrip,
+  sections,
+  storyRow,
+  swipeRow,
+  topBar,
+  wideStory,
+} from '../parts.js';
 import { escapeText, longDate } from '../text.js';
 
 /** @typedef {import('../types').Edition} Edition */
+/** @typedef {import('../types').Story} Story */
+
+const wideTopStories = 2; // below the lead story
+const smallTopStories = 4;
+const fewestToSwipe = 3;
 
 /** @param {import('../types').ScreenContext} context */
 export function todayScreen({ edition, notice }) {
@@ -12,7 +26,7 @@ export function todayScreen({ edition, notice }) {
     ${notice ? `<p class="notice-bar" role="status">${escapeText(notice)}</p>` : ''}
     ${masthead(edition.date)}
     ${sectionStrip('today', filledSections)}
-    ${frontPage(edition)}
+    ${frontPage(edition, true)}
     <footer class="edition-end">
       <p>That’s the edition</p>
       <small>The next one arrives in the morning.</small><br>
@@ -24,7 +38,7 @@ export function todayScreen({ edition, notice }) {
 export const pastEditionScreen = (edition) => `
   ${topBar('archive', 'Past editions')}
   ${masthead(edition.date)}
-  ${frontPage(edition)}
+  ${frontPage(edition, false)}
   <footer class="edition-end"><p>End of this edition</p></footer>`;
 
 /** @param {string} date */
@@ -34,21 +48,41 @@ const masthead = (date) => `
     <p class="masthead__date">${longDate(date)}</p>
   </header>`;
 
-/** The lead story, the briefs, then everything else by section. @param {Edition} edition */
-function frontPage(edition) {
-  const { date, stories } = edition;
-  const lead = stories.find((story) => story.id === edition.lead_id) ?? stories[0];
-  const briefs = stories.filter((story) => edition.brief_ids.includes(story.id));
-  const others = stories.filter((story) => story !== lead && !briefs.includes(story));
+/**
+ * Pictures lead and words follow: the lead story, more top stories, then a group for each
+ * section. Stories without a picture gather at the end as headlines.
+ * @param {Edition} edition
+ * @param {boolean} linksToSections past editions have no section screens of their own
+ */
+function frontPage({ date, stories, lead_id }, linksToSections) {
+  const lead = stories.find((story) => story.id === lead_id) ?? stories[0];
+  if (!lead) return '';
+  const pictured = stories.filter((story) => story !== lead && story.picture);
+  const inBrief = stories.filter((story) => story !== lead && !story.picture);
+  const wide = pictured.slice(0, wideTopStories);
+  const small = pictured.slice(wideTopStories, wideTopStories + smallTopStories);
+  const others = pictured.slice(wideTopStories + smallTopStories);
 
-  const bySection = sections.map(({ id, name }) => {
-    const rows = others.filter((story) => story.section === id);
-    if (!rows.length) return '';
-    return `<h2 class="section-heading">${name}</h2>
-      ${rows.map((story) => storyRow(story, date)).join('')}`;
-  });
   return `
-    ${lead ? leadStory(lead, date) : ''}
-    ${briefs.length ? briefList(briefs, date) : ''}
-    ${bySection.join('')}`;
+    ${leadStory(lead, date)}
+    ${wide.map((story) => wideStory(story, date)).join('')}
+    ${small.map((story) => storyRow(story, date)).join('')}
+    ${sections
+      .map(({ id, name }) => {
+        const group = others.filter((story) => story.section === id);
+        if (!group.length) return '';
+        return groupHeading(name, linksToSections ? `section-${id}` : '') + groupOf(group, date);
+      })
+      .join('')}
+    ${
+      inBrief.length
+        ? groupHeading('In brief') + inBrief.map((story) => storyRow(story, date)).join('')
+        : ''
+    }`;
+}
+
+/** Enough stories make a row to swipe. Fewer are easier to see one under another. @param {Story[]} group @param {string} date */
+function groupOf(group, date) {
+  if (group.length >= fewestToSwipe) return swipeRow(group, date);
+  return group.map((story) => storyRow(story, date, { showSection: false })).join('');
 }

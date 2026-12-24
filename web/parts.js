@@ -28,56 +28,93 @@ export const saveButton = (story, date) => `
     ${icon('saved')}
   </button>`;
 
-/** @param {Story} story @param {string} date @param {string} [note] */
-const sourceLine = (story, date, note = '') => `
-  <div class="source-line">
-    <span>${escapeText(story.links.map((link) => link.name).join(', '))}${note}</span>
-    ${saveButton(story, date)}
-  </div>`;
+// A comfortable reading speed, in characters rather than words because it is simpler to count.
+const charactersPerMinute = 1_300;
+
+/** The source and reading time, then the save button. @param {Story} story @param {string} date @param {string} [note] */
+function sourceLine(story, date, note = '') {
+  const length = story.article.join('').length;
+  const minutes = Math.max(1, Math.round(length / charactersPerMinute));
+  const time = length ? ` · ${minutes} min read` : '';
+  return `
+    <div class="source-line">
+      <span class="source-line__name">${escapeText(story.links[0]?.name ?? '')}</span>
+      <span class="source-line__detail">${time}${note}</span>
+      ${saveButton(story, date)}
+    </div>`;
+}
 
 /** @param {Story} story */
-const teaser = (story) =>
-  story.teaser ? `<p class="summary">${escapeText(story.teaser)}</p>` : '';
+const sectionLabel = (story) => `<p class="story-label">${sectionName(story.section)}</p>`;
 
-/** @param {Story} story @param {string} className */
-export const pictureOf = (story, className) =>
+/** @param {Story} story @param {string} className @param {'eager' | 'lazy'} [loading] */
+export const pictureOf = (story, className, loading = 'lazy') =>
   story.picture
-    ? `<img class="${className}" src="${safeUrl(story.picture.url)}" alt=""
+    ? `<img class="${className}" src="${safeUrl(story.picture.url)}" alt="" loading="${loading}"
         width="${Number(story.picture.width)}" height="${Number(story.picture.height)}" referrerpolicy="no-referrer">`
     : '';
 
-/** @param {Story} story @param {string} date @param {string} [note] */
-export const storyRow = (story, date, note) => `
-  <article class="story-row">
-    <h3 class="story-row__headline">
-      <a href="${storyRoute(story, date)}">${escapeText(story.headline)}</a>
-    </h3>
-    ${teaser(story)}
-    ${sourceLine(story, date, note)}
-  </article>`;
-
 /** @param {Story} story @param {string} date */
+const headlineLink = (story, date) =>
+  `<a href="${storyRoute(story, date)}">${escapeText(story.headline)}</a>`;
+
+/** The day's main story, and the only one in a list with a subtitle. @param {Story} story @param {string} date */
 export const leadStory = (story, date) => `
   <article class="lead-story">
-    ${pictureOf(story, 'lead-story__image')}
-    <h2 class="lead-story__headline">
-      <a href="${storyRoute(story, date)}">${escapeText(story.headline)}</a>
-    </h2>
-    ${teaser(story)}
+    ${pictureOf(story, 'wide-picture', 'eager')}
+    ${sectionLabel(story)}
+    <h2 class="lead-story__headline">${headlineLink(story, date)}</h2>
+    ${story.teaser ? `<p class="summary summary--short">${escapeText(story.teaser)}</p>` : ''}
     ${sourceLine(story, date)}
   </article>`;
 
-/** @param {Story[]} stories @param {string} date */
-export const briefList = (stories, date) => `
-  <h2 class="section-heading">In brief</h2>
-  <ul class="brief-list">
+/** A big story: a picture across the page, and a headline. @param {Story} story @param {string} date @param {boolean} [showSection] */
+export const wideStory = (story, date, showSection = true) => `
+  <article class="story-row">
+    ${pictureOf(story, 'wide-picture')}
+    ${showSection ? sectionLabel(story) : ''}
+    <h3 class="story-row__headline story-row__headline--large">${headlineLink(story, date)}</h3>
+    ${sourceLine(story, date)}
+  </article>`;
+
+/**
+ * A smaller story: a headline, with its picture on the right.
+ * @param {Story} story
+ * @param {string} date
+ * @param {{showSection?: boolean, note?: string}} [options]
+ */
+export const storyRow = (story, date, { showSection = true, note = '' } = {}) => `
+  <article class="story-row">
+    <div class="story-row__body">
+      <div class="story-row__words">
+        ${showSection ? sectionLabel(story) : ''}
+        <h3 class="story-row__headline">${headlineLink(story, date)}</h3>
+      </div>
+      ${pictureOf(story, 'story-row__picture')}
+    </div>
+    ${sourceLine(story, date, note)}
+  </article>`;
+
+/** Stories side by side, to swipe through. @param {Story[]} stories @param {string} date */
+export const swipeRow = (stories, date) => `
+  <div class="swipe-row">
     ${stories
       .map(
-        (story) => `<li><a href="${storyRoute(story, date)}">
-          <strong>${escapeText(story.headline)}.</strong> ${escapeText(story.teaser)}</a></li>`,
+        (story) => `
+          <article class="story-card">
+            ${pictureOf(story, 'wide-picture')}
+            <h3 class="story-row__headline">${headlineLink(story, date)}</h3>
+            ${sourceLine(story, date)}
+          </article>`,
       )
       .join('')}
-  </ul>`;
+  </div>`;
+
+/** Opens a group of stories. With a route, it also leads to the whole section. @param {string} title @param {string} [route] */
+export const groupHeading = (title, route = '') => `
+  <h2 class="group-heading">
+    ${route ? `<a href="#${escapeText(route)}">${escapeText(title)}${icon('forward')}</a>` : escapeText(title)}
+  </h2>`;
 
 /** @param {string} currentRoute @param {string[]} filledSections */
 export const sectionStrip = (currentRoute, filledSections) => `
@@ -111,7 +148,7 @@ export const emptyMessage = (title, advice, iconName = 'today') => `
 
 export const loadingScreen = `
   <div class="lead-story" role="status" aria-label="Loading">
-    <div class="lead-story__image"></div>
+    <div class="wide-picture"></div>
     <div class="loading-line"></div>
     <div class="loading-line"></div>
   </div>`;

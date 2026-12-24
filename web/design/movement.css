@@ -1,0 +1,186 @@
+/*
+ * Movement between screens. movement.js names the direction and the phone
+ * animates from a picture of the old screen to a picture of the new one.
+ *
+ * Only the screen moves. The tabs stay still, so there is always a fixed point.
+ */
+
+:root {
+  view-transition-name: none;
+}
+
+#screen {
+  background: var(--color-page);
+  view-transition-name: screen;
+}
+
+.bottom-tabs {
+  view-transition-name: tabs;
+}
+
+/* Taps go straight through, so a fast reader never waits for a movement to end. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(screen) {
+  overflow: clip;
+}
+
+::view-transition-image-pair(screen) {
+  isolation: auto;
+}
+
+::view-transition-old(screen),
+::view-transition-new(screen) {
+  animation: var(--motion-screen) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(tabs),
+::view-transition-old(tabs),
+::view-transition-new(tabs) {
+  animation-duration: var(--motion-time);
+}
+
+/* Forward: the new screen slides over the old one, which drifts back a little. */
+[data-movement='forward']::view-transition-old(screen) {
+  animation-name: drift-away;
+}
+
+[data-movement='forward']::view-transition-new(screen) {
+  animation-name: slide-in;
+}
+
+/* Back: the same movement reversed, uncovering the screen underneath. */
+[data-movement='back']::view-transition-old(screen) {
+  z-index: 1;
+  animation-name: slide-out;
+}
+
+[data-movement='back']::view-transition-new(screen) {
+  animation-name: drift-back;
+}
+
+/* Sideways: a short glide, since these screens sit next to each other. */
+[data-movement='next'] {
+  --glide: var(--space-12);
+}
+
+[data-movement='previous'] {
+  --glide: calc(var(--space-12) * -1);
+}
+
+:is([data-movement='next'], [data-movement='previous'])::view-transition-old(screen) {
+  animation-name: glide-out;
+}
+
+:is([data-movement='next'], [data-movement='previous'])::view-transition-new(screen) {
+  animation-name: glide-in;
+}
+
+[data-movement='appear']::view-transition-old(screen) {
+  animation-name: fade-out;
+}
+
+[data-movement='appear']::view-transition-new(screen) {
+  animation-name: fade-in;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drift-away {
+  to {
+    transform: translateX(-25%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes drift-back {
+  from {
+    transform: translateX(-25%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes glide-out {
+  to {
+    transform: translateX(calc(var(--glide) * -1));
+    opacity: 0;
+  }
+}
+
+@keyframes glide-in {
+  from {
+    transform: translateX(var(--glide));
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Touch: whatever is pressed answers at once, before the next screen arrives. */
+
+.lead-story,
+.story-row,
+.story-card,
+.group-heading a,
+.section-list a,
+.next-story,
+.source-link,
+.top-bar__back,
+.text-link,
+.section-strip__link,
+.bottom-tabs__link {
+  transition: opacity var(--motion);
+}
+
+:is(.lead-story, .story-row, .story-card):has(a:active),
+:is(.group-heading, .section-list) a:active,
+:is(.next-story, .source-link, .top-bar__back, .text-link):active,
+:is(.section-strip__link, .bottom-tabs__link):active {
+  opacity: 0.5;
+}
+
+.save-button .icon {
+  transition: transform var(--motion);
+}
+
+.save-button:active .icon {
+  transform: scale(0.8);
+}
+
+.save-button[data-just-saved] .icon {
+  animation: saved var(--motion-screen);
+}
+
+@keyframes saved {
+  40% {
+    transform: scale(1.3);
+  }
+}
+
+/* Pictures fade in as they arrive. */
+img {
+  animation: fade-in var(--motion-screen);
+}

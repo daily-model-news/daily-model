@@ -10,7 +10,6 @@ from typing import Any
 from collector.links import main_link
 from collector.models import Edition, Story
 from collector.settings import (
-    BRIEF_COUNT,
     FEWEST_STORIES,
     REPEAT_CHECK_DAYS,
     STORIES_BEYOND_TLDR,
@@ -18,7 +17,6 @@ from collector.settings import (
 )
 from collector.text import shorten
 
-LONGEST_BRIEF = 260
 LONGEST_TEASER = 170
 
 
@@ -34,7 +32,7 @@ def story_id(story: Story) -> str:
 def arrange_edition(
     today: date, stories: list[Story], printed_ids: set[str], unavailable_sources: list[str]
 ) -> Edition:
-    """Ranks stories and picks the lead and the briefs."""
+    """Ranks stories and picks the lead."""
     for story in stories:
         story.id = story_id(story)
         story.teaser = shorten(story.summary, LONGEST_TEASER)
@@ -51,18 +49,12 @@ def arrange_edition(
     if len(ranked) < FEWEST_STORIES:
         raise EditionTooSmallError(f"Only {len(ranked)} new stories were found")
 
-    # A big story with a picture makes the best front page.
-    lead = next((story for story in big if story.picture), ranked[0])
-    briefs = [
-        story
-        for story in ranked
-        if story is not lead and not story.is_big and 0 < len(story.summary) <= LONGEST_BRIEF
-    ]
+    # A picture makes the best front page, from a big story if any has one.
+    lead = next((story for story in [*big, *ranked] if story.picture), ranked[0])
     return Edition(
         date=today,
         stories=ranked,
         lead_id=lead.id,
-        brief_ids=[story.id for story in briefs[:BRIEF_COUNT]],
         unavailable_sources=unavailable_sources,
     )
 
