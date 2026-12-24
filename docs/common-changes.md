@@ -13,6 +13,13 @@ They're checked from top to bottom, and the first match wins.
 **Rename or reorder sections in the app.** Edit `sections` in `web/parts.js`. A new section also
 goes in `Section` in `collector/models.py`.
 
+**Add a screen.** Write it in `web/screens/`, add its address to `web/routes.js`, and draw it in
+`drawScreen` in `web/app.js`.
+
+**Add another kind of news, such as sports.** Every edition already carries a `topic`. Give each entry in
+`FEEDS` a topic, build one edition per topic in `collector/__main__.py`, and save them in a folder each.
+Then add a topic strip above the sections in `web/screens/edition.js`.
+
 **Change a color, size or space.** Edit `web/design/tokens.css`. Everything uses those values.
 Open `web/design/index.html` through a local server to see every component.
 

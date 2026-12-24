@@ -1,5 +1,6 @@
 """Locking the site, so nothing readable is ever published."""
 
+import base64
 import json
 from datetime import date
 from pathlib import Path
@@ -142,3 +143,13 @@ def test_shortcuts_to_other_files_are_not_locked(tmp_path: Path) -> None:
     make_data(tmp_path)
     (tmp_path / "editions" / "2026-01-06.json").symlink_to("/etc/hosts")
     assert lock_editions(PASSCODE, tmp_path) == 2
+
+
+def test_the_sample_shared_with_the_phone_still_opens() -> None:
+    """tests/app/lock.test.js opens the same file, so the two sides can't drift apart."""
+    sample = json.loads((Path(__file__).parent / "samples" / "locked-file.json").read_text())
+    settings = LockSettings(base64.b64decode(sample["salt"]), sample["rounds"])
+    contents = unlock(
+        base64.b64decode(sample["locked"]), sample["name"], make_key(sample["passcode"], settings)
+    )
+    assert json.loads(contents) == sample["contents"]

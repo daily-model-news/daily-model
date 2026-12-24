@@ -1,9 +1,10 @@
 {
   "name": "daily-model-checks",
   "private": true,
+  "type": "module",
   "description": "Checks the app's JavaScript. The app itself needs no packages.",
   "scripts": {
-    "check": "tsc && prettier --check .",
+    "check": "tsc && prettier --check . && node --test tests/app/*.test.js",
     "format": "prettier --write ."
   },
   "prettier": {

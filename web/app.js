@@ -1,23 +1,16 @@
-/*
- * Starts the app and moves between screens. The address after "#" decides
- * which screen shows:
- *
- *   #today  #sections  #saved  #archive
- *   #section-research
- *   #edition-2026-12-24
- *   #story-2026-12-24-<story id>
- */
+/* Starts the app, draws the screen for the current address, and handles taps. */
 
 import { icon } from './design/icons.js';
 import { loadArchive, loadEdition } from './editions.js';
-import { LockedError, unlockWith } from './lock.js';
-import { emptyMessage, loadingScreen, sectionName } from './parts.js';
+import { LockedError } from './lock.js';
+import { emptyMessage, loadingScreen } from './parts.js';
+import { labelFor, readRoute } from './routes.js';
 import { findSaved, isSaved, listSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
 import { pastEditionScreen, todayScreen } from './screens/edition.js';
 import { archiveScreen, savedScreen, sectionScreen, sectionsScreen } from './screens/lists.js';
-import { passcodeScreen } from './screens/passcode.js';
+import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
 import { storyScreen } from './screens/story.js';
-import { shortDate, today, weekday } from './text.js';
+import { today, weekday } from './text.js';
 
 /** @typedef {import('./types').ScreenContext} ScreenContext */
 
@@ -75,18 +68,6 @@ async function checkForNews() {
 
 /* Moving between screens */
 
-/** Splits "story-2026-12-24-abc" into its kind, date and id. @param {string} route */
-function readRoute(route) {
-  const story = route.match(/^story-(\d{4}-\d{2}-\d{2})-(\w+)$/);
-  if (story) return { kind: 'story', date: story[1] ?? '', id: story[2] ?? '' };
-  const edition = route.match(/^edition-(\d{4}-\d{2}-\d{2})$/);
-  if (edition) return { kind: 'edition', date: edition[1] ?? '', id: '' };
-  const section = route.match(/^section-(\w+)$/);
-  if (section) return { kind: 'section', date: '', id: section[1] ?? '' };
-  const isKnown = ['sections', 'saved', 'archive'].includes(route);
-  return { kind: isKnown ? route : 'today', date: '', id: '' };
-}
-
 /** @param {string} route @returns {Promise<string>} the screen's markup */
 async function drawScreen(route) {
   const { kind, date, id } = readRoute(route);
@@ -125,14 +106,6 @@ async function drawStory(date, id) {
 function storiesInReadingOrder(stories) {
   const { kind, id } = readRoute(listRoute);
   return kind === 'section' ? stories.filter((story) => story.section === id) : stories;
-}
-
-/** @param {string} route */
-function labelFor(route) {
-  const { kind, date, id } = readRoute(route);
-  if (kind === 'section') return sectionName(id);
-  if (kind === 'edition') return shortDate(date);
-  return { sections: 'Sections', saved: 'Saved', archive: 'Past editions' }[kind] ?? 'Today';
 }
 
 function drawTabs() {
@@ -189,48 +162,12 @@ function revealCurrentSection() {
   if (strip && current) strip.scrollLeft = current.offsetLeft - strip.clientWidth / 3;
 }
 
-/* The passcode */
+/* Taps */
 
 screenElement.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const form = /** @type {HTMLFormElement} */ (event.target);
-  const input = /** @type {HTMLInputElement} */ (form.querySelector('input'));
-  const button = /** @type {HTMLButtonElement} */ (form.querySelector('[type="submit"]'));
-  const message = /** @type {HTMLElement} */ (form.querySelector('[role="alert"]'));
-
-  message.textContent = '';
-  if (!input.value.trim()) {
-    message.textContent = 'Enter your passcode.';
-    input.focus();
-    return;
-  }
-  button.disabled = true;
-  button.textContent = 'Opening…';
-  try {
-    if (await unlockWith(input.value)) {
-      await showCurrentRoute();
-      return;
-    }
-    message.textContent = 'That passcode didn’t match. Check it and try again.';
-    input.select();
-  } catch (problem) {
-    console.error(problem);
-    message.textContent = 'Couldn’t reach the news. Check your connection, then try again.';
-  }
-  button.disabled = false;
-  button.textContent = 'Open';
+  if (await submitPasscode(/** @type {HTMLFormElement} */ (event.target))) await showCurrentRoute();
 });
-
-/** @param {HTMLElement} button */
-function togglePasscodeVisibility(button) {
-  const input = /** @type {HTMLInputElement} */ (button.parentElement?.querySelector('input'));
-  const willShow = input.type === 'password';
-  input.type = willShow ? 'text' : 'password';
-  button.textContent = willShow ? 'Hide' : 'Show';
-  input.focus();
-}
-
-/* Taps */
 
 screenElement.addEventListener('click', async (event) => {
   const target = /** @type {Element} */ (event.target);

@@ -38,7 +38,7 @@ npm install
 | `web/design/` | The design system: colors, type, spacing and components |
 | `data/locked/` | The locked editions, which are the only copies shared |
 | `.github/workflows/daily.yml` | The job GitHub runs each day |
-| `tests/` | Tests for the collector |
+| `tests/` | Tests for the collector, and for the app in `tests/app/` |
 | `docs/` | [How it works](docs/how-it-works.md) and [common changes](docs/common-changes.md) |
 
 Readable editions stay out of git because they contain other publishers' writing.

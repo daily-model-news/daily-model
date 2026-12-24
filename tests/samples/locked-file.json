@@ -1,0 +1,11 @@
+{
+  "about": "Made by collector/lock.py with a throwaway passcode. Both sides of the lock must open it.",
+  "passcode": "  example words\t for tests only ",
+  "salt": "AAECAwQFBgcICQoLDA0ODw==",
+  "rounds": 600000,
+  "name": "editions/2026-01-05.locked",
+  "locked": "RyWKY8u7TI+2mk/PR2WhKZizYldqcf1NLv/AOdk3CBMCtCSAsguEwn9tc+MpoDtY0bSrVUQRLuyP3o1rXbGB5cpAo2wIE+Sga7s4++M2xIbvRCHolv8rNg==",
+  "contents": {
+    "headline": "Café robots “learn”"
+  }
+}

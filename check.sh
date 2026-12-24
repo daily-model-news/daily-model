@@ -14,6 +14,7 @@ run python-format .venv/bin/ruff format --check . &
 run python-types .venv/bin/mypy &
 run python-tests .venv/bin/pytest -q &
 run app-types npx tsc &
+run app-tests node --test tests/app/*.test.js &
 run app-format npx prettier --check . &
 wait
 
