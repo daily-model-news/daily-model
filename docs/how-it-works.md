@@ -93,6 +93,8 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
   section. Stories without a picture gather under "In brief".
 - `movement.js` moves forward, back or sideways between screens, and not at all with Reduce Motion on.
 - `service-worker.js` keeps copies for offline use. News comes from the network first, then the copy.
+- The name and the tabs belong to `index.html`, so they stay still while screens move between them.
+- `message.js` briefly says what a tap did, such as following a company.
 - `opening.js` shows the logo for about a second, while the first screen gets ready behind it.
 - A movement starts as soon as you tap. If the news isn't ready, it moves to a placeholder, and nothing
   on the page changes until the movement ends. See `whenStill` in `movement.js`.

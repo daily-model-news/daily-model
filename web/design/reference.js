@@ -16,7 +16,7 @@ import {
   wideStory,
 } from '../parts.js';
 import { todayScreen } from '../screens/edition.js';
-import { chooseScreen } from '../screens/following.js';
+import { chooseScreen, followMessage } from '../screens/following.js';
 import { passcodeScreen } from '../screens/passcode.js';
 import { storyScreen } from '../screens/story.js';
 import { icon } from './icons.js';
@@ -139,7 +139,8 @@ function addComponent(sectionId, name, note, sample) {
 
 drawPair(
   find('[data-sample="today-screen"]'),
-  `<div class="phone__screen" tabindex="0" aria-label="Today screen sample">${todayScreen({ edition: { date, stories, lead_id: 'a' }, archive: [], notice: '' })}</div>${bottomTabs}`,
+  `<header class="masthead">The Daily Model</header>
+      <div class="phone__screen" tabindex="0" aria-label="Today screen sample">${todayScreen({ edition: { date, stories, lead_id: 'a' }, archive: [], notice: '' })}</div>${bottomTabs}`,
   true,
 );
 drawPair(find('[data-sample="colors"]'), colorSwatches);
@@ -260,7 +261,18 @@ addComponent(
       },
     ]),
 );
-addComponent('components', 'Top bar', 'Replaces the masthead.', topBar('components', 'Today'));
+addComponent(
+  'components',
+  'Top bar',
+  'Leads back, just below the masthead.',
+  topBar('components', 'Today'),
+);
+addComponent(
+  'components',
+  'Message',
+  'Says what a tap did, just above the tabs, then fades by itself.',
+  `<p class="message">${followMessage('OpenAI', true)}</p>`,
+);
 addComponent('components', 'Bottom tabs', 'Always within reach of a thumb.', bottomTabs);
 addComponent(
   'components',
@@ -279,7 +291,7 @@ addComponent(
 addComponent(
   'states',
   'Late edition or offline',
-  'A quiet bar above the masthead. The last edition stays readable.',
+  'A quiet bar above the date. The last edition stays readable.',
   '<p class="notice-bar">Today’s edition is running late. This is Wednesday’s.</p>',
 );
 addComponent(

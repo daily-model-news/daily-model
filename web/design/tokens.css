@@ -61,6 +61,7 @@
   --motion: 160ms ease-out;
   --motion-time: 300ms;
   --motion-screen: var(--motion-time) cubic-bezier(0.25, 0.8, 0.3, 1);
+  --message-time: 5s; /* long enough to read two short sentences */
 
   --thumbnail: 34%; /* of the row */
 }

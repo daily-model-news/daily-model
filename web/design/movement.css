@@ -2,7 +2,7 @@
  * Movement between screens. movement.js names the direction and the phone
  * animates from a picture of the old screen to a picture of the new one.
  *
- * Only the screen moves. The tabs stay still, so there is always a fixed point.
+ * Only the screen moves. The masthead and the tabs stay still, so there is always a fixed point.
  */
 
 :root {
@@ -12,6 +12,10 @@
 #screen {
   background: var(--color-page);
   view-transition-name: screen;
+}
+
+.masthead {
+  view-transition-name: masthead;
 }
 
 .bottom-tabs {
@@ -37,6 +41,9 @@
   mix-blend-mode: normal;
 }
 
+::view-transition-group(masthead),
+::view-transition-old(masthead),
+::view-transition-new(masthead),
 ::view-transition-group(tabs),
 ::view-transition-old(tabs),
 ::view-transition-new(tabs) {
@@ -159,6 +166,23 @@
   }
 }
 
+/* A message fades in, stays long enough to read, and fades out. */
+.message-place .message {
+  animation: show-briefly var(--message-time) both;
+}
+
+@keyframes show-briefly {
+  from,
+  to {
+    opacity: 0;
+  }
+
+  4%,
+  94% {
+    opacity: 1;
+  }
+}
+
 /* Touch: whatever is pressed answers at once, before the next screen arrives. */
 
 .lead-story,
@@ -171,7 +195,7 @@
 .top-bar__back,
 .text-link,
 .follow-button,
-.masthead__arrow,
+.day-bar__arrow,
 .section-strip__link,
 .bottom-tabs__link {
   transition: opacity var(--motion);
@@ -180,7 +204,7 @@
 :is(.lead-story, .story-row, .story-card):has(a:active),
 :is(.group-heading, .section-list) a:active,
 :is(.next-story, .source-link, .top-bar__back, .text-link, .follow-button):active,
-:is(.masthead__arrow, .section-strip__link, .bottom-tabs__link):active {
+:is(.day-bar__arrow, .section-strip__link, .bottom-tabs__link):active {
   opacity: 0.5;
 }
 
@@ -207,12 +231,10 @@
   animation: fade-in var(--motion-screen);
 }
 
-/* Opening: the logo's full stop breathes while the news gets ready, then the logo gives way. */
+/* Opening: the logo's cursor blinks while the news gets ready, then the logo gives way. */
 
-.opening__dot {
-  animation: breathe 900ms ease-in-out infinite alternate;
-  transform-origin: center;
-  transform-box: fill-box;
+.opening__cursor {
+  animation: blink 700ms steps(1) infinite;
 }
 
 .opening,
@@ -230,14 +252,14 @@
   transform: scale(1.15);
 }
 
-@keyframes breathe {
-  from {
-    transform: scale(0.8);
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .opening__dot {
+  .opening__cursor {
     animation: none;
   }
 }

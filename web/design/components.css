@@ -62,36 +62,43 @@ button {
 /* Masthead */
 
 .masthead {
-  display: grid;
-  grid-template-columns: var(--touch-target) 1fr var(--touch-target);
-  align-items: center;
-  padding: var(--space-4) var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--page-margin);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-page);
+  /* It is always on screen, so very large text stops growing where it would need two lines. */
+  font: 700 min(var(--text-large), 10vw) / 1.2 var(--font-reading);
+  letter-spacing: -0.015em;
   text-align: center;
 }
 
-/* Arrows to the days on either side: quiet, and always in the same place. */
-.masthead__arrow {
+/* Day bar: the edition's date, between arrows to the days on either side */
+
+.day-bar {
+  display: grid;
+  grid-template-columns: var(--touch-target) 1fr var(--touch-target);
+  align-items: center;
+  padding-inline: var(--space-2);
+  text-align: center;
+}
+
+.day-bar__date {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+/* Quiet, and always in the same place. */
+.day-bar__arrow {
   display: grid;
   place-items: center;
   height: var(--touch-target);
   color: var(--color-secondary);
 }
 
-.masthead__arrow .icon {
+.day-bar__arrow .icon {
   width: 20px;
   height: 20px;
-}
-
-.masthead__name {
-  margin: 0;
-  font: 700 var(--text-lead) / 1.1 var(--font-reading);
-  letter-spacing: -0.015em;
-}
-
-.masthead__date {
-  margin: var(--space-1) 0 0;
-  color: var(--color-secondary);
-  font-size: var(--text-label);
 }
 
 /* Section strip */
@@ -100,7 +107,7 @@ button {
   display: flex;
   overflow-x: auto;
   padding-inline: calc(var(--page-margin) - var(--space-3));
-  border-block: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
   scrollbar-width: none;
 }
 
@@ -113,6 +120,7 @@ button {
   display: flex;
   flex: none;
   align-items: center;
+  min-width: var(--touch-target);
   min-height: var(--touch-target);
   padding-inline: var(--space-3);
   color: var(--color-secondary);
@@ -703,7 +711,30 @@ button {
   color: var(--color-accent);
 }
 
-/* Top bar: replaces the masthead inside a story or section */
+/* Message: says what a tap did. It floats just above the tabs and lets taps through. */
+
+.message-place {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.message {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-text);
+  color: var(--color-page);
+  font-size: var(--text-label);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.message-place .message {
+  position: absolute;
+  inset: auto var(--page-margin) var(--space-3);
+}
+
+/* Top bar: the way back, below the masthead */
 
 .top-bar {
   display: flex;
@@ -746,6 +777,8 @@ button {
 }
 
 .title-row .text-link {
+  min-width: var(--touch-target);
+  justify-content: flex-end;
   margin: 0 0 0 var(--page-margin);
 }
 
@@ -893,6 +926,6 @@ button {
   fill: var(--color-text);
 }
 
-.opening__dot {
+.opening__cursor {
   fill: var(--color-accent);
 }

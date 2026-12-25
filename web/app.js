@@ -13,13 +13,19 @@ import {
   toggleInterest,
 } from './interests.js';
 import { LockedError } from './lock.js';
+import { hideMessage, showMessage } from './message.js';
 import { moveTo, movementBetween, scrollBehavior, whenStill } from './movement.js';
 import { finishOpening, firstPicture } from './opening.js';
-import { emptyMessage, loadingScreen, topBar } from './parts.js';
+import { emptyMessage, loadingScreen, screenTitle, topBar } from './parts.js';
 import { labelFor, readRoute } from './routes.js';
 import { findSaved, isSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
 import { olderDay } from './screens/edition.js';
-import { followedStories, olderStories, submitKeyword } from './screens/following.js';
+import {
+  followMessage,
+  followedStories,
+  olderStories,
+  submitKeyword,
+} from './screens/following.js';
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
 import { pause, today, weekday } from './text.js';
 
@@ -131,6 +137,7 @@ function drawTabs() {
 async function showCurrentRoute() {
   const route = location.hash.slice(1) || 'today';
   hideDefinition();
+  hideMessage();
   const movement = phoneAlreadyMoved ? 'none' : movementBetween(shownRoute, route);
   phoneAlreadyMoved = false;
   currentRoute = route;
@@ -161,7 +168,8 @@ async function drawOrExplain(route) {
   } catch (problem) {
     if (problem instanceof LockedError) return passcodeScreen();
     console.error(problem);
-    return emptyMessage('This page couldn’t load', 'Check your connection, then try again.');
+    const advice = 'Check your connection, then try again.';
+    return screenTitle('Something went wrong') + emptyMessage('This page couldn’t load', advice);
   }
 }
 
@@ -250,8 +258,12 @@ screenElement.addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = /** @type {HTMLFormElement} */ (event.target);
   if (form.matches('.keyword-form')) {
+    const before = listInterests();
     if (!(await submitKeyword(form, addKeyword))) return;
     await showCurrentRoute();
+    // What was typed may have followed a company, so its own name is used.
+    const added = listInterests().find((interest) => !before.includes(interest));
+    if (added) showMessage(followMessage(added.name, true));
     screenElement.querySelector('input')?.focus({ preventScroll: true }); // ready for another
   } else if (await submitPasscode(form)) {
     shownRoute = '';
@@ -275,7 +287,13 @@ screenElement.addEventListener('click', async (event) => {
 /** @param {HTMLElement} button */
 async function followOrStop(button) {
   const { follow: id = '', name = '' } = button.dataset;
-  await toggleInterest(id, name).catch(console.error);
+  try {
+    await toggleInterest(id, name);
+    showMessage(followMessage(name, isFollowed(id)));
+  } catch (problem) {
+    console.error(problem);
+    showMessage('This phone couldn’t store that. Try again.');
+  }
   // A stopped keyword stays listed until you leave, so a mistaken tap can be undone.
   button.setAttribute('aria-pressed', String(isFollowed(id)));
 }

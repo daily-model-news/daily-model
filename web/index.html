@@ -27,13 +27,15 @@
   <body>
     <!-- Shown first, while the news gets ready behind it. opening.js takes it away. -->
     <div class="opening" id="opening" role="status" aria-label="Opening The Daily Model">
-      <svg class="opening__logo" viewBox="183 266 658 492" aria-hidden="true">
+      <svg class="opening__logo" viewBox="267 337 521 338" aria-hidden="true">
         <path
-          d="M183 752V737.4L240.7 730.1H255.4L314.3 737.4V752ZM183 287.1V272.4H259.1V297.3H257ZM236.8 752V285H258.3V498.2V752ZM403.2 752 255.3 328.6H244.6V272.4H330.6L459.6 646.6H448.8L451 640.1L578.9 272.4H592.4V313H587.3L584.7 320.3L436.5 752ZM531.2 752V737.4L603.9 727.2H647.5L723 737.4V752ZM577.8 752Q579.3 723.3 580.2 684.9Q581.1 646.4 581.5 604.9Q581.8 563.3 581.8 525.6V272.4H673.2Q671.7 301.1 671 338.6Q670.3 376.2 670.1 416.4Q669.9 456.7 669.9 494.1V525.6Q669.9 563.3 670.1 604.9Q670.3 646.4 671 684.9Q671.7 723.3 673.2 752ZM603.9 297.3V272.4H723V287.1L647.5 297.3Z"
+          d="M267 668.6V657.9L304.1 652.9H315.2L353.6 657.9V668.6ZM267 354.1V343.4H318.3V361.5H317.1ZM301.7 668.6V353.3H316.8V497.5V668.6ZM411.4 668.6 314.6 386.1H308V343.4H373.9L455.7 585.7H449.3L450.6 581.9L531.7 343.4H541V372.8H537.3L535.5 378.4L438.4 668.6ZM500.1 668.6V657.9L550.4 650.5H585.5L637 657.9V668.6ZM530.7 668.6Q531.7 649.1 532.3 623Q533 596.9 533.2 568.7Q533.5 540.6 533.5 515V343.4H604.9Q603.9 362.9 603.4 388.3Q602.9 413.8 602.8 441Q602.6 468.3 602.6 493.6V515Q602.6 540.6 602.8 568.7Q602.9 596.9 603.4 623Q603.9 649.1 604.9 668.6ZM550.4 361.5V343.4H637V354.1L585.5 361.5Z"
         />
-        <circle class="opening__dot" cx="795" cy="706" r="46" />
+        <rect class="opening__cursor" x="656" y="623" width="132" height="46" />
       </svg>
     </div>
+    <!-- Outside the screen, so it stays put while screens move beneath it. -->
+    <header class="masthead">The Daily Model</header>
     <main id="screen"></main>
     <!-- Explains a tapped word. definition-panel.js fills it in. -->
     <section
@@ -54,6 +56,8 @@
         Close
       </button>
     </section>
+    <!-- Says what a tap did, just above the tabs. message.js fills it in. -->
+    <div class="message-place" id="message" role="status"></div>
     <nav class="bottom-tabs" id="tabs" aria-label="Main"></nav>
     <script type="module" src="app.js"></script>
   </body>

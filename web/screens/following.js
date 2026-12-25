@@ -111,6 +111,12 @@ function otherNames(name, alsoFinds) {
   return alsoFinds.filter((other) => !plain(other).startsWith(plain(name))).join(', ');
 }
 
+/** Says what following, or stopping, will do. @param {string} name @param {boolean} isNowFollowed */
+export const followMessage = (name, isNowFollowed) =>
+  isNowFollowed
+    ? `Following ${name}. Stories that mention it will now appear in your Following tab.`
+    : `You stopped following ${name}. It no longer adds stories to your Following tab.`;
+
 /** Adds what was typed, and explains any problem under the field. @param {HTMLFormElement} form @param {(typed: string) => Promise<string>} add */
 export async function submitKeyword(form, add) {
   const input = /** @type {HTMLInputElement} */ (form.querySelector('input'));

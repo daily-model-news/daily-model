@@ -4,9 +4,9 @@ import { unlockWith } from '../lock.js';
 import { screenTitle } from '../parts.js';
 
 export const passcodeScreen = () => `
-  ${screenTitle('The Daily Model')}
+  ${screenTitle('Enter your passcode')}
   <form class="passcode-form" novalidate>
-    <p class="summary">This edition is private. Enter your passcode once, and this phone will remember it.</p>
+    <p class="summary">This edition is private. You only do this once, and then this phone remembers it.</p>
     <label for="passcode">Passcode</label>
     <div class="text-field">
       <input id="passcode" name="passcode" type="password" autocomplete="current-password"

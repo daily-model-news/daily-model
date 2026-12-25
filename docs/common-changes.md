@@ -53,5 +53,3 @@ added to the home screen again.
 **Update the pinned Python packages.** Use `pip-compile --generate-hashes --strip-extras` to rebuild
 `requirements.txt` (from `pyproject.toml`), `requirements-checks.txt` (the same, with `--extra checks`)
 and `requirements-lock.txt` (only `cryptography`, at the same version).
-
-**Change the app's icon.** Edit `web/images/app-icon.svg`, then export it as PNG at 180 and 512.
