@@ -71,6 +71,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "AlphaFold",
+    "kind": "product",
+    "finds": ["AlphaFold", "AlphaFold 2", "AlphaFold 3"],
+    "explains": "Google DeepMind’s AI system that predicts the 3D shape of a protein from its amino-acid sequence. Scientists use these predictions to study how proteins work.",
+    "checked": "2026-12-25"
+  },
+  {
     "name": "AMD",
     "kind": "company",
     "finds": ["AMD"],
@@ -144,9 +151,16 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "BFCL",
+    "kind": "product",
+    "finds": ["BFCL", "Berkeley Function Calling Leaderboard"],
+    "explains": "A test of how well AI models call tools: choosing the right function, filling in its details and knowing when not to call one. Created by researchers at UC Berkeley.",
+    "checked": "2026-12-25"
+  },
+  {
     "name": "Blackwell",
     "kind": "product",
-    "finds": ["Blackwell", "GB300", "GB200", "B200", "B300"],
+    "finds": ["Blackwell", "GB300", "GB300s", "GB200", "B200", "B300"],
     "explains": "Nvidia’s generation of AI chips before Rubin, used in many of today’s AI data centers.",
     "checked": "2026-12-24"
   },
@@ -356,6 +370,20 @@
     "finds": ["distillation", "distilled", "distilling"],
     "explains": "Training a small, cheap model to copy a larger one’s answers. It is controversial when done with a rival’s model without permission.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "ECI",
+    "kind": "term",
+    "finds": ["ECI"],
+    "explains": "Epoch AI’s score for comparing AI models on one scale. It combines results from many benchmark tests into one number for general ability.",
+    "checked": "2026-12-25"
+  },
+  {
+    "name": "Elo",
+    "kind": "term",
+    "finds": ["Elo", "Elo rating", "Elo ratings"],
+    "explains": "A rating system that ranks players by their results against each other, as in chess. Beating a stronger opponent earns more points than beating a weaker one.",
+    "checked": "2026-12-25"
   },
   {
     "name": "Embeddings",
@@ -756,6 +784,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "OpenHands",
+    "kind": "product",
+    "finds": ["OpenHands"],
+    "explains": "Open-source software from All Hands AI for running AI coding agents. The AI can write code, run commands and browse the web in a sandbox to finish a task.",
+    "checked": "2026-12-25"
+  },
+  {
     "name": "OpenRouter",
     "kind": "product",
     "finds": ["OpenRouter"],
@@ -896,6 +931,20 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "RTX",
+    "kind": "product",
+    "finds": ["RTX", "GeForce RTX"],
+    "explains": "NVIDIA’s brand for its graphics cards. RTX cards have dedicated hardware for ray tracing, which simulates light for realistic images, and for AI features such as upscaling.",
+    "checked": "2026-12-25"
+  },
+  {
+    "name": "SaaS",
+    "kind": "term",
+    "finds": ["SaaS", "software as a service"],
+    "explains": "Software run by a provider over the internet and paid for by subscription. Users log in through a browser or app, and the provider handles hosting and updates.",
+    "checked": "2026-12-25"
+  },
+  {
     "name": "Safety case",
     "kind": "term",
     "finds": ["safety case", "safety cases"],
@@ -1013,6 +1062,13 @@
     "finds": ["Thinking Machines"],
     "explains": "An AI company founded in 2025 by Mira Murati, OpenAI’s former technology chief.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "Three.js",
+    "kind": "product",
+    "finds": ["Three.js"],
+    "explains": "An open-source JavaScript library for building 3D graphics on web pages, without a plug-in. It runs on WebGL, the browser’s standard for 3D graphics.",
+    "checked": "2026-12-25"
   },
   {
     "name": "Tinker",
