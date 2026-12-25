@@ -19,6 +19,12 @@ goes in `Section` in `collector/models.py`.
 **Add a company to follow, or a product it should also find.** Edit `companies` in `web/interests.js`.
 Never change a company's `id`, because phones remember it. How words match is in `web/matching.js`.
 
+**Explain a word, product or company.** Add it to `web/glossary.json` in alphabetical order. `finds` lists every
+wording to look for: one in small letters matches any capitals, and others must match exactly. Mark
+widely known names `isFamiliar`, so they can be tapped but don't fill the Background box.
+`data/new-names.json` lists names that aren't explained yet. To stop one being listed, add it to
+`collector/ignored_names.txt`.
+
 **Add another kind of news, such as sports.** Every edition already carries a `topic`. Give each entry in
 `FEEDS` a topic, build one edition per topic in `collector/__main__.py`, and save them in a folder each.
 Then add a topic strip above the sections in `web/screens/edition.js`.

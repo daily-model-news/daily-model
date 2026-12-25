@@ -69,6 +69,19 @@ export interface LockSettings {
   rounds: number;
 }
 
+/** A word or name the app can explain, from glossary.json. */
+export interface Definition {
+  name: string;
+  kind: 'term' | 'product' | 'company' | 'topic';
+  /** Every wording to look for. One in small letters is found with any capitals. */
+  finds: string[];
+  /** Widely known, so it can be tapped but never fills the Background box. */
+  isFamiliar?: boolean;
+  explains: string;
+  /** The day a person or an AI last made sure it was right. */
+  checked: string;
+}
+
 /** Everything a screen needs to draw itself. */
 export interface ScreenContext {
   edition: Edition;

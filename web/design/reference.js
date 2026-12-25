@@ -220,6 +220,26 @@ addComponent(
     { route: 'components', label: 'Today' },
   ),
 );
+/** @type {import('../types').Definition} */
+const inference = {
+  name: 'Inference',
+  kind: 'term',
+  finds: ['inference'],
+  explains: 'Running a finished model to get answers, as opposed to training it.',
+  checked: date,
+};
+addComponent(
+  'components',
+  'Background and terms',
+  'Up to three explanations before the story. A dotted word explains itself when tapped.',
+  storyScreen(
+    { ...rubin, picture: null, summary: 'Cheaper inference is the promise.', article: [] },
+    date,
+    undefined,
+    { route: 'components', label: 'Today' },
+    [inference],
+  ),
+);
 addComponent(
   'components',
   'Screen title and row list',

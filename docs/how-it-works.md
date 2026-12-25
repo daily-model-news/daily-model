@@ -57,8 +57,14 @@ The site and code are public, so editions are locked with a passcode (`lock.py` 
 - `data/locked/lock.json` isn't secret. Keep it, because replacing it signs the phone out.
 - A forgotten passcode can't be recovered from the locked files.
 
-What stays visible to anyone: the app's code, the dates of editions, their file sizes, and which
+What stays visible to anyone: the app's code, names in recent stories that aren't explained yet, the dates of editions, their file sizes, and which
 sources were unavailable. The first commits also list the lead headlines of December 21–24, 2026.
+
+### Names without an explanation (`python -m collector.new_names`)
+
+After locking, the job lists names in the last 14 editions that `web/glossary.json` doesn't explain, and saves
+them to `data/new-names.json`. It goes by how names are written, so people and places slip in. The cloud
+tasks in [ai-checks.md](ai-checks.md) turn the useful ones into explanations for a person to approve.
 
 ## 3. Publishing (`.github/workflows/daily.yml`)
 
@@ -97,6 +103,10 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
 - Following gathers stories about chosen companies and keywords. `interests.js` keeps the choices on the
   phone, and they never leave it. `matching.js` looks for the words in a story's headline, summary and
   sources, with no AI. `following-feed.js` reads past editions a week at a time, as you scroll.
+
+- `glossary.js` finds explained words in a story, with no AI. Up to three lesser known ones fill the Background
+  box, and every one has a dotted underline in the text. The phone does the matching, so a new explanation also
+  reaches past editions and saved stories. `definition-panel.js` shows one when it's tapped.
 
 ## When something goes wrong
 

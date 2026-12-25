@@ -2,6 +2,7 @@
 
 import { loadEdition } from './editions.js';
 import { listFollowedStories, openFeed } from './following-feed.js';
+import { loadGlossary } from './glossary.js';
 import { labelFor, readRoute } from './routes.js';
 import { findSaved, listSaved } from './saved-stories.js';
 import { pastEditionScreen, todayScreen } from './screens/edition.js';
@@ -35,7 +36,7 @@ export async function drawScreen(route, listRoute, getContext) {
 /** @param {string} date @param {string} id @param {string} listRoute */
 async function drawStory(date, id, listRoute) {
   const back = { route: listRoute, label: labelFor(listRoute) };
-  const list = await storiesOn(listRoute, date);
+  const [list, glossary] = await Promise.all([storiesOn(listRoute, date), loadGlossary()]);
   const index = list.findIndex(({ story }) => story.id === id);
   // A story can be opened from its address alone, without its list.
   const story =
@@ -43,7 +44,7 @@ async function drawStory(date, id, listRoute) {
     findSaved(id)?.story ??
     (await loadEdition(date)).stories.find((item) => item.id === id);
   if (!story) throw new Error('That story is not in the edition');
-  return storyScreen(story, date, index >= 0 ? list[index + 1] : undefined, back);
+  return storyScreen(story, date, index >= 0 ? list[index + 1] : undefined, back, glossary);
 }
 
 /** The stories on a list in reading order, so "next story" stays on it. @param {string} listRoute @param {string} date @returns {Promise<DatedStory[]>} */

@@ -148,6 +148,17 @@
   }
 }
 
+/* A definition rises from the bottom edge. */
+.definition:popover-open {
+  animation: rise var(--motion-screen);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 /* Touch: whatever is pressed answers at once, before the next screen arrives. */
 
 .lead-story,

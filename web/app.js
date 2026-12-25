@@ -1,5 +1,6 @@
 /* Starts the app, shows the screen for the current address, and handles taps. */
 
+import { hideDefinition, showDefinition } from './definition-panel.js';
 import { icon } from './design/icons.js';
 import { drawScreen } from './draw-screen.js';
 import { loadEdition, loadNewest } from './editions.js';
@@ -129,6 +130,7 @@ function drawTabs() {
 
 async function showCurrentRoute() {
   const route = location.hash.slice(1) || 'today';
+  hideDefinition();
   const movement = phoneAlreadyMoved ? 'none' : movementBetween(shownRoute, route);
   phoneAlreadyMoved = false;
   currentRoute = route;
@@ -262,6 +264,8 @@ screenElement.addEventListener('click', async (event) => {
   const showButton = /** @type {HTMLElement | null} */ (target.closest('[data-show-passcode]'));
   if (showButton) return togglePasscodeVisibility(showButton);
   if (target.closest('[data-look-further]')) return showOlderStories();
+  const term = /** @type {HTMLElement | null} */ (target.closest('[data-term]'));
+  if (term) return showDefinition(term);
   const followButton = /** @type {HTMLElement | null} */ (target.closest('[data-follow]'));
   if (followButton) return followOrStop(followButton);
   const saveButton = /** @type {HTMLElement | null} */ (target.closest('[data-save]'));

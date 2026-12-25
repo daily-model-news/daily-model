@@ -386,6 +386,94 @@ button {
   font: 400 var(--text-brief) / 1.55 var(--font-reading);
 }
 
+/* Background: what to know before reading */
+
+.background {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-1);
+  background: var(--color-wash);
+}
+
+.background__title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-accent);
+  font: 650 var(--text-label) / 1.5 var(--font-interface);
+}
+
+.background__list {
+  margin: 0;
+}
+
+.background__list > div {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+}
+
+.background__list dt {
+  font: 600 var(--text-brief) / 1.2 var(--font-reading);
+}
+
+.background__list dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-secondary);
+  font: 400 var(--text-summary) / 1.45 var(--font-reading);
+}
+
+/* Term: a word in the text that explains itself when tapped */
+
+.term {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--color-accent) 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.term:active {
+  background: var(--color-wash);
+}
+
+/* Definition: rises from the bottom, within reach of a thumb, and leaves the page in place */
+
+.definition {
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--page-margin) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-top: 2px solid var(--color-accent);
+  background: var(--color-wash);
+  color: var(--color-text);
+}
+
+.definition__name {
+  margin: 0;
+  outline: none;
+  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+}
+
+.definition__text {
+  margin: var(--space-2) 0 0;
+  font: 400 var(--text-brief) / 1.45 var(--font-reading);
+}
+
+.definition__close {
+  min-height: var(--touch-target);
+  margin-top: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: 550 var(--text-summary) / 1 var(--font-interface);
+}
+
 .source-link {
   display: flex;
   align-items: center;

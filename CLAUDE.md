@@ -24,6 +24,8 @@ news sites → collector/ → data/editions/*.json → data/locked/*.locked → 
 | Opening web pages safely | `collector/web.py`, `collector/links.py`, `collector/pictures.py` |
 | The passcode lock | `collector/lock.py` and `web/lock.js`, which must match; `collector/vault.py` |
 | Which screen shows | `web/routes.js`, then `web/draw-screen.js`; `web/app.js` puts it on display |
+| Explaining words and names | `web/glossary.json`, `web/glossary.js`, `web/definition-panel.js`; `collector/new_names.py` lists what is missing |
+| The daily and weekly AI checks | `docs/ai-checks.md` |
 | Following | `web/interests.js`, `web/matching.js`, `web/following-feed.js`, `web/screens/following.js` |
 | The opening screen | `web/index.html` and `web/opening.js` |
 | Movement between screens | `web/movement.js` and `web/design/movement.css` |

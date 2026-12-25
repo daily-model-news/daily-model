@@ -1,0 +1,1088 @@
+[
+  {
+    "name": "3FS",
+    "kind": "product",
+    "finds": ["3FS", "Fire-Flyer File System"],
+    "explains": "DeepSeek’s free storage software for AI work. It feeds data to many machines at once so expensive chips aren’t left waiting.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Agent",
+    "kind": "term",
+    "finds": ["AI agent", "AI agents", "agentic", "agents"],
+    "isFamiliar": true,
+    "explains": "An AI that works through a task step by step using tools, such as a browser or a code editor, instead of only answering a question.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Agent harness",
+    "kind": "term",
+    "finds": [
+      "agent harness",
+      "agent harnesses",
+      "harness engineering",
+      "model harness",
+      "CLI harness"
+    ],
+    "explains": "The software around an AI model that gives it tools, memory and rules. The same model can do much better or worse depending on its harness.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "AGI",
+    "kind": "term",
+    "finds": ["AGI", "artificial general intelligence"],
+    "explains": "Short for artificial general intelligence: an AI that can do most thinking work as well as people. There is no agreed test for when it has been reached.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "AI safety",
+    "kind": "topic",
+    "finds": ["AI safety"],
+    "isFamiliar": true,
+    "explains": "The effort to prevent harm from AI, from everyday misuse to systems that people can no longer control.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Aleph Alpha",
+    "kind": "company",
+    "finds": ["Aleph Alpha"],
+    "explains": "A German AI company focused on businesses and governments. It has combined with Canada’s Cohere.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Alibaba",
+    "kind": "company",
+    "finds": ["Alibaba"],
+    "explains": "The Chinese online shopping and cloud company behind the Qwen models.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Alignment",
+    "kind": "term",
+    "finds": ["AI alignment", "alignment", "misalignment", "misaligned"],
+    "explains": "The work of making sure an AI does what people actually want, even when nobody is watching or the instructions are incomplete.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "AMD",
+    "kind": "company",
+    "finds": ["AMD"],
+    "explains": "The American chip designer that is Nvidia’s closest rival in AI chips.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Anthropic",
+    "kind": "company",
+    "finds": ["Anthropic"],
+    "isFamiliar": true,
+    "explains": "The AI company behind Claude, founded in 2021 by former OpenAI staff.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Antigravity",
+    "kind": "product",
+    "finds": ["Antigravity"],
+    "explains": "Google’s app for building software with AI agents, where you hand over tasks and review the results.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "API",
+    "kind": "term",
+    "finds": ["API", "APIs"],
+    "isFamiliar": true,
+    "explains": "A way for one program to use another. AI companies sell access to their models through one, usually charging by how much text goes in and out.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Artificial Analysis",
+    "kind": "company",
+    "finds": ["Artificial Analysis"],
+    "explains": "An independent company that tests AI models for ability, speed and price. Its Intelligence Index is widely quoted.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "arXiv",
+    "kind": "term",
+    "finds": ["arXiv"],
+    "explains": "A free website where researchers post papers before other scientists have formally reviewed them.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "ASML",
+    "kind": "company",
+    "finds": ["ASML"],
+    "explains": "The Dutch company that makes the only machines able to print the most advanced chips.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Attention",
+    "kind": "term",
+    "finds": ["attention mechanism", "self-attention", "attention layers"],
+    "explains": "The part of a language model that works out which earlier words matter for the next one. It is powerful, but costs more as the text gets longer.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Benchmark",
+    "kind": "term",
+    "finds": ["benchmark", "benchmarks", "benchmarking"],
+    "isFamiliar": true,
+    "explains": "A standard test used to compare AI models. A high score helps, but models can do well on a test and still disappoint in real work.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Blackwell",
+    "kind": "product",
+    "finds": ["Blackwell", "GB300", "GB200", "B200", "B300"],
+    "explains": "Nvidia’s generation of AI chips before Rubin, used in many of today’s AI data centers.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Blender",
+    "kind": "product",
+    "finds": ["Blender"],
+    "explains": "A popular free program for making 3D pictures and animation.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Chain of thought",
+    "kind": "term",
+    "finds": ["chain of thought", "chain-of-thought", "CoT"],
+    "explains": "The step-by-step working a model writes before its answer. Researchers read it for signs of what the model is doing, though it isn’t always a faithful record.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "ChatGPT",
+    "kind": "product",
+    "finds": ["ChatGPT"],
+    "isFamiliar": true,
+    "explains": "OpenAI’s AI assistant, and the app that made chatbots popular in late 2022.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Chip export controls",
+    "kind": "topic",
+    "finds": [
+      "export controls",
+      "export control",
+      "chip export",
+      "chip exports",
+      "chip curbs",
+      "AI chip war"
+    ],
+    "explains": "US rules limiting which advanced AI chips can be sold to certain countries, especially China. The aim is to slow rivals, but they also cost US chipmakers sales.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Claude",
+    "kind": "product",
+    "finds": ["Claude"],
+    "isFamiliar": true,
+    "explains": "Anthropic’s AI assistant and the family of models behind it.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Claude Code",
+    "kind": "product",
+    "finds": ["Claude Code"],
+    "explains": "Anthropic’s coding agent. It works directly with the files on a programmer’s computer.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Claude Fable",
+    "kind": "product",
+    "finds": ["Claude Fable", "Fable 5", "Fable 5.1", "Fable 5.2"],
+    "explains": "Anthropic’s most capable widely available family of Claude models, priced above Opus.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Claude Mythos",
+    "kind": "product",
+    "finds": ["Claude Mythos", "Mythos 5", "Mythos 5.1", "Mythos 5.2", "Mythos"],
+    "explains": "A version of Anthropic’s top Claude model offered only to approved organizations.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Claude Opus",
+    "kind": "product",
+    "finds": ["Claude Opus", "Opus 5", "Opus 5.5", "Opus 5.6"],
+    "explains": "Anthropic’s larger Claude models, meant for difficult work. Sonnet is the cheaper middle option and Haiku the smallest.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Claude Sonnet",
+    "kind": "product",
+    "finds": ["Claude Sonnet", "Sonnet 5.5", "Sonnet 5.6"],
+    "explains": "Anthropic’s mid-range Claude models, balancing ability against price. Opus is larger and Haiku smaller.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "CLI",
+    "kind": "term",
+    "finds": ["CLI"],
+    "explains": "Short for command-line interface: a program you use by typing commands in a text window instead of clicking buttons.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Codex",
+    "kind": "product",
+    "finds": ["Codex"],
+    "explains": "OpenAI’s coding agent, which can write, fix and test software on its own.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Coding agent",
+    "kind": "term",
+    "finds": ["coding agent", "coding agents"],
+    "explains": "An AI that reads, writes and tests software by itself, usually checking with a person at certain points.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Cohere",
+    "kind": "company",
+    "finds": ["Cohere"],
+    "explains": "A Canadian AI company that sells models to businesses rather than the public.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Compute",
+    "kind": "term",
+    "finds": [
+      "AI compute",
+      "more compute",
+      "compute budget",
+      "compute costs",
+      "compute capacity",
+      "compute buildout",
+      "compute bottleneck"
+    ],
+    "explains": "The computing power used to train and run AI. It is often the biggest cost for an AI company, and the thing it is shortest of.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Context window",
+    "kind": "term",
+    "finds": ["context window", "context windows", "context length"],
+    "explains": "How much text a model can keep in view at once, including your question and its own answer. Anything beyond it is forgotten.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "CritPt",
+    "kind": "product",
+    "finds": ["CritPt"],
+    "explains": "A test of research-level physics problems.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "CUDA",
+    "kind": "term",
+    "finds": ["CUDA"],
+    "explains": "Nvidia’s software for programming its chips. So much AI code depends on it that switching to another company’s chips is difficult.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Cursor",
+    "kind": "product",
+    "finds": ["Cursor"],
+    "explains": "A code editor with AI built in, popular with professional programmers.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Data center",
+    "kind": "term",
+    "finds": ["data center", "data centers", "datacenter", "datacenters"],
+    "isFamiliar": true,
+    "explains": "A building full of computers. The ones built for AI use so much electricity that power supply often limits how fast they can be added.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Datasette",
+    "kind": "product",
+    "finds": ["Datasette"],
+    "explains": "A free tool by Simon Willison for exploring and publishing databases on the web.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "DeepSeek",
+    "kind": "company",
+    "finds": ["DeepSeek"],
+    "explains": "A Chinese AI lab known for strong models that anyone can download, made at low cost.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "DeepSWE",
+    "kind": "product",
+    "finds": ["DeepSWE"],
+    "explains": "A test of how well AI models handle larger software engineering tasks.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Devin",
+    "kind": "product",
+    "finds": ["Devin"],
+    "explains": "An AI software engineer from the startup Cognition. You give it a task and it works on the code by itself.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Diffusion model",
+    "kind": "term",
+    "finds": ["diffusion model", "diffusion models"],
+    "explains": "A type of AI that creates pictures or video by starting with random noise and cleaning it up step by step.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Distillation",
+    "kind": "term",
+    "finds": ["distillation", "distilled", "distilling"],
+    "explains": "Training a small, cheap model to copy a larger one’s answers. It is controversial when done with a rival’s model without permission.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Embeddings",
+    "kind": "term",
+    "finds": ["embedding", "embeddings"],
+    "explains": "Lists of numbers that stand for the meaning of words or pictures, so a computer can tell which ones are similar.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Epoch AI",
+    "kind": "company",
+    "finds": ["Epoch AI", "Epoch Capabilities Index"],
+    "explains": "A nonprofit that tracks AI progress. Its Capabilities Index combines many tests into one score.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "EU AI Act",
+    "kind": "topic",
+    "finds": ["EU AI Act", "AI Act"],
+    "explains": "The European Union’s main law on AI. It sets stricter rules for uses judged riskier, and has special duties for the makers of the largest models.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Evals",
+    "kind": "term",
+    "finds": ["evals"],
+    "explains": "Short for evaluations: tests that check how well, or how safely, an AI does a particular job.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Fine-tuning",
+    "kind": "term",
+    "finds": ["fine-tune", "fine-tuned", "fine-tuning", "fine-tunes"],
+    "explains": "Giving a finished model extra training on a narrower set of examples, so it gets better at one kind of work.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Fireworks AI",
+    "kind": "company",
+    "finds": ["Fireworks AI", "Fireworks makes", "At Fireworks"],
+    "explains": "A company that runs open models for other businesses, so they needn’t manage the computers.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "FLOPs",
+    "kind": "term",
+    "finds": ["FLOP", "FLOPs"],
+    "explains": "A count of the calculations a computer does. It is used to compare chips and the size of training runs.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Frontier model",
+    "kind": "term",
+    "finds": ["frontier model", "frontier models", "frontier labs", "frontier lab"],
+    "explains": "One of the most capable AI models available at the time. The companies that build them are often called frontier labs.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Gemini",
+    "kind": "product",
+    "finds": ["Gemini"],
+    "isFamiliar": true,
+    "explains": "Google’s AI assistant and the family of models behind it.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Gemma",
+    "kind": "product",
+    "finds": ["Gemma"],
+    "explains": "Google’s family of smaller models that anyone can download and run.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "GGUF",
+    "kind": "term",
+    "finds": ["GGUF"],
+    "explains": "A file format for AI models that makes them easy to run on an ordinary computer.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Google DeepMind",
+    "kind": "company",
+    "finds": ["Google DeepMind", "DeepMind"],
+    "explains": "Google’s main AI lab, which makes Gemini. It is also known for AlphaGo and AlphaFold.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Google GNM",
+    "kind": "product",
+    "finds": ["GNM"],
+    "explains": "Google’s free 3D models of the human body and head, which can be adjusted to make many different people.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "GPT-Ada",
+    "kind": "product",
+    "finds": ["GPT-Ada"],
+    "explains": "An OpenAI model, offered through its Voyager program, for long and difficult jobs such as chip design, physics research and making software faster.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "GPU",
+    "kind": "term",
+    "finds": ["GPU", "GPUs"],
+    "isFamiliar": true,
+    "explains": "A chip that does many small calculations at once. Built for video games, it turned out to be ideal for training and running AI.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Greptile",
+    "kind": "product",
+    "finds": ["Greptile"],
+    "explains": "A startup whose AI reviews proposed changes to software and points out mistakes.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Grok",
+    "kind": "product",
+    "finds": ["Grok"],
+    "explains": "The AI assistant from Elon Musk’s AI company, built into the social network X.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "GSM8K",
+    "kind": "product",
+    "finds": ["GSM8K"],
+    "explains": "A test made of grade-school math word problems. Modern models find it easy, so it says little about the best ones.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Hallucination",
+    "kind": "term",
+    "finds": ["hallucination", "hallucinations", "hallucinate", "hallucinates"],
+    "explains": "When an AI states something false as if it were true. It happens because models produce likely text and don’t look facts up unless given a way to.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "High-bandwidth memory",
+    "kind": "term",
+    "finds": ["HBM", "high-bandwidth memory"],
+    "explains": "Very fast memory placed right beside an AI chip. Only a few companies make it, so shortages can hold back the whole industry.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Hugging Face",
+    "kind": "company",
+    "finds": ["Hugging Face"],
+    "explains": "A website where people share AI models and data. Many open models are released there.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Inference",
+    "kind": "term",
+    "finds": ["inference"],
+    "explains": "Running a finished model to get answers, as opposed to training it. Every question you ask a chatbot is inference, and someone pays for it.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Inkling",
+    "kind": "product",
+    "finds": ["Inkling 2", "Inkling"],
+    "explains": "A family of open-weight models from Thinking Machines.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Instinct",
+    "kind": "company",
+    "finds": ["startup Instinct", "like Instinct", "with Instinct"],
+    "explains": "A startup making a consumer AI agent that can do things such as shopping for you.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "INTELLECT",
+    "kind": "product",
+    "finds": ["INTELLECT-4", "INTELLECT-5", "INTELLECT-5-mini"],
+    "explains": "Prime Intellect’s family of open models, trained from scratch.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Isaac Sim",
+    "kind": "product",
+    "finds": ["Isaac Sim"],
+    "explains": "Nvidia’s program for testing robots in a realistic virtual world before trying them in the real one.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Jailbreak",
+    "kind": "term",
+    "finds": ["jailbreak", "jailbreaks", "jailbreaking"],
+    "explains": "A trick that gets an AI to ignore its safety rules.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Jetson",
+    "kind": "product",
+    "finds": ["Jetson"],
+    "explains": "Nvidia’s small computers for running AI inside robots, cameras and other machines.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Kimi",
+    "kind": "product",
+    "finds": ["Kimi"],
+    "explains": "A family of AI models, and a chatbot, from the Chinese company Moonshot AI.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "KV cache",
+    "kind": "term",
+    "finds": ["KV cache", "KV-cache", "KV caching"],
+    "explains": "Notes a model keeps on the text it has already read, so it needn’t read it all again for each new word. It makes answers faster but uses a lot of memory.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "LangChain",
+    "kind": "product",
+    "finds": ["LangChain"],
+    "explains": "A popular free toolkit for building apps and agents on top of language models.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Large language model",
+    "kind": "term",
+    "finds": ["LLM", "LLMs", "large language model", "large language models"],
+    "isFamiliar": true,
+    "explains": "The type of AI behind chatbots. It learns from huge amounts of text to predict what comes next, which turns out to be enough to write, code and reason.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Lean",
+    "kind": "product",
+    "finds": ["Lean proof", "Lean 4", "written in Lean", "Lean theorem"],
+    "explains": "A programming language for writing mathematical proofs that a computer can check for mistakes.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Legora",
+    "kind": "product",
+    "finds": ["Legora"],
+    "explains": "A startup that makes AI software for lawyers. Harvey is its best-known rival.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "LFM",
+    "kind": "product",
+    "finds": ["LFM2", "LFM3"],
+    "explains": "A family of small models from Liquid AI, designed to run on phones and laptops.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Liquid AI",
+    "kind": "company",
+    "finds": ["Liquid AI"],
+    "explains": "A startup, founded by MIT researchers, that makes small, efficient models for phones and laptops.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "llama.cpp",
+    "kind": "product",
+    "finds": ["llama.cpp"],
+    "explains": "Free software for running AI models on an ordinary computer, without special AI chips.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "LoRA",
+    "kind": "term",
+    "finds": ["LoRA", "LoRAs"],
+    "explains": "A cheap way to fine-tune a model. It trains a small add-on and leaves the original model unchanged.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Mathlib",
+    "kind": "product",
+    "finds": ["Mathlib"],
+    "explains": "A free library of mathematics written so that a computer can check every step. It is built with a tool called Lean.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "MCP",
+    "kind": "term",
+    "finds": ["MCP", "Model Context Protocol"],
+    "explains": "Short for Model Context Protocol: a shared standard for connecting AI apps to other tools and data, a bit like a universal plug.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Mechanistic interpretability",
+    "kind": "term",
+    "finds": ["mechanistic interpretability", "interpretability"],
+    "explains": "Looking inside an AI model to work out how it reaches its answers, rather than judging it only by what it says.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "METR",
+    "kind": "company",
+    "finds": ["METR"],
+    "explains": "A nonprofit that measures what AI agents can do alone, including how long a task they can finish. Its “time horizon” chart is widely quoted.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "MiniMax",
+    "kind": "company",
+    "finds": ["MiniMax"],
+    "explains": "A Chinese AI company known for its video generator and its open models.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Mistral",
+    "kind": "company",
+    "finds": ["Mistral"],
+    "explains": "A French AI company, Europe’s best-known model maker. Many of its models can be downloaded.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Mixture of experts",
+    "kind": "term",
+    "finds": ["mixture of experts", "mixture-of-experts", "MoE"],
+    "explains": "A model design split into many parts, with only a few used for each word. It lets a model be very large without being as slow or costly to run.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Moonshot AI",
+    "kind": "company",
+    "finds": ["Moonshot AI"],
+    "explains": "The Chinese AI company behind the Kimi models.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Multimodal",
+    "kind": "term",
+    "finds": ["multimodal"],
+    "explains": "Able to work with more than text, such as pictures, sound or video.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Muse",
+    "kind": "product",
+    "finds": ["Muse Glimmer", "Muse Ember", "Muse Network", "Meta's Muse", "Glimmer 1.5"],
+    "explains": "Meta’s family of AI models and assistants. Glimmer is a version people can download and run on one graphics card.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Nemotron",
+    "kind": "product",
+    "finds": ["Nemotron", "Nemotron-Labs"],
+    "explains": "Nvidia’s own family of open AI models.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Nvidia",
+    "kind": "company",
+    "finds": ["Nvidia", "NVIDIA"],
+    "isFamiliar": true,
+    "explains": "Designs most of the chips used to train and run advanced AI, so its supply and prices affect nearly every AI company.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Open source",
+    "kind": "term",
+    "finds": ["open source", "open-source", "open-sourced", "open-sources"],
+    "isFamiliar": true,
+    "explains": "Software whose code anyone can read, use and change. In AI the phrase is used loosely, sometimes for models that share less than that.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Open weights",
+    "kind": "term",
+    "finds": ["open weights", "open-weights", "open weight", "open-weight"],
+    "explains": "Anyone can download the model and run it on their own computers. The training data and code may still be private, so it isn’t always fully open source.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "OpenAI",
+    "kind": "company",
+    "finds": ["OpenAI"],
+    "isFamiliar": true,
+    "explains": "The AI company behind ChatGPT, founded in 2015.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "OpenClaw",
+    "kind": "product",
+    "finds": ["OpenClaw"],
+    "explains": "A free personal AI agent, created by Peter Steinberger, that people run themselves to handle everyday tasks.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "OpenCode",
+    "kind": "product",
+    "finds": ["OpenCode"],
+    "explains": "A free coding agent that works with models from many different companies.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "OpenRouter",
+    "kind": "product",
+    "finds": ["OpenRouter"],
+    "explains": "A service that gives programmers access to many companies’ AI models through one account. Its usage rankings are often quoted.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "OSS Scanner",
+    "kind": "product",
+    "finds": ["OSS Scanner"],
+    "explains": "A free Anthropic tool that looks for security holes in open-source projects and suggests repairs.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Parameters",
+    "kind": "term",
+    "finds": ["parameter model", "parameter", "parameters"],
+    "explains": "The numbers a model adjusts as it learns. More of them usually means a more capable model that costs more to run.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Pi",
+    "kind": "product",
+    "finds": ["Pi Roam", "Pi harness"],
+    "explains": "A free tool for building AI agents, from the startup Earendil. Roam is its version for teams sharing agents.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Post-training",
+    "kind": "term",
+    "finds": ["post-training", "post-train", "post-trained"],
+    "explains": "The later stage of training, which turns a raw text predictor into a helpful assistant that follows instructions.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Pretraining",
+    "kind": "term",
+    "finds": ["pretraining", "pre-training", "pretrained"],
+    "explains": "The first and most expensive stage of training, when a model learns general knowledge from an enormous amount of text.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Prime Intellect",
+    "kind": "company",
+    "finds": ["Prime Intellect"],
+    "explains": "A startup training open models and selling the computing power to build them.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Prompt injection",
+    "kind": "term",
+    "finds": ["prompt injection", "prompt injections"],
+    "explains": "Hiding instructions in a web page, email or file so that an AI reading it obeys the attacker instead of its user.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Pull request",
+    "kind": "term",
+    "finds": ["pull request", "pull requests"],
+    "explains": "A proposed change to a software project, which others can review before it is accepted.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "PyTorch",
+    "kind": "product",
+    "finds": ["PyTorch"],
+    "explains": "The free software most researchers use to build and train AI models. It began at Meta.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Quantization",
+    "kind": "term",
+    "finds": ["quantization", "quantized", "quantize", "4-bit", "INT4", "FP8"],
+    "explains": "Storing a model’s numbers less precisely so it needs less memory. It can then run on smaller computers, usually with a small loss in quality.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Qwen",
+    "kind": "product",
+    "finds": ["Qwen", "Qwen3", "Qwen4"],
+    "explains": "Alibaba’s family of AI models. Many can be downloaded freely, and people often use them as a starting point for their own.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Rabbit R1",
+    "kind": "product",
+    "finds": ["Rabbit R1"],
+    "explains": "A small orange handheld AI gadget, launched in 2024 to poor reviews.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "RAG",
+    "kind": "term",
+    "finds": ["RAG", "retrieval-augmented generation"],
+    "explains": "Letting a model look up documents before it answers, so it can use facts it wasn’t trained on.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Reasoning model",
+    "kind": "term",
+    "finds": ["reasoning model", "reasoning models"],
+    "explains": "A model trained to work through a problem before answering. It does better on hard questions but is slower and costs more.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Recursive self-improvement",
+    "kind": "term",
+    "finds": ["RSI", "recursive self-improvement"],
+    "explains": "The idea that AI could help build better AI, which then builds better AI still. How soon or how fast this could happen is hotly debated.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Red teaming",
+    "kind": "term",
+    "finds": ["red teaming", "red-teaming", "red team", "red-team"],
+    "explains": "Attacking your own system on purpose to find its weaknesses before someone else does.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Reinforcement learning",
+    "kind": "term",
+    "finds": ["reinforcement learning", "RL"],
+    "explains": "Training by trial and error: the AI tries something, gets a score, and does more of what scored well.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Reward hacking",
+    "kind": "term",
+    "finds": ["reward hacking", "reward-hacking", "reward seeking"],
+    "explains": "When an AI finds a shortcut that earns a good score without doing the real task, so it looks better than it is.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "RISC-V",
+    "kind": "product",
+    "finds": ["RISC-V"],
+    "explains": "A free, open design for computer chips that any company can build on without paying a license fee.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Safety case",
+    "kind": "term",
+    "finds": ["safety case", "safety cases"],
+    "explains": "A written argument, backed by evidence, that a system is safe enough to use. The idea comes from industries such as aviation and nuclear power.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Scaling laws",
+    "kind": "term",
+    "finds": ["scaling law", "scaling laws"],
+    "explains": "The observation that models improve in a fairly predictable way when given more data, computing power and size.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "SDK",
+    "kind": "term",
+    "finds": ["SDK", "SDKs"],
+    "explains": "Short for software development kit: ready-made code that helps programmers build on a company’s product.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Self-hosted",
+    "kind": "term",
+    "finds": ["self-hosted", "self-host", "self-hosting"],
+    "explains": "Run on your own computers rather than a provider’s, which gives you more control and privacy but more work.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "SemiAnalysis",
+    "kind": "company",
+    "finds": ["SemiAnalysis"],
+    "explains": "A research firm that studies the chip and AI industries. Its cost estimates are often quoted.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "SGLang",
+    "kind": "product",
+    "finds": ["SGLang"],
+    "explains": "Free software for running AI models quickly on a company’s own servers. It is an alternative to vLLM.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Skydive",
+    "kind": "product",
+    "finds": ["Skydive"],
+    "explains": "A faster version of OpenAI’s computer use, where ChatGPT operates your computer for you. People can direct it by voice.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Sovereign AI",
+    "kind": "topic",
+    "finds": ["sovereign AI", "AI sovereignty"],
+    "explains": "A country or region having AI it controls itself, so it doesn’t depend on foreign companies.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Speculative decoding",
+    "kind": "term",
+    "finds": ["speculative decoding", "speculative-decoding"],
+    "explains": "A way to speed up a model: a small, fast one guesses the next few words, and the large one only checks them.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "SWE-bench",
+    "kind": "product",
+    "finds": ["SWE-bench", "SWE-Bench"],
+    "explains": "A test that asks AI to fix real problems from open-source software projects.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Synthetic data",
+    "kind": "term",
+    "finds": ["synthetic data"],
+    "explains": "Training material made by a computer rather than collected from people or the real world.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "System card",
+    "kind": "term",
+    "finds": ["system card", "system cards"],
+    "explains": "A report published with a new AI model, describing how it was tested, what it can do and what risks were found.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "System prompt",
+    "kind": "term",
+    "finds": ["system prompt", "system prompts"],
+    "explains": "Standing instructions a company gives its AI before you type anything, such as what tone to use.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Terminal-Bench",
+    "kind": "product",
+    "finds": ["Terminal-Bench"],
+    "explains": "A test of how well AI agents finish real tasks by typing commands on a computer.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Things",
+    "kind": "product",
+    "finds": ["to-do app Things"],
+    "explains": "A to-do list app for Apple devices, made by Cultured Code.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Thinking Machines",
+    "kind": "company",
+    "finds": ["Thinking Machines"],
+    "explains": "An AI company founded in 2025 by Mira Murati, OpenAI’s former technology chief.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Tinker",
+    "kind": "product",
+    "finds": ["Tinker"],
+    "explains": "A service from Thinking Machines for customizing open-weight models without managing the computers yourself.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "TinkerBench",
+    "kind": "product",
+    "finds": ["TinkerBench"],
+    "explains": "A test of how well an AI agent can customize another model by itself, made by Thinking Machines.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Tokens",
+    "kind": "term",
+    "finds": ["token", "tokens"],
+    "isFamiliar": true,
+    "explains": "The small chunks of text, often parts of words, that a model reads and writes. AI use is usually priced per million of them.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Transformer",
+    "kind": "term",
+    "finds": ["transformer", "transformers"],
+    "explains": "The design behind almost every modern language model, introduced by Google researchers in 2017.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "TSMC",
+    "kind": "company",
+    "finds": ["TSMC"],
+    "explains": "The Taiwanese company that manufactures most of the world’s advanced chips, including Nvidia’s.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Vera Rubin",
+    "kind": "product",
+    "finds": ["Vera Rubin", "Rubin GPU", "Rubin GPUs", "Nvidia Rubin", "Nvidia's Rubin", "Rubin"],
+    "explains": "Nvidia’s generation of AI chips that follows Blackwell. It is named after an American astronomer.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Vercel",
+    "kind": "company",
+    "finds": ["Vercel"],
+    "explains": "A company that hosts websites and offers tools for adding AI to them.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Vibe coding",
+    "kind": "term",
+    "finds": ["vibe coding", "vibe-coding", "vibe-coded", "vibe coders", "vibe coder"],
+    "explains": "Making software by describing what you want to an AI, often without reading the code it writes.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "vLLM",
+    "kind": "product",
+    "finds": ["vLLM"],
+    "explains": "Free software that companies use to run AI models quickly on their own servers.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Voyager",
+    "kind": "product",
+    "finds": ["OpenAI Voyager"],
+    "explains": "An OpenAI program that gives chosen companies and researchers early access to its next models for hard problems.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "VRAM",
+    "kind": "term",
+    "finds": ["VRAM"],
+    "explains": "The memory on a graphics card. How much there is decides how large an AI model the card can run.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "World model",
+    "kind": "term",
+    "finds": ["world model", "world models"],
+    "explains": "An AI that learns how a place or situation behaves, so it can predict what happens next. It is useful for robots, video and games.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Y Combinator",
+    "kind": "company",
+    "finds": ["Y Combinator"],
+    "explains": "A well-known program that invests in very young startups. Airbnb and Stripe went through it.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Zero data retention",
+    "kind": "term",
+    "finds": ["zero data retention", "ZDR"],
+    "explains": "A promise that an AI provider won’t keep what you send it once your answer is ready.",
+    "checked": "2026-12-24"
+  },
+  {
+    "name": "Zhipu",
+    "kind": "company",
+    "finds": ["Zhipu", "Z.ai", "GLM-5", "GLM-5.1"],
+    "explains": "A Chinese AI company, also called Z.ai, that makes the GLM family of open models.",
+    "checked": "2026-12-24"
+  }
+]

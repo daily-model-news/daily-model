@@ -35,6 +35,25 @@
       </svg>
     </div>
     <main id="screen"></main>
+    <!-- Explains a tapped word. definition-panel.js fills it in. -->
+    <section
+      class="definition"
+      id="definition"
+      role="dialog"
+      aria-labelledby="definition-name"
+      popover
+    >
+      <h2 class="definition__name" id="definition-name" tabindex="-1"></h2>
+      <p class="definition__text"></p>
+      <button
+        class="definition__close"
+        type="button"
+        popovertarget="definition"
+        popovertargetaction="hide"
+      >
+        Close
+      </button>
+    </section>
     <nav class="bottom-tabs" id="tabs" aria-label="Main"></nav>
     <script type="module" src="app.js"></script>
   </body>

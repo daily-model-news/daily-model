@@ -107,6 +107,11 @@ jobs:
           DAILY_MODEL_PASSCODE: ${{ secrets.DAILY_MODEL_PASSCODE }}
         run: python -m collector.vault lock
 
+      - name: List names the glossary doesn't explain
+        if: github.event_name != 'push'
+        continue-on-error: true # The edition matters more than this list.
+        run: python -m collector.new_names
+
       - name: Put the site together
         run: python -m collector.site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -118,11 +123,17 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           mv data/locked "$RUNNER_TEMP/locked"
+          # The list of names can be missing. That must never stop the edition from being saved.
+          if [ -f data/new-names.json ]; then mv data/new-names.json "$RUNNER_TEMP"; fi
           git fetch --quiet origin main
           git checkout --quiet --force -B main FETCH_HEAD
           rm -rf data/locked
           mv "$RUNNER_TEMP/locked" data/locked
           git add data/locked
+          if [ -f "$RUNNER_TEMP/new-names.json" ]; then
+            mv "$RUNNER_TEMP/new-names.json" data
+            git add data/new-names.json
+          fi
           if git diff --cached --quiet; then
             echo "Nothing new to save"
             exit 0

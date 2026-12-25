@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Slack",
+    "stories": 6,
+    "mentions": 24
+  },
+  {
+    "name": "Glimmer",
+    "stories": 4,
+    "mentions": 20
+  },
+  {
+    "name": "Pareto",
+    "stories": 4,
+    "mentions": 11
+  },
+  {
+    "name": "Intelligence Index",
+    "stories": 4,
+    "mentions": 4
+  },
+  {
+    "name": "Levent Alpöge",
+    "stories": 4,
+    "mentions": 4
+  },
+  {
+    "name": "Helium",
+    "stories": 3,
+    "mentions": 36
+  },
+  {
+    "name": "ECI",
+    "stories": 3,
+    "mentions": 18
+  },
+  {
+    "name": "Riemann",
+    "stories": 3,
+    "mentions": 12
+  },
+  {
+    "name": "Code Arena",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "Epoch",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "Astra",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "WebDev",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "AGENTS.md",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Liu",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Navier",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "WebGL",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "RIDs",
+    "stories": 2,
+    "mentions": 96
+  },
+  {
+    "name": "ASR",
+    "stories": 2,
+    "mentions": 44
+  },
+  {
+    "name": "Hydrogen",
+    "stories": 2,
+    "mentions": 24
+  },
+  {
+    "name": "RTX",
+    "stories": 2,
+    "mentions": 21
+  },
+  {
+    "name": "NMR",
+    "stories": 2,
+    "mentions": 18
+  },
+  {
+    "name": "TML-Honeypot",
+    "stories": 2,
+    "mentions": 16
+  },
+  {
+    "name": "TML",
+    "stories": 2,
+    "mentions": 14
+  },
+  {
+    "name": "TPP",
+    "stories": 2,
+    "mentions": 12
+  },
+  {
+    "name": "TML-DestructiveActions",
+    "stories": 2,
+    "mentions": 11
+  },
+  {
+    "name": "NIST",
+    "stories": 2,
+    "mentions": 9
+  },
+  {
+    "name": "TML-SafeAgent",
+    "stories": 2,
+    "mentions": 8
+  },
+  {
+    "name": "HumanEval",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Stripe",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Alpöge",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "Basalt Ogre",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "Kaplan",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "Medical Examiner",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "OPSD",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "SFT",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "TML-SimUser",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "Texas",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "Three.js",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "Anduril",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Boris Cherny",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Carbon",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "ClaudeDevs",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Fairwind Program",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "NeelNanda",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "UncheatableEval",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Arizona",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "CERN",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Cyber Verification Program",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Financial Services",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Hardik Pandya",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Hopper",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Jacobian",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Last Theorem",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "MiMo",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "OpenEvals",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "PRs",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "RiemannBench",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Salesforce",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Simulation Leaderboard",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "TTS",
+    "stories": 2,
+    "mentions": 4
+  }
+]
