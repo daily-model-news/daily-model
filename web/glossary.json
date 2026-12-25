@@ -71,6 +71,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "AlphaFold",
+    "kind": "product",
+    "finds": ["AlphaFold", "AlphaFold 2", "AlphaFold 3"],
+    "explains": "Google DeepMind’s AI system that predicts the 3D shape of a protein from its amino-acid sequence. Scientists use these predictions to study how proteins work.",
+    "checked": "2026-12-25"
+  },
+  {
     "name": "AMD",
     "kind": "company",
     "finds": ["AMD"],
@@ -142,6 +149,13 @@
     "isFamiliar": true,
     "explains": "A standard test used to compare AI models. A high score helps, but models can do well on a test and still disappoint in real work.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "BFCL",
+    "kind": "product",
+    "finds": ["BFCL", "Berkeley Function Calling Leaderboard"],
+    "explains": "A test of how well AI models call tools: choosing the right function, filling in its details and knowing when not to call one. Created by researchers at UC Berkeley.",
+    "checked": "2026-12-25"
   },
   {
     "name": "Blackwell",
@@ -356,6 +370,13 @@
     "finds": ["distillation", "distilled", "distilling"],
     "explains": "Training a small, cheap model to copy a larger one’s answers. It is controversial when done with a rival’s model without permission.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "Elo",
+    "kind": "term",
+    "finds": ["Elo", "Elo rating", "Elo ratings"],
+    "explains": "A rating system that ranks players by their results against each other, as in chess. Beating a stronger opponent earns more points than beating a weaker one.",
+    "checked": "2026-12-25"
   },
   {
     "name": "Embeddings",
@@ -754,6 +775,13 @@
     "finds": ["OpenCode"],
     "explains": "A free coding agent that works with models from many different companies.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "OpenHands",
+    "kind": "product",
+    "finds": ["OpenHands"],
+    "explains": "Open-source software from All Hands AI for running AI coding agents. The AI can write code, run commands and browse the web in a sandbox to finish a task.",
+    "checked": "2026-12-25"
   },
   {
     "name": "OpenRouter",
