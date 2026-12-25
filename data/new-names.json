@@ -30,11 +30,6 @@
     "mentions": 4
   },
   {
-    "name": "EIM",
-    "stories": 3,
-    "mentions": 42
-  },
-  {
     "name": "Helium",
     "stories": 3,
     "mentions": 36
@@ -143,6 +138,11 @@
     "name": "RIDs",
     "stories": 2,
     "mentions": 96
+  },
+  {
+    "name": "EIM",
+    "stories": 2,
+    "mentions": 41
   },
   {
     "name": "Hydrogen",
