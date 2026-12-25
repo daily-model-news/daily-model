@@ -94,6 +94,18 @@ def test_picture_address_and_shape() -> None:
     assert not is_good_shape(800, 800)
 
 
+def test_new_abilities_count_as_launches() -> None:
+    for headline in (
+        "Popular to-do app Things now works with ChatGPT and Claude",
+        "Gemini Helium for cyber is Google's latest AI model for cyber defense",
+        "Claude projects can now message each other",
+        "Vercel AI Gateway adds batch processing in beta",
+    ):
+        assert choose_section(headline, "") == "launches", headline
+    assert choose_section("Why tech made us feel insane this year", "") == "more"
+    assert choose_section("Court adds a hearing on AI", "") == "policy"
+
+
 def test_sections_follow_the_headline_first() -> None:
     assert choose_section("Senate debates AI", "", "launches") == "policy"
     assert choose_section("Acme raises $2 billion", "") == "business"

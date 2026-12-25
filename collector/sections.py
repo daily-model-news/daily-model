@@ -26,7 +26,13 @@ HEADLINE_PATTERNS: list[tuple[Section, str]] = [
         r"github|open[- ]source|sdk|framework|library|inference|kernel|compiler|"
         r"developers?|coding|code|how to|tutorial|repo|api",
     ),
-    ("launches", r"launch\w*|releas\w+|introduc\w+|unveil\w*|announc\w+|debuts?|now available"),
+    (
+        "launches",
+        r"launch\w*|releas\w+|introduc\w+|unveil\w*|announc\w+|debuts?|now available|"
+        # New abilities count too, such as "Things now works with Claude".
+        r"now works? with|can now|now (?:has|have|does|lets?|supports?)|adds|"
+        r"gets? smarter|in (?:beta|preview)|roll(?:s|ing) out|(?:latest|newest) (?:\w+ )?models?",
+    ),
 ]
 
 
