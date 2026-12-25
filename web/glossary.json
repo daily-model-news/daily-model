@@ -28,6 +28,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "AGENTS.md",
+    "kind": "term",
+    "finds": ["AGENTS.md"],
+    "explains": "A plain Markdown file in a code project with instructions for AI coding agents, such as how to build and test the code. Many coding tools read it.",
+    "checked": "2026-12-25"
+  },
+  {
     "name": "AGI",
     "kind": "term",
     "finds": ["AGI", "artificial general intelligence"],
@@ -113,6 +120,13 @@
     "finds": ["ASML"],
     "explains": "The Dutch company that makes the only machines able to print the most advanced chips.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "ASR",
+    "kind": "term",
+    "finds": ["ASR"],
+    "explains": "Automatic speech recognition: software that turns spoken audio into written text, also called speech-to-text. Its accuracy is often measured by word error rate.",
+    "checked": "2026-12-25"
   },
   {
     "name": "Attention",
@@ -221,6 +235,13 @@
     "finds": ["CLI"],
     "explains": "Short for command-line interface: a program you use by typing commands in a text window instead of clicking buttons.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "Code Arena",
+    "kind": "product",
+    "finds": ["Code Arena"],
+    "explains": "A public leaderboard run by LMArena, where people judge the web apps that AI models build from the same prompt. It ranks models on coding.",
+    "checked": "2026-12-25"
   },
   {
     "name": "Codex",
@@ -484,6 +505,13 @@
     "finds": ["Hugging Face"],
     "explains": "A website where people share AI models and data. Many open models are released there.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "HumanEval",
+    "kind": "term",
+    "finds": ["HumanEval"],
+    "explains": "A coding test made by OpenAI in 2021: 164 Python problems, each checked by automatic unit tests. It measures whether an AI can write a working function from a description.",
+    "checked": "2026-12-25"
   },
   {
     "name": "Inference",
@@ -901,6 +929,13 @@
     "finds": ["SemiAnalysis"],
     "explains": "A research firm that studies the chip and AI industries. Its cost estimates are often quoted.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "SFT",
+    "kind": "term",
+    "finds": ["SFT"],
+    "explains": "Supervised fine-tuning: further training of a finished AI model on examples of inputs paired with good outputs, usually written by people.",
+    "checked": "2026-12-25"
   },
   {
     "name": "SGLang",
