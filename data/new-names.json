@@ -30,6 +30,11 @@
     "mentions": 4
   },
   {
+    "name": "EIM",
+    "stories": 3,
+    "mentions": 42
+  },
+  {
     "name": "Helium",
     "stories": 3,
     "mentions": 36
@@ -85,6 +90,11 @@
     "mentions": 5
   },
   {
+    "name": "SpaceX",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
     "name": "Huang",
     "stories": 3,
     "mentions": 4
@@ -135,11 +145,6 @@
     "mentions": 96
   },
   {
-    "name": "EIM",
-    "stories": 2,
-    "mentions": 41
-  },
-  {
     "name": "Hydrogen",
     "stories": 2,
     "mentions": 24
@@ -178,6 +183,11 @@
     "name": "TML-DestructiveActions",
     "stories": 2,
     "mentions": 11
+  },
+  {
+    "name": "GB300s",
+    "stories": 2,
+    "mentions": 9
   },
   {
     "name": "NIST",
@@ -286,16 +296,6 @@
   },
   {
     "name": "Alice",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "AtomicChat",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "CERN",
     "stories": 2,
     "mentions": 4
   }
