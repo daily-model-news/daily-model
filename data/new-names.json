@@ -1,8 +1,8 @@
 [
   {
     "name": "Slack",
-    "stories": 6,
-    "mentions": 24
+    "stories": 9,
+    "mentions": 27
   },
   {
     "name": "Glimmer",
@@ -10,17 +10,22 @@
     "mentions": 20
   },
   {
+    "name": "Dec",
+    "stories": 4,
+    "mentions": 14
+  },
+  {
     "name": "Pareto",
     "stories": 4,
     "mentions": 11
   },
   {
-    "name": "Intelligence Index",
+    "name": "Astra",
     "stories": 4,
-    "mentions": 4
+    "mentions": 5
   },
   {
-    "name": "Levent Alpöge",
+    "name": "Intelligence Index",
     "stories": 4,
     "mentions": 4
   },
@@ -40,7 +45,27 @@
     "mentions": 12
   },
   {
-    "name": "Code Arena",
+    "name": "Apache",
+    "stories": 3,
+    "mentions": 6
+  },
+  {
+    "name": "Elo",
+    "stories": 3,
+    "mentions": 6
+  },
+  {
+    "name": "Spanish",
+    "stories": 3,
+    "mentions": 6
+  },
+  {
+    "name": "AlphaFold",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "DNS",
     "stories": 3,
     "mentions": 5
   },
@@ -50,7 +75,17 @@
     "mentions": 5
   },
   {
-    "name": "Astra",
+    "name": "HTTP",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "Hopper",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "Huang",
     "stories": 3,
     "mentions": 4
   },
@@ -60,17 +95,32 @@
     "mentions": 4
   },
   {
-    "name": "AGENTS.md",
+    "name": "Control Room",
     "stories": 3,
     "mentions": 3
   },
   {
-    "name": "Liu",
+    "name": "DNA",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Jensen Huang",
     "stories": 3,
     "mentions": 3
   },
   {
     "name": "Navier",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Samuel Marks",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Turing",
     "stories": 3,
     "mentions": 3
   },
@@ -85,9 +135,9 @@
     "mentions": 96
   },
   {
-    "name": "ASR",
+    "name": "EIM",
     "stories": 2,
-    "mentions": 44
+    "mentions": 41
   },
   {
     "name": "Hydrogen",
@@ -115,6 +165,11 @@
     "mentions": 14
   },
   {
+    "name": "Freehand",
+    "stories": 2,
+    "mentions": 12
+  },
+  {
     "name": "TPP",
     "stories": 2,
     "mentions": 12
@@ -130,12 +185,17 @@
     "mentions": 9
   },
   {
+    "name": "SaaS",
+    "stories": 2,
+    "mentions": 8
+  },
+  {
     "name": "TML-SafeAgent",
     "stories": 2,
     "mentions": 8
   },
   {
-    "name": "HumanEval",
+    "name": "SpaceXSI",
     "stories": 2,
     "mentions": 7
   },
@@ -145,17 +205,7 @@
     "mentions": 7
   },
   {
-    "name": "Alpöge",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
     "name": "Basalt Ogre",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "Kaplan",
     "stories": 2,
     "mentions": 6
   },
@@ -170,17 +220,12 @@
     "mentions": 6
   },
   {
-    "name": "SFT",
+    "name": "Sam",
     "stories": 2,
     "mentions": 6
   },
   {
     "name": "TML-SimUser",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "Texas",
     "stories": 2,
     "mentions": 6
   },
@@ -195,7 +240,7 @@
     "mentions": 5
   },
   {
-    "name": "Boris Cherny",
+    "name": "BFCL",
     "stories": 2,
     "mentions": 5
   },
@@ -210,12 +255,22 @@
     "mentions": 5
   },
   {
+    "name": "Dutch",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
     "name": "Fairwind Program",
     "stories": 2,
     "mentions": 5
   },
   {
-    "name": "NeelNanda",
+    "name": "OpenHands",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Simon Willison",
     "stories": 2,
     "mentions": 5
   },
@@ -225,77 +280,22 @@
     "mentions": 5
   },
   {
-    "name": "Arizona",
+    "name": "Advent Day",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Alice",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "AtomicChat",
     "stories": 2,
     "mentions": 4
   },
   {
     "name": "CERN",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Cyber Verification Program",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Financial Services",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Hardik Pandya",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Hopper",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Jacobian",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Last Theorem",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "MiMo",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "OpenEvals",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "PRs",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "RiemannBench",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Salesforce",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Simulation Leaderboard",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "TTS",
     "stories": 2,
     "mentions": 4
   }
