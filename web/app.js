@@ -27,21 +27,18 @@ import {
   submitKeyword,
 } from './screens/following.js';
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
-import { pause, today, weekday } from './text.js';
+import { pause, weekday } from './text.js';
+import { keepUpToDate, noticeFor } from './updates.js';
 
 /** @typedef {import('./types').ScreenContext} ScreenContext */
 
 const screenElement = /** @type {HTMLElement} */ (document.getElementById('screen'));
 const tabsElement = /** @type {HTMLElement} */ (document.getElementById('tabs'));
 
-// The second morning run finishes by now, so an older edition is truly late.
-const editionIsLateAfterHour = 11;
-const checkAgainAfterMinutes = 10;
 const startMovingWithin = 50; // milliseconds, too short to notice
 
 /** @type {ScreenContext | null} */
 let context = null;
-let lastCheckedAt = 0;
 
 // Where each screen and its swipe rows were, so going back returns to the same spot.
 /** @type {Map<string, {top: number, rows: number[]}>} */
@@ -59,8 +56,7 @@ let listRoute = 'today';
 
 async function loadNews() {
   const { archive, edition } = await loadNewest();
-  context = { archive, edition, notice: noticeFor(edition.date) };
-  lastCheckedAt = Date.now();
+  context = { archive, edition, notice: noticeFor(edition.date, new Date()) };
 }
 
 async function getContext() {
@@ -78,13 +74,6 @@ async function loadSavedNews() {
   }
 }
 
-/** @param {string} editionDate */
-function noticeFor(editionDate) {
-  if (!navigator.onLine) return 'You’re offline. Showing your saved copy.';
-  const isLate = editionDate < today() && new Date().getHours() >= editionIsLateAfterHour;
-  return isLate ? `Today’s edition is running late. This is ${weekday(editionDate)}’s.` : '';
-}
-
 /** Looks for newer news, and redraws only if there is some. */
 async function refreshNews() {
   const previous = context;
@@ -98,14 +87,25 @@ async function refreshNews() {
   // Redrawing a story would interrupt reading, so only lists are refreshed.
   if (currentRoute.startsWith('story-')) return;
   if (JSON.stringify(context) === JSON.stringify(previous)) return;
-  if (context?.edition.date !== previous?.edition.date) screenElement.scrollTop = 0;
+  const newDate = context?.edition.date;
+  const isNewDay = newDate && previous && newDate !== previous.edition.date;
+  if (isNewDay) screenElement.scrollTop = 0;
   await showCurrentRoute();
+  if (isNewDay) showMessage(`${weekday(newDate)}’s edition is here.`);
 }
 
-function refreshWhenReopened() {
-  const minutesSinceCheck = (Date.now() - lastCheckedAt) / 60_000;
-  if (document.visibilityState !== 'visible' || minutesSinceCheck < checkAgainAfterMinutes) return;
-  refreshNews();
+/** True when starting again would lose the reader's place or something half typed. */
+const isReading = () =>
+  currentRoute.startsWith('story-') ||
+  screenElement.scrollTop > 0 ||
+  document.activeElement instanceof HTMLInputElement;
+
+/** Loading the news again lets the phone keep a copy, so the app opens offline from then on. */
+function keepFirstCopy() {
+  loadNews().catch((problem) => {
+    // Before the passcode is entered there is nothing to keep yet.
+    if (!(problem instanceof LockedError)) console.error(problem);
+  });
 }
 
 /** Loads the day before the one on screen, so its arrow answers at once. */
@@ -352,17 +352,8 @@ window.addEventListener('popstate', (event) => {
 window.addEventListener('hashchange', showCurrentRoute);
 // iPhones show pressed styles only when a page listens for touches.
 document.addEventListener('touchstart', () => {}, { passive: true });
-document.addEventListener('visibilitychange', refreshWhenReopened);
 screenElement.innerHTML = loadingScreen;
-// The service worker takes over after the first visit's news has loaded. Loading it
-// again lets the worker keep a copy, so the app opens offline from then on.
-navigator.serviceWorker?.addEventListener('controllerchange', () => {
-  loadNews().catch((problem) => {
-    // Before the passcode is entered there is nothing to keep yet.
-    if (!(problem instanceof LockedError)) console.error(problem);
-  });
-});
-navigator.serviceWorker?.register('service-worker.js').catch(console.error);
+keepUpToDate({ checkNews: refreshNews, isReading, firstVisitReady: keepFirstCopy });
 await loadSavedStories().catch(console.error); // Without storage, reading still works.
 await loadInterests().catch(console.error);
 await loadSavedNews();

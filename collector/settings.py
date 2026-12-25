@@ -22,6 +22,10 @@ STORIES_BEYOND_TLDR = 15
 # Fewer stories than this means something is wrong, so the edition isn't saved.
 FEWEST_STORIES = 5
 
+# Runs start just after midnight, when there may be little news yet. A missing edition only
+# counts as a failure from this hour on.
+EDITION_DUE_HOUR = 11
+
 # Stories already printed in this many past days are not printed again.
 REPEAT_CHECK_DAYS = 14
 

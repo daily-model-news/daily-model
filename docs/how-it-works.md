@@ -8,7 +8,7 @@ This follows one edition from the sources to the phone.
 |---|---|---|
 | Read TLDR | `tldr.py` | Finds the latest issue and reads each story, its summary and its link. Sponsored items are left out. An issue more than 3 days old is ignored |
 | Find big stories | `big_stories.py` | Splits TLDR's issue headline at the commas and matches each part to a story |
-| Read the feeds | `feeds.py` | Reads the other sources, keeping stories from the last 36 hours |
+| Read the feeds | `feeds.py` | Reads the other sources, keeping stories from the last 36 hours that weren't in an earlier edition |
 | Combine | `merge.py` | Joins stories that share a link or most of their headline words |
 | Check links | `links.py` | Opens every link. See below |
 | Bring in articles | `articles.py` | Opens each TLDR link and picks out the full article. See below |
@@ -68,7 +68,9 @@ tasks in [ai-checks.md](ai-checks.md) turn the useful ones into explanations for
 
 ## 3. Publishing (`.github/workflows/daily.yml`)
 
-GitHub runs the job at 5:17 AM, 10:17 AM and 1:17 PM São Paulo time. Each run unlocks past editions,
+GitHub runs the job at 17 minutes past midnight, 1, 3, 5, 7, 9 and 11 AM, and 1 PM, São Paulo time. GitHub
+often starts runs late or skips them, which is why there are so many. The first edition after midnight is
+short, and grows when TLDR arrives in the morning. Each run unlocks past editions,
 collects the news, locks the result, saves it to the repository, and publishes the site.
 `python -m collector.site` puts the app and the locked editions together in `site/`. The app's version
 is made from its files' contents, so phones update whenever any file changes.
@@ -95,6 +97,9 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
 - `service-worker.js` keeps copies for offline use. News comes from the network first, then the copy.
 - The name and the tabs belong to `index.html`, so they stay still while screens move between them.
 - `message.js` briefly says what a tap did, such as following a company.
+- `updates.js` keeps an open app up to date. It looks for news and a new version of the app when you return
+  to it, every 5 minutes while it's open, and when a new day begins. A new version waits until you aren't
+  in the middle of reading.
 - `opening.js` shows the logo for about a second, while the first screen gets ready behind it.
 - A movement starts as soon as you tap. If the news isn't ready, it moves to a placeholder, and nothing
   on the page changes until the movement ends. See `whenStill` in `movement.js`.
@@ -116,7 +121,7 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
 |---|---|
 | A source is down | It's skipped, and listed in the edition's `unavailable_sources` |
 | TLDR is down | The other sources fill the edition |
-| Fewer than 5 new stories | Nothing is saved, and the last edition stays up |
+| Fewer than 5 new stories | Nothing is saved, and the last edition stays up. From 11 AM, a day without an edition counts as a failed run |
 | The script runs twice | The same day's edition is updated, never duplicated |
 | TLDR is down on a later run | The fuller edition from the earlier run is kept |
 | GitHub skips a run | The next one that day repairs it |

@@ -28,6 +28,7 @@ news sites → collector/ → data/editions/*.json → data/locked/*.locked → 
 | The daily and weekly AI checks | `docs/ai-checks.md` |
 | Following | `web/interests.js`, `web/matching.js`, `web/following-feed.js`, `web/screens/following.js` |
 | The opening screen | `web/index.html` and `web/opening.js` |
+| Checking for a new day or a new version | `web/updates.js` |
 | The short message after a tap | `web/message.js` |
 | Movement between screens | `web/movement.js` and `web/design/movement.css` |
 | A screen | `web/screens/` |

@@ -29,8 +29,7 @@ export const shortDate = (/** @type {string} */ day) =>
   toDate(day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
 /** Today as "2026-12-24", in this phone's time zone. */
-export function today() {
-  const now = new Date();
+export function today(now = new Date()) {
   const twoDigits = (/** @type {number} */ number) => String(number).padStart(2, '0');
   return `${now.getFullYear()}-${twoDigits(now.getMonth() + 1)}-${twoDigits(now.getDate())}`;
 }

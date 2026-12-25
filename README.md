@@ -1,9 +1,9 @@
 # The Daily Model
 
-A personal AI newspaper for the phone. Each morning a Python script collects the
+A personal AI newspaper for the phone. Each day a Python script collects the
 news and builds one short edition. The app shows it, and keeps it for offline reading.
 
-GitHub runs it three times a day and hosts the app.
+GitHub runs it eight times a day and hosts the app.
 
 No AI, database, account or server is involved. A passcode keeps the editions private.
 

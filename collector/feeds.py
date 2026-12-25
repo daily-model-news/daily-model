@@ -10,6 +10,7 @@ from typing import Any
 
 import feedparser
 
+from collector.edition import story_id
 from collector.log import note
 from collector.models import Link, Story
 from collector.sections import choose_section
@@ -25,18 +26,18 @@ MENTIONS_AI = re.compile(
 LONGEST_SUMMARY = 600
 
 
-def fetch_all_feeds(now: datetime) -> tuple[list[Story], list[str]]:
+def fetch_all_feeds(now: datetime, printed_ids: set[str]) -> tuple[list[Story], list[str]]:
     """Reads every feed at once. Returns the stories and the names of feeds that failed."""
-    return collect_feeds(FEEDS, now, download_or_fail)
+    return collect_feeds(FEEDS, now, printed_ids, download_or_fail)
 
 
 def collect_feeds(
-    feeds: list[Feed], now: datetime, fetch: Callable[[str], bytes]
+    feeds: list[Feed], now: datetime, printed_ids: set[str], fetch: Callable[[str], bytes]
 ) -> tuple[list[Story], list[str]]:
     def read(feed: Feed) -> list[Story] | None:
         # One broken feed must never stop the edition, whatever went wrong with it.
         try:
-            return read_feed(feed, fetch(feed.url), now)
+            return read_feed(feed, fetch(feed.url), now, printed_ids)
         except Exception as problem:
             note(f"{feed.name} was unavailable", str(problem))
             return None
@@ -48,8 +49,8 @@ def collect_feeds(
     return stories, unavailable
 
 
-def read_feed(feed: Feed, content: bytes, now: datetime) -> list[Story]:
-    """Turns one feed into stories, newest first."""
+def read_feed(feed: Feed, content: bytes, now: datetime, printed_ids: set[str]) -> list[Story]:
+    """Turns one feed into stories that weren't in earlier editions, newest first."""
     parsed = feedparser.parse(io.BytesIO(content))  # never a file name
     if not parsed.entries:
         raise ValueError("the feed had no stories")
@@ -62,6 +63,8 @@ def read_feed(feed: Feed, content: bytes, now: datetime) -> list[Story]:
     ]
     recent.sort(key=lambda item: item[0], reverse=True)
     stories = [story for _, entry in recent if (story := read_entry(feed, entry))]
+    # Printed ones go before counting, or a new day would start with almost nothing.
+    stories = [story for story in stories if story_id(story) not in printed_ids]
     stories = stories[:STORIES_PER_FEED]
     for place, story in enumerate(stories):
         story.place_in_feed = place

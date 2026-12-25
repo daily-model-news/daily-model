@@ -24,6 +24,7 @@ from collector.big_stories import mark_big_stories
 from collector.edition import (
     EditionTooSmallError,
     arrange_edition,
+    edition_path,
     is_poorer_than_saved,
     recently_printed_ids,
     save_edition,
@@ -34,7 +35,7 @@ from collector.log import note
 from collector.merge import merge_duplicate_stories
 from collector.models import TldrIssue
 from collector.pictures import add_pictures
-from collector.settings import DATA_FOLDER, TIMEZONE
+from collector.settings import DATA_FOLDER, EDITION_DUE_HOUR, TIMEZONE
 from collector.tldr import fetch_latest_issue
 
 
@@ -48,7 +49,7 @@ def main() -> int:
 
 
 def build_edition(now: datetime) -> int:
-    """Returns 0 when an edition was saved, or 1 so that GitHub reports a failure."""
+    """Returns 1 when an edition is due but missing, so that GitHub reports a failure."""
     today = now.astimezone(TIMEZONE).date()
     print(f"Building the edition for {today}")
 
@@ -62,19 +63,19 @@ def build_edition(now: datetime) -> int:
     if issue:
         mark_big_stories(issue)
 
-    feed_stories, failed_feeds = fetch_all_feeds(now)
+    printed_ids = recently_printed_ids(DATA_FOLDER, today)
+    feed_stories, failed_feeds = fetch_all_feeds(now, printed_ids)
     stories = merge_duplicate_stories((issue.stories if issue else []) + feed_stories)
     stories = check_links(stories)
     add_articles(stories)
     add_pictures(stories)
 
     try:
-        edition = arrange_edition(
-            today, stories, recently_printed_ids(DATA_FOLDER, today), unavailable + failed_feeds
-        )
+        edition = arrange_edition(today, stories, printed_ids, unavailable + failed_feeds)
     except EditionTooSmallError as problem:
         print(f"Not saved, so the last edition stays up: {problem}")
-        return 1
+        is_early = now.astimezone(TIMEZONE).hour < EDITION_DUE_HOUR
+        return 0 if is_early or edition_path(DATA_FOLDER, today).exists() else 1
 
     if is_poorer_than_saved(edition, DATA_FOLDER):
         print("Kept today's earlier edition, which has more stories from TLDR")
