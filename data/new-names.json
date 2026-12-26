@@ -5,22 +5,47 @@
     "mentions": 27
   },
   {
+    "name": "Astra",
+    "stories": 6,
+    "mentions": 13
+  },
+  {
     "name": "Glimmer",
-    "stories": 4,
-    "mentions": 20
+    "stories": 5,
+    "mentions": 23
   },
   {
     "name": "Dec",
-    "stories": 4,
-    "mentions": 14
+    "stories": 5,
+    "mentions": 15
   },
   {
     "name": "Pareto",
-    "stories": 4,
-    "mentions": 11
+    "stories": 5,
+    "mentions": 12
   },
   {
-    "name": "Astra",
+    "name": "ECI",
+    "stories": 4,
+    "mentions": 19
+  },
+  {
+    "name": "Apache",
+    "stories": 4,
+    "mentions": 7
+  },
+  {
+    "name": "Epoch",
+    "stories": 4,
+    "mentions": 6
+  },
+  {
+    "name": "SpaceX",
+    "stories": 4,
+    "mentions": 6
+  },
+  {
+    "name": "WebDev",
     "stories": 4,
     "mentions": 5
   },
@@ -30,14 +55,24 @@
     "mentions": 4
   },
   {
+    "name": "Jensen Huang",
+    "stories": 4,
+    "mentions": 4
+  },
+  {
+    "name": "EIM",
+    "stories": 3,
+    "mentions": 42
+  },
+  {
+    "name": "RTX",
+    "stories": 3,
+    "mentions": 37
+  },
+  {
     "name": "Helium",
     "stories": 3,
     "mentions": 36
-  },
-  {
-    "name": "ECI",
-    "stories": 3,
-    "mentions": 18
   },
   {
     "name": "Riemann",
@@ -45,12 +80,42 @@
     "mentions": 12
   },
   {
-    "name": "Apache",
+    "name": "NIST",
+    "stories": 3,
+    "mentions": 10
+  },
+  {
+    "name": "ClaudeDevs",
+    "stories": 3,
+    "mentions": 9
+  },
+  {
+    "name": "SpaceXSI",
+    "stories": 3,
+    "mentions": 8
+  },
+  {
+    "name": "OPSD",
+    "stories": 3,
+    "mentions": 7
+  },
+  {
+    "name": "BFCL",
     "stories": 3,
     "mentions": 6
   },
   {
     "name": "Elo",
+    "stories": 3,
+    "mentions": 6
+  },
+  {
+    "name": "MLX",
+    "stories": 3,
+    "mentions": 6
+  },
+  {
+    "name": "OpenHands",
     "stories": 3,
     "mentions": 6
   },
@@ -70,11 +135,6 @@
     "mentions": 5
   },
   {
-    "name": "Epoch",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
     "name": "HTTP",
     "stories": 3,
     "mentions": 5
@@ -85,9 +145,29 @@
     "mentions": 5
   },
   {
-    "name": "SpaceX",
+    "name": "SOTA",
     "stories": 3,
     "mentions": 5
+  },
+  {
+    "name": "TruthBenchmark",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "United States",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "AINews",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "Axios",
+    "stories": 3,
+    "mentions": 4
   },
   {
     "name": "Huang",
@@ -95,12 +175,47 @@
     "mentions": 4
   },
   {
-    "name": "WebDev",
+    "name": "Mandarin",
     "stories": 3,
     "mentions": 4
   },
   {
+    "name": "Nanda",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "Navier-Stokes",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "OCR",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "Riemann Hypothesis",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "Unreal Engine",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "ChatGPTCoding",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
     "name": "Control Room",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "CyberWarBench",
     "stories": 3,
     "mentions": 3
   },
@@ -110,7 +225,32 @@
     "mentions": 3
   },
   {
-    "name": "Jensen Huang",
+    "name": "Developer Tools",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Erdős",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "IDE",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "JAX",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "MachineLearning",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Martin Steinegger",
     "stories": 3,
     "mentions": 3
   },
@@ -120,7 +260,32 @@
     "mentions": 3
   },
   {
+    "name": "SQLite",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
     "name": "Samuel Marks",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "StableDiffusion",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Steinegger",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Suno",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Swinnerton-Dyer",
     "stories": 3,
     "mentions": 3
   },
@@ -130,173 +295,8 @@
     "mentions": 3
   },
   {
-    "name": "WebGL",
+    "name": "Vals AI",
     "stories": 3,
     "mentions": 3
-  },
-  {
-    "name": "RIDs",
-    "stories": 2,
-    "mentions": 96
-  },
-  {
-    "name": "EIM",
-    "stories": 2,
-    "mentions": 41
-  },
-  {
-    "name": "Hydrogen",
-    "stories": 2,
-    "mentions": 24
-  },
-  {
-    "name": "RTX",
-    "stories": 2,
-    "mentions": 21
-  },
-  {
-    "name": "NMR",
-    "stories": 2,
-    "mentions": 18
-  },
-  {
-    "name": "TML-Honeypot",
-    "stories": 2,
-    "mentions": 16
-  },
-  {
-    "name": "TML",
-    "stories": 2,
-    "mentions": 14
-  },
-  {
-    "name": "Freehand",
-    "stories": 2,
-    "mentions": 12
-  },
-  {
-    "name": "TPP",
-    "stories": 2,
-    "mentions": 12
-  },
-  {
-    "name": "TML-DestructiveActions",
-    "stories": 2,
-    "mentions": 11
-  },
-  {
-    "name": "GB300s",
-    "stories": 2,
-    "mentions": 9
-  },
-  {
-    "name": "NIST",
-    "stories": 2,
-    "mentions": 9
-  },
-  {
-    "name": "SaaS",
-    "stories": 2,
-    "mentions": 8
-  },
-  {
-    "name": "TML-SafeAgent",
-    "stories": 2,
-    "mentions": 8
-  },
-  {
-    "name": "SpaceXSI",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Stripe",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Basalt Ogre",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "Medical Examiner",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "OPSD",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "Sam",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "TML-SimUser",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "Three.js",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "Anduril",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "BFCL",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Carbon",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "ClaudeDevs",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Dutch",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Fairwind Program",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "OpenHands",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Simon Willison",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "UncheatableEval",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Advent Day",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Alice",
-    "stories": 2,
-    "mentions": 4
   }
 ]
