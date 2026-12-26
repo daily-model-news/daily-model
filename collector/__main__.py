@@ -1,4 +1,7 @@
-"""Builds today's edition. Run it with: python -m collector
+"""Builds an edition. Run it with: python -m collector
+
+In the evening it prepares tomorrow's, which the phone opens at its own midnight. The morning's
+runs then add what is new.
 
 To build a missed day instead: python -m collector --day 2026-12-23
 Only stories that are still in the news feeds can be found for a past day.
@@ -10,14 +13,14 @@ The steps, in order:
   4. Check every link.
   5. Bring in the full articles behind TLDR's links.
   6. Find a picture for each story that has one.
-  7. Arrange and save the edition.
+  7. Arrange and save the edition. With too few stories, start again with older news.
 
 No AI is used in any step.
 """
 
 import argparse
 import sys
-from datetime import UTC, date, datetime, time
+from datetime import UTC, date, datetime, time, timedelta
 
 from collector.articles import add_articles
 from collector.big_stories import mark_big_stories
@@ -33,9 +36,15 @@ from collector.feeds import fetch_all_feeds
 from collector.links import check_links
 from collector.log import note
 from collector.merge import merge_duplicate_stories
-from collector.models import TldrIssue
+from collector.models import Story, TldrIssue
 from collector.pictures import add_pictures
-from collector.settings import DATA_FOLDER, EDITION_DUE_HOUR, TIMEZONE
+from collector.settings import (
+    DATA_FOLDER,
+    EDITION_DUE_HOUR,
+    NEWS_MAX_AGES,
+    NEXT_EDITION_HOUR,
+    TIMEZONE,
+)
 from collector.tldr import fetch_latest_issue
 
 
@@ -44,46 +53,63 @@ def main() -> int:
     parser.add_argument("--day", type=date.fromisoformat, help="a past day, such as 2026-12-23")
     past_day: date | None = parser.parse_args().day
     if past_day:
-        return build_edition(datetime.combine(past_day, time(23, 59), TIMEZONE))
-    return build_edition(datetime.now(UTC))
+        return build_edition(past_day, datetime.combine(past_day, time(23, 59), TIMEZONE))
+    now = datetime.now(UTC)
+    return build_edition(day_to_build(now), now)
 
 
-def build_edition(now: datetime) -> int:
+def day_to_build(now: datetime) -> date:
+    """Today, or tomorrow from the evening on."""
+    local = now.astimezone(TIMEZONE)
+    return local.date() + timedelta(days=local.hour >= NEXT_EDITION_HOUR)
+
+
+def build_edition(day: date, now: datetime) -> int:
     """Returns 1 when an edition is due but missing, so that GitHub reports a failure."""
-    today = now.astimezone(TIMEZONE).date()
-    print(f"Building the edition for {today}")
+    print(f"Building the edition for {day}")
+    printed_ids = recently_printed_ids(DATA_FOLDER, day)
 
+    for max_age_hours in NEWS_MAX_AGES:
+        stories, unavailable = gather_stories(day, now, max_age_hours, printed_ids)
+        try:
+            edition = arrange_edition(day, stories, printed_ids, unavailable)
+            break
+        except EditionTooSmallError as problem:
+            print(f"{problem} in the last {max_age_hours} hours")
+    else:
+        print("Not saved, so the last edition stays up")
+        is_due = now.astimezone(TIMEZONE) >= datetime.combine(day, time(EDITION_DUE_HOUR), TIMEZONE)
+        return 1 if is_due and not edition_path(DATA_FOLDER, day).exists() else 0
+
+    if is_poorer_than_saved(edition, DATA_FOLDER):
+        print("Kept the day's earlier edition, which has more stories from TLDR")
+        return 0
+    path = save_edition(edition, DATA_FOLDER)
+    from_tldr = sum(story.is_from_tldr for story in edition.stories)
+    print(f"Saved {len(edition.stories)} stories ({from_tldr} from TLDR) to {path}")
+    return 0
+
+
+def gather_stories(
+    day: date, now: datetime, max_age_hours: int, printed_ids: set[str]
+) -> tuple[list[Story], list[str]]:
+    """Returns finished stories, and the names of sources that were unavailable."""
     unavailable = []
     issue: TldrIssue | None = None
     try:
-        issue = fetch_latest_issue(today)
+        issue = fetch_latest_issue(day)
     except Exception as problem:  # The other sources can still fill an edition.
         note("TLDR AI was unavailable", str(problem))
         unavailable.append("TLDR AI")
     if issue:
         mark_big_stories(issue)
 
-    printed_ids = recently_printed_ids(DATA_FOLDER, today)
-    feed_stories, failed_feeds = fetch_all_feeds(now, printed_ids)
+    feed_stories, failed_feeds = fetch_all_feeds(now, max_age_hours, printed_ids)
     stories = merge_duplicate_stories((issue.stories if issue else []) + feed_stories)
     stories = check_links(stories)
     add_articles(stories)
     add_pictures(stories)
-
-    try:
-        edition = arrange_edition(today, stories, printed_ids, unavailable + failed_feeds)
-    except EditionTooSmallError as problem:
-        print(f"Not saved, so the last edition stays up: {problem}")
-        is_early = now.astimezone(TIMEZONE).hour < EDITION_DUE_HOUR
-        return 0 if is_early or edition_path(DATA_FOLDER, today).exists() else 1
-
-    if is_poorer_than_saved(edition, DATA_FOLDER):
-        print("Kept today's earlier edition, which has more stories from TLDR")
-        return 0
-    path = save_edition(edition, DATA_FOLDER)
-    from_tldr = sum(story.is_from_tldr for story in edition.stories)
-    print(f"Saved {len(edition.stories)} stories ({from_tldr} from TLDR) to {path}")
-    return 0
+    return stories, unavailable + failed_feeds
 
 
 if __name__ == "__main__":

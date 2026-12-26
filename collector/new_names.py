@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from collector.secret_shapes import looks_secret
 from collector.settings import DATA_FOLDER
 
 GLOSSARY_FILE = Path(__file__).parent.parent / "web" / "glossary.json"
@@ -96,6 +97,8 @@ def names_in(text: str) -> list[str]:
 
 
 def is_likely_name(name: str) -> bool:
+    if looks_secret(name):
+        return False
     return 3 <= len(name) <= LONGEST_NAME and not (NUMBERED.match(name) or DESCRIPTION.match(name))
 
 

@@ -14,9 +14,11 @@ import {
 } from './interests.js';
 import { LockedError } from './lock.js';
 import { hideMessage, showMessage } from './message.js';
+import { refreshModels } from './models.js';
 import { moveTo, movementBetween, scrollBehavior, whenStill } from './movement.js';
 import { finishOpening, firstPicture } from './opening.js';
 import { emptyMessage, loadingScreen, screenTitle, topBar } from './parts.js';
+import { loadReadStories } from './read-stories.js';
 import { labelFor, readRoute } from './routes.js';
 import { findSaved, isSaved, loadSavedStories, toggleSaved } from './saved-stories.js';
 import { olderDay } from './screens/edition.js';
@@ -46,6 +48,7 @@ const scrollPositions = new Map();
 let currentRoute = ''; // the screen asked for
 let shownRoute = ''; // the screen on display, which can be a moment behind
 let isShowingLoading = false;
+let storyJustLeft = '';
 // iPhones animate a swipe back by themselves, so the app must not do it twice.
 let phoneAlreadyMoved = false;
 
@@ -55,6 +58,8 @@ let listRoute = 'today';
 /* Loading news */
 
 async function loadNews() {
+  // The Models tab must never hold up the news, and keeps its last facts if this fails.
+  refreshModels().catch(() => {});
   const { archive, edition } = await loadNewest();
   context = { archive, edition, notice: noticeFor(edition.date, new Date()) };
 }
@@ -120,11 +125,12 @@ function prepareOlderDay() {
 
 function drawTabs() {
   const kind = readRoute(listRoute).kind;
-  const isOwnTab = ['following', 'saved'].includes(kind);
+  const isOwnTab = ['following', 'models', 'saved'].includes(kind);
   const activeTab = kind === 'choose' ? 'following' : isOwnTab ? kind : 'today';
   tabsElement.innerHTML = [
     ['today', 'Today'],
     ['following', 'Following'],
+    ['models', 'Models'],
     ['saved', 'Saved'],
   ]
     .map(([id = '', label]) => {
@@ -186,6 +192,7 @@ function showScreen(route, markup, isLoading = false) {
   if (currentRoute !== route) return;
   const isFirstScreen = shownRoute === '';
   if (!isFirstScreen && !isShowingLoading) rememberPosition(shownRoute);
+  if (route !== shownRoute) storyJustLeft = shownRoute.startsWith('story-') ? shownRoute : '';
   shownRoute = route;
   isShowingLoading = isLoading;
 
@@ -193,11 +200,17 @@ function showScreen(route, markup, isLoading = false) {
   restorePosition(route);
   revealCurrentSection();
   watchForOlderStories();
-  // Tells VoiceOver that a new screen has opened.
-  const heading = /** @type {HTMLElement | null} */ (
-    screenElement.querySelector('[tabindex="-1"]')
+  if (!isFirstScreen) placeVoiceOver();
+}
+
+/** Tells VoiceOver that a new screen has opened. Going back returns to the story just read. */
+function placeVoiceOver() {
+  const story =
+    storyJustLeft && screenElement.querySelector(`a[href="#${CSS.escape(storyJustLeft)}"]`);
+  const target = /** @type {HTMLElement | null} */ (
+    story || screenElement.querySelector('[tabindex="-1"]')
   );
-  if (!isFirstScreen) heading?.focus({ preventScroll: true });
+  target?.focus({ preventScroll: true });
 }
 
 const swipeRows = () => [...screenElement.querySelectorAll('.swipe-row')];
@@ -215,11 +228,12 @@ function restorePosition(route) {
   swipeRows().forEach((row, index) => (row.scrollLeft = position?.rows[index] ?? 0));
 }
 
-/** Scrolls the section strip sideways so the current section is in view. */
+/** Scrolls the section strip and the pills sideways so the current one is in view. */
 function revealCurrentSection() {
-  const strip = screenElement.querySelector('.section-strip');
-  const current = /** @type {HTMLElement | null} */ (strip?.querySelector('[aria-current]'));
-  if (strip && current) strip.scrollLeft = current.offsetLeft - strip.clientWidth / 3;
+  for (const row of screenElement.querySelectorAll('.section-strip, .pill-row')) {
+    const current = /** @type {HTMLElement | null} */ (row.querySelector('[aria-current]'));
+    if (current) row.scrollLeft = current.offsetLeft - row.clientWidth / 3;
+  }
 }
 
 /* Following: older stories load as the reader nears the end of the list */
@@ -356,6 +370,7 @@ screenElement.innerHTML = loadingScreen;
 keepUpToDate({ checkNews: refreshNews, isReading, firstVisitReady: keepFirstCopy });
 await loadSavedStories().catch(console.error); // Without storage, reading still works.
 await loadInterests().catch(console.error);
+await loadReadStories().catch(console.error);
 await loadSavedNews();
 const openedFromCopy = context !== null;
 await showCurrentRoute();

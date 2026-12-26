@@ -4,7 +4,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-TIMEZONE = ZoneInfo("America/Sao_Paulo")
+# The clock the job follows. The app follows the phone's own clock.
+TIMEZONE = ZoneInfo("America/Denver")
 DATA_FOLDER = Path(__file__).parent.parent / "data"
 
 # Every story carries a topic, so other kinds of news can be added later.
@@ -12,19 +13,23 @@ TOPIC = "ai"
 
 TLDR_FEED = "https://tldr.tech/api/rss/ai"
 
-# How old news may be. TLDR skips weekends and holidays, so its last issue can be older.
-NEWS_MAX_AGE_HOURS = 36
+# How old news may be, in hours. When a quiet day gives too few stories, the next age is tried,
+# so no day is empty.
+NEWS_MAX_AGES = (36, 72, 168)
+# TLDR skips weekends and holidays, so its last issue can be older.
 TLDR_MAX_AGE_DAYS = 3
 
 STORIES_PER_FEED = 3
 STORIES_BEYOND_TLDR = 15
 
-# Fewer stories than this means something is wrong, so the edition isn't saved.
-FEWEST_STORIES = 5
+# Every edition has at least this many. Fewer, even after looking a week back, means that
+# something is wrong, so the edition isn't saved.
+FEWEST_STORIES = 10
 
-# Runs start just after midnight, when there may be little news yet. A missing edition only
-# counts as a failure from this hour on.
-EDITION_DUE_HOUR = 11
+# From this hour on, a run prepares tomorrow's edition, so it is ready before the phone's midnight.
+NEXT_EDITION_HOUR = 17
+# From this hour on, a day without an edition counts as a failure.
+EDITION_DUE_HOUR = 9
 
 # Stories already printed in this many past days are not printed again.
 REPEAT_CHECK_DAYS = 14
@@ -109,3 +114,134 @@ SITE_NAMES = {
     "tldr.tech": "TLDR AI",
     "x.com": "X",
 }
+
+# --- The Models tab ---
+
+# Epoch AI tests models and shares the results. Free to use when Epoch AI is credited.
+MODEL_SCORES_URL = "https://epoch.ai/data/benchmark_data.zip"
+# An open list of what every company charges, and when each model came out.
+MODEL_PRICES_URL = "https://models.dev/api.json"
+LARGEST_MODEL_DOWNLOAD_BYTES = 25_000_000
+
+
+@dataclass(frozen=True)
+class Company:
+    """A company that makes models.
+
+    id: names its symbol in web/design/company-symbols.js.
+    score_name: what Epoch AI calls it.
+    price_name: what models.dev calls it.
+    sellers: where it sells its own models, on models.dev.
+    """
+
+    id: str
+    name: str
+    score_name: str
+    price_name: str
+    sellers: tuple[str, ...]
+
+
+COMPANIES = [
+    Company("openai", "OpenAI", "OpenAI", "openai", ("openai",)),
+    Company("anthropic", "Anthropic", "Anthropic", "anthropic", ("anthropic",)),
+    Company("google", "Google", "Google DeepMind", "google", ("google",)),
+    Company("meta", "Meta", "Meta AI", "meta", ("meta",)),
+    Company("xai", "xAI", "xAI", "xai", ("xai",)),
+    Company("mistral", "Mistral", "Mistral AI", "mistral", ("mistral",)),
+    Company("moonshot", "Moonshot", "Moonshot", "moonshotai", ("moonshotai",)),
+    Company("alibaba", "Alibaba", "Alibaba", "alibaba", ("alibaba",)),
+    Company("deepseek", "DeepSeek", "DeepSeek", "deepseek", ("deepseek",)),
+    Company("tencent", "Tencent", "Tencent", "tencent", ("tencent-tokenhub",)),
+    Company("zai", "Z.ai", "Z.ai (Zhipu AI)", "zhipuai", ("zai", "zhipuai")),
+    Company(
+        "thinkingmachines",
+        "Thinking Machines",
+        "Thinking Machines",
+        "thinkingmachines",
+        ("thinkingmachines",),
+    ),
+    Company("amazon", "Amazon", "Amazon", "amazon", ()),
+    Company("minimax", "MiniMax", "MiniMax", "minimax", ("minimax",)),
+    Company("nvidia", "Nvidia", "Nvidia", "nvidia", ("nvidia",)),
+]
+
+
+@dataclass(frozen=True)
+class TaskGroup:
+    """Public tests of the same kind of work.
+
+    tests: each file in Epoch AI's download, with the column that holds the score.
+    """
+
+    id: str
+    name: str
+    covers: str
+    tests: dict[str, str]
+
+
+BEST_SCORE = "Best score (across scorers)"
+
+# The pills in Compare. Keep to five or fewer, so they fit on one line.
+TASK_GROUPS = [
+    TaskGroup(
+        "coding",
+        "Coding",
+        "Writing and fixing software",
+        {
+            "cursorbench_external.csv": "Score",
+            "deepswe_external.csv": "Pass@1",
+            "scicode_external.csv": "Score",
+            "frontiercode_external.csv": "Main score",
+            "frontierswe_external.csv": "Score",
+            "mirrorcode.csv": BEST_SCORE,
+            "ale_bench_external.csv": "Performance",
+        },
+    ),
+    TaskGroup(
+        "reasoning",
+        "Reasoning",
+        "Math, science and puzzles",
+        {
+            "arc_agi_2_external.csv": "Score",
+            "simplebench_external.csv": "Score (AVG@5)",
+            "mystery_game_puzzles.csv": BEST_SCORE,
+            "frontiermath_tiers_1_3_v2.csv": BEST_SCORE,
+            "critpt_v2_external.csv": "Accuracy",
+            "gpqa_diamond.csv": BEST_SCORE,
+            "otis_mock_aime_2024_2025.csv": BEST_SCORE,
+        },
+    ),
+    TaskGroup(
+        "work",
+        "Work",
+        "Office tasks, documents and running a business",
+        {
+            "apex_agents_external.csv": "Pass@1 score",
+            "gdp_pdf_external.csv": "GDP.pdf score",
+            "vending_bench_2_external.csv": "Score",
+            "rli_external.csv": "Score",
+        },
+    ),
+    TaskGroup(
+        "design",
+        "Design",
+        "Building websites, floor plans and assembly",
+        {
+            "webdev_arena_external.csv": "Arena Score",
+            "blueprint_bench_2_external.csv": "Score",
+            "furniture_assembly.csv": BEST_SCORE,
+        },
+    ),
+]
+
+# Models are compared with this many of the best ones overall.
+MODELS_COMPARED = 60
+# One good result could be luck, so a model needs this many tests to be ranked.
+FEWEST_TESTS = 2
+RECORDS_SINCE = "2025-01-01"
+NEW_MODEL_DAYS = 60
+MOST_NEW_MODELS = 60
+# Sold in fewer places than this, a listing is usually a variant rather than a release.
+FEWEST_SELLERS = 4
+# Endings that mark a special version of a model rather than a new one.
+VERSION_ENDINGS = ("fast", "highspeed", "healthcare", "legal", "customtools")

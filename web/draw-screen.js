@@ -3,11 +3,14 @@
 import { loadEdition } from './editions.js';
 import { listFollowedStories, openFeed } from './following-feed.js';
 import { loadGlossary } from './glossary.js';
+import { loadLaunches, loadModels, mixNews } from './models.js';
+import { markRead } from './read-stories.js';
 import { labelFor, readRoute } from './routes.js';
 import { findSaved, listSaved } from './saved-stories.js';
 import { pastEditionScreen, todayScreen } from './screens/edition.js';
 import { chooseScreen, followingScreen } from './screens/following.js';
 import { archiveScreen, savedScreen, sectionScreen } from './screens/lists.js';
+import { modelsScreen, showsNews } from './screens/models.js';
 import { storyScreen } from './screens/story.js';
 
 /** @typedef {import('./types').ScreenContext} ScreenContext */
@@ -24,6 +27,7 @@ export async function drawScreen(route, listRoute, getContext) {
   // These need nothing from the network.
   if (kind === 'saved') return savedScreen();
   if (kind === 'choose') return chooseScreen();
+  if (kind === 'models') return drawModels(id, getContext);
 
   const context = await getContext();
   if (kind === 'following') return followingScreen(route, await openFeed(context.archive, id));
@@ -32,6 +36,18 @@ export async function drawScreen(route, listRoute, getContext) {
   if (kind === 'edition') return pastEditionScreen(await loadEdition(date), context.archive);
   return todayScreen(context);
 }
+
+/** @param {string} id @param {() => Promise<ScreenContext>} getContext */
+async function drawModels(id, getContext) {
+  const report = await loadModels();
+  const launches = showsNews(id) ? await loadLaunches((await getContext()).archive) : [];
+  // Remembered in the order shown, so "next story" can follow the list.
+  listedLaunches = mixNews(report, launches).flatMap(({ launch }) => launch ?? []);
+  return modelsScreen(id, report, launches);
+}
+
+/** @type {DatedStory[]} */
+let listedLaunches = [];
 
 /** @param {string} date @param {string} id @param {string} listRoute */
 async function drawStory(date, id, listRoute) {
@@ -44,6 +60,7 @@ async function drawStory(date, id, listRoute) {
     findSaved(id)?.story ??
     (await loadEdition(date)).stories.find((item) => item.id === id);
   if (!story) throw new Error('That story is not in the edition');
+  markRead(id);
   return storyScreen(story, date, index >= 0 ? list[index + 1] : undefined, back, glossary);
 }
 
@@ -52,6 +69,7 @@ async function storiesOn(listRoute, date) {
   const { kind, id } = readRoute(listRoute);
   if (kind === 'saved') return listSaved();
   if (kind === 'following') return listFollowedStories();
+  if (kind === 'models') return listedLaunches;
   const { stories } = await loadEdition(date);
   return stories
     .filter((story) => kind !== 'section' || story.section === id)

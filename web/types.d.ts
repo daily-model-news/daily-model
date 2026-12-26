@@ -82,6 +82,69 @@ export interface Definition {
   checked: string;
 }
 
+/* The Models tab, from data/models.json. */
+
+export interface RankedModel {
+  name: string;
+  company: string;
+  is_open: boolean;
+  /** Out of 100. */
+  score: number;
+  tests: number;
+}
+
+export interface RankedGroup {
+  id: string;
+  name: string;
+  covers: string;
+  test_count: number;
+  ranked: RankedModel[];
+  too_new: string[];
+}
+
+export interface PricedModel {
+  name: string;
+  company: string;
+  is_open: boolean;
+  overall: number;
+  read_price: number;
+  written_price: number;
+  is_makers_price: boolean;
+}
+
+export interface RecordScore {
+  date: string;
+  name: string;
+  company: string;
+  overall: number;
+}
+
+export interface NewModel {
+  date: string;
+  name: string;
+  company: string;
+  is_open: boolean;
+  read_price: number | null;
+  written_price: number | null;
+}
+
+export interface ModelReport {
+  updated: string;
+  groups: RankedGroup[];
+  priced: PricedModel[];
+  best_records: RecordScore[];
+  open_records: RecordScore[];
+  newest: NewModel[];
+}
+
+/** One line of What's new: a model, a launch story, or a model with a story about it. */
+export interface NewsItem {
+  date: string;
+  company: string;
+  model?: NewModel;
+  launch?: DatedStory | undefined;
+}
+
 /** Everything a screen needs to draw itself. */
 export interface ScreenContext {
   edition: Edition;

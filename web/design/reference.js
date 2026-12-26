@@ -14,8 +14,10 @@ import {
   swipeRow,
   topBar,
   wideStory,
+  pills,
 } from '../parts.js';
 import { todayScreen } from '../screens/edition.js';
+import { modelsScreen } from '../screens/models.js';
 import { chooseScreen, followMessage } from '../screens/following.js';
 import { passcodeScreen } from '../screens/passcode.js';
 import { storyScreen } from '../screens/story.js';
@@ -80,6 +82,7 @@ const bottomTabs = `
   <nav class="bottom-tabs" aria-label="Main">
     <a class="bottom-tabs__link" href="#components" aria-current="page">${icon('today')}Today</a>
     <a class="bottom-tabs__link" href="#components">${icon('following')}Following</a>
+    <a class="bottom-tabs__link" href="#components">${icon('models')}Models</a>
     <a class="bottom-tabs__link" href="#components">${icon('saved')}Saved</a>
   </nav>`;
 
@@ -287,6 +290,78 @@ addComponent(
   'A plus follows and a tick shows what is followed. Each company lists what else it finds.',
   chooseScreen(),
 );
+
+addComponent(
+  'components',
+  'Read mark',
+  'A thin blue line in the margin of a story you have opened.',
+  storyRow(rules, date).replace('story-row ', 'story-row is-read ') + storyRow(maths, date),
+);
+addComponent(
+  'components',
+  'Pills',
+  'Choices within a screen, always on one line.',
+  pills(
+    'Sample',
+    [
+      { route: 'components', name: 'Coding' },
+      { route: 'reasoning', name: 'Reasoning' },
+      { route: 'work', name: 'Work' },
+    ],
+    'components',
+  ),
+);
+
+/** @type {import('../types').ModelReport} */
+const report = {
+  updated: date,
+  groups: [
+    {
+      id: 'coding',
+      name: 'Coding',
+      covers: 'Writing and fixing software',
+      test_count: 7,
+      ranked: [
+        { name: 'Sample One', company: 'openai', is_open: false, score: 83, tests: 5 },
+        { name: 'Sample Two', company: 'moonshot', is_open: true, score: 55, tests: 3 },
+      ],
+      too_new: ['Sample Three'],
+    },
+  ],
+  priced: [
+    ['Sample One', 'openai', false, 174, 20],
+    ['Sample Two', 'moonshot', true, 161, 10],
+    ['Sample Three', 'mistral', true, 160, 0.6],
+  ].map(([name, company, isOpen, overall, written]) => ({
+    name: String(name),
+    company: String(company),
+    is_open: Boolean(isOpen),
+    overall: Number(overall),
+    read_price: Number(written) / 5,
+    written_price: Number(written),
+    is_makers_price: true,
+  })),
+  best_records: [
+    { date: '2025-01-01', name: 'Sample Zero', company: 'openai', overall: 141 },
+    { date: '2026-04-23', name: 'Sample One', company: 'openai', overall: 174 },
+  ],
+  open_records: [
+    { date: '2025-01-01', name: 'Sample Four', company: 'deepseek', overall: 132 },
+    { date: '2026-10-23', name: 'Sample Two', company: 'moonshot', overall: 161 },
+  ],
+  newest: [],
+};
+for (const [id, name, note] of [
+  [
+    'coding',
+    'Models: compare',
+    'A bar for each company’s best model. The padlock marks open ones.',
+  ],
+  ['cost', 'Models: cost', 'Better is higher and cheaper is further left. Names never overlap.'],
+  ['time', 'Models: over time', 'A line steps up each time a model sets a record.'],
+]) {
+  addComponent('components', name ?? '', note ?? '', modelsScreen(id ?? '', report, []));
+}
 
 addComponent(
   'states',

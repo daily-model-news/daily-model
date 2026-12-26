@@ -20,7 +20,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.hashes import SHA256
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
-PASSCODE_SETTING = "DAILY_MODEL_PASSCODE"
+from collector.secret_shapes import PASSCODE_SETTING
 
 # Anyone can download the locked files and guess for as long as they like, so a short
 # code such as a 4-digit PIN would give no real protection.

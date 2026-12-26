@@ -16,7 +16,18 @@ import { sections } from './parts.js';
 import { readRoute } from './routes.js';
 
 const depths = { archive: 1, choose: 1, edition: 2, story: 3 };
-const tabs = ['today', 'following', 'saved'];
+const tabs = ['today', 'following', 'models', 'saved'];
+const modelViews = [
+  'coding',
+  'reasoning',
+  'work',
+  'design',
+  'cost',
+  'time',
+  'new',
+  'releases',
+  'features',
+];
 
 /** @param {string} route */
 const depthOf = (route) => depths[/** @type {keyof typeof depths} */ (readRoute(route).kind)] ?? 0;
@@ -36,6 +47,7 @@ function placeOf(route) {
     const place = listInterests().findIndex((item) => encodeURIComponent(item.id) === id);
     return tabs.indexOf(kind) + (place + 1) / 100;
   }
+  if (kind === 'models') return tabs.indexOf(kind) + (modelViews.indexOf(id) + 1) / 100;
   return tabs.indexOf(kind);
 }
 
