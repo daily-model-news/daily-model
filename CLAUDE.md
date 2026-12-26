@@ -34,6 +34,7 @@ model facts → collector/ → data/models/models.json ────────�
 | The opening screen | `web/index.html` and `web/opening.js` |
 | Checking for a new day or a new version | `web/updates.js` |
 | The short message after a tap | `web/message.js` |
+| Where VoiceOver starts on a screen | `web/voiceover.js` |
 | Movement between screens | `web/movement.js` and `web/design/movement.css` |
 | A screen | `web/screens/` |
 | Shared pieces of a screen | `web/parts.js` |

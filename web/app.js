@@ -31,6 +31,7 @@ import {
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
 import { pause, weekday } from './text.js';
 import { keepUpToDate, noticeFor } from './updates.js';
+import { placeVoiceOver } from './voiceover.js';
 
 /** @typedef {import('./types').ScreenContext} ScreenContext */
 
@@ -200,17 +201,7 @@ function showScreen(route, markup, isLoading = false) {
   restorePosition(route);
   revealCurrentSection();
   watchForOlderStories();
-  if (!isFirstScreen) placeVoiceOver();
-}
-
-/** Tells VoiceOver that a new screen has opened. Going back returns to the story just read. */
-function placeVoiceOver() {
-  const story =
-    storyJustLeft && screenElement.querySelector(`a[href="#${CSS.escape(storyJustLeft)}"]`);
-  const target = /** @type {HTMLElement | null} */ (
-    story || screenElement.querySelector('[tabindex="-1"]')
-  );
-  target?.focus({ preventScroll: true });
+  if (!isFirstScreen) placeVoiceOver(screenElement, storyJustLeft);
 }
 
 const swipeRows = () => [...screenElement.querySelectorAll('.swipe-row')];
