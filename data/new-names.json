@@ -5,14 +5,14 @@
     "mentions": 27
   },
   {
+    "name": "Dec",
+    "stories": 6,
+    "mentions": 16
+  },
+  {
     "name": "Glimmer",
     "stories": 5,
     "mentions": 23
-  },
-  {
-    "name": "Dec",
-    "stories": 5,
-    "mentions": 15
   },
   {
     "name": "Astra",
@@ -23,6 +23,11 @@
     "name": "Pareto",
     "stories": 5,
     "mentions": 12
+  },
+  {
+    "name": "EIM",
+    "stories": 4,
+    "mentions": 44
   },
   {
     "name": "ECI",
@@ -55,11 +60,6 @@
     "mentions": 4
   },
   {
-    "name": "EIM",
-    "stories": 3,
-    "mentions": 42
-  },
-  {
     "name": "RTX",
     "stories": 3,
     "mentions": 37
@@ -68,6 +68,11 @@
     "name": "Helium",
     "stories": 3,
     "mentions": 36
+  },
+  {
+    "name": "TML-Honeypot",
+    "stories": 3,
+    "mentions": 17
   },
   {
     "name": "Riemann",
@@ -240,6 +245,11 @@
     "mentions": 3
   },
   {
+    "name": "Korean",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
     "name": "MachineLearning",
     "stories": 3,
     "mentions": 3
@@ -286,16 +296,6 @@
   },
   {
     "name": "Turing",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Vals AI",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "WebGL",
     "stories": 3,
     "mentions": 3
   }
