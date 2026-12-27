@@ -3,6 +3,7 @@
 import {
   countStories,
   emptyMessage,
+  groupHeading,
   rowList,
   screenTitle,
   sectionName,
@@ -15,20 +16,24 @@ import { listSaved } from '../saved-stories.js';
 import { longDate, shortDate } from '../text.js';
 
 /** @typedef {import('../types').ScreenContext} ScreenContext */
+/** @typedef {import('../types').DatedStory} DatedStory */
 /** @typedef {import('../types').Story} Story */
 
-/** @param {ScreenContext} context @param {string} id */
-export function sectionScreen({ edition }, id) {
-  const stories = edition.stories.filter((story) => story.section === id);
+/** @param {ScreenContext} context @param {string} id @param {DatedStory[]} stories today's, then older ones */
+export function sectionScreen({ edition }, id, stories) {
+  const isToday = (/** @type {DatedStory} */ { date }) => date === edition.date;
+  const newest = stories.filter(isToday).map(({ story }) => story);
+  const older = stories.filter((item) => !isToday(item));
   const filledSections = edition.stories.map((story) => story.section);
   return `
     ${sectionStrip(`section-${id}`, filledSections)}
     ${screenTitle(sectionName(id))}
     ${
       stories.length
-        ? storiesInSection(stories, edition.date)
+        ? storiesInSection(newest, edition.date)
         : emptyMessage('Nothing here today', 'Try another section.')
-    }`;
+    }
+    ${older.length ? groupHeading('Earlier') + older.map(olderRow).join('') : ''}`;
 }
 
 /** The first story with a picture opens the section. @param {Story[]} stories @param {string} date */
@@ -39,6 +44,10 @@ function storiesInSection(stories, date) {
     ${opener ? wideStory(opener, date, { label: '' }) : ''}
     ${others.map((story) => storyRow(story, date, { label: '' })).join('')}`;
 }
+
+/** @param {DatedStory} item */
+const olderRow = ({ story, date }) =>
+  storyRow(story, date, { label: '', note: ` · ${shortDate(date)}` });
 
 export function savedScreen() {
   const items = listSaved();

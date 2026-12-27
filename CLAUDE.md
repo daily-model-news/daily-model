@@ -31,6 +31,7 @@ model facts → collector/ → data/models/models.json ────────�
 | The Models tab | `collector/model_report.py` for the facts, then `web/models.js`, `web/screens/models.js`, `web/charts.js` and `web/label-places.js` |
 | Names shaped like a key, which are never published | `collector/secret_shapes.py` |
 | Following | `web/interests.js`, `web/matching.js`, `web/following-feed.js`, `web/screens/following.js` |
+| A section's stories, and older ones on a quiet day | `web/section-stories.js` |
 | The opening screen | `web/index.html` and `web/opening.js` |
 | Checking for a new day or a new version | `web/updates.js` |
 | The short message after a tap | `web/message.js` |
