@@ -12,6 +12,7 @@ import { chooseScreen, followingScreen } from './screens/following.js';
 import { archiveScreen, savedScreen, sectionScreen } from './screens/lists.js';
 import { modelsScreen, showsNews } from './screens/models.js';
 import { storyScreen } from './screens/story.js';
+import { listSectionStories, openSection } from './section-stories.js';
 
 /** @typedef {import('./types').ScreenContext} ScreenContext */
 /** @typedef {import('./types').DatedStory} DatedStory */
@@ -31,7 +32,7 @@ export async function drawScreen(route, listRoute, getContext) {
 
   const context = await getContext();
   if (kind === 'following') return followingScreen(route, await openFeed(context.archive, id));
-  if (kind === 'section') return sectionScreen(context, id);
+  if (kind === 'section') return sectionScreen(context, id, await openSection(context, id));
   if (kind === 'archive') return archiveScreen(context);
   if (kind === 'edition') return pastEditionScreen(await loadEdition(date), context.archive);
   return todayScreen(context);
@@ -70,8 +71,7 @@ async function storiesOn(listRoute, date) {
   if (kind === 'saved') return listSaved();
   if (kind === 'following') return listFollowedStories();
   if (kind === 'models') return listedLaunches;
+  if (kind === 'section') return listSectionStories(id);
   const { stories } = await loadEdition(date);
-  return stories
-    .filter((story) => kind !== 'section' || story.section === id)
-    .map((story) => ({ story, date }));
+  return stories.map((story) => ({ story, date }));
 }

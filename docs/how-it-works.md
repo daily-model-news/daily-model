@@ -127,6 +127,8 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
 - `app.js` reads the address after `#` and draws the matching screen from `screens/`.
 - `screens/edition.js` lays out the front page: the lead, big pictures, small rows, then a group for each
   section. Stories without a picture gather under "In brief".
+- `section-stories.js` fills a section's screen. With fewer than five stories today, the newest from the
+  two weeks before follow under "Earlier". Today's never wait for them.
 - `movement.js` moves forward, back or sideways between screens, and not at all with Reduce Motion on.
 - `service-worker.js` keeps copies for offline use. News comes from the network first, then the copy.
 - The name and the tabs belong to `index.html`, so they stay still while screens move between them.

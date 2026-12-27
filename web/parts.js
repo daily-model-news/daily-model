@@ -142,10 +142,9 @@ export const pills = (label, links, currentRoute) => `
       .join('')}
   </nav>`;
 
-/** @param {string} currentRoute @param {string[]} filledSections */
-export function sectionStrip(currentRoute, filledSections) {
-  const filled = sections.filter(({ id }) => filledSections.includes(id));
-  const links = filled.map(({ id, name }) => ({ route: `section-${id}`, name }));
+/** Every section, since older stories fill the quiet ones. @param {string} currentRoute */
+export function sectionStrip(currentRoute) {
+  const links = sections.map(({ id, name }) => ({ route: `section-${id}`, name }));
   return strip('Sections', [{ route: 'today', name: 'Top stories' }, ...links], currentRoute);
 }
 

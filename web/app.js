@@ -28,7 +28,9 @@ import {
   olderStories,
   submitKeyword,
 } from './screens/following.js';
+import { earlierStories } from './screens/lists.js';
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
+import { whenSectionIsFull } from './section-stories.js';
 import { pause, weekday } from './text.js';
 import { keepUpToDate, noticeFor } from './updates.js';
 import { placeVoiceOver } from './voiceover.js';
@@ -166,6 +168,7 @@ async function showCurrentRoute() {
   if (currentRoute !== route) return;
   await moveTo(route === shownRoute ? 'settle' : movement, () => showScreen(route, markup));
   whenStill().then(prepareOlderDay);
+  addEarlierStories(route);
 }
 
 /** The screen's markup, or a message when it can't be drawn. @param {string} route */
@@ -202,6 +205,22 @@ function showScreen(route, markup, isLoading = false) {
   revealCurrentSection();
   watchForOlderStories();
   if (!isFirstScreen) placeVoiceOver(screenElement, storyJustLeft);
+}
+
+/** Older stories in a section can arrive after today's are on display. @param {string} route */
+async function addEarlierStories(route) {
+  const { kind, id } = readRoute(route);
+  const place = screenElement.querySelector('[data-earlier]');
+  if (kind !== 'section' || !place) return;
+  const stories = await whenSectionIsFull(id);
+  await whenStill();
+  if (!place.isConnected || !context) return; // The reader has moved on.
+  const today = context.edition.date;
+  const older = stories.filter(({ date }) => date !== today);
+  // Usually they were all here from the start, and redrawing would lose a tap.
+  if (place.querySelectorAll('article').length !== older.length) {
+    place.outerHTML = earlierStories(older);
+  }
 }
 
 const swipeRows = () => [...screenElement.querySelectorAll('.swipe-row')];
