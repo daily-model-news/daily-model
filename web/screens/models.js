@@ -161,8 +161,12 @@ export function costSummary(models) {
   const saving = Math.round((1 - cheapest.written_price / best.written_price) * 100);
   const [name, bestName] = [plainName(cheapest.name), plainName(best.name)];
   if (saving <= 0) {
+    // A weaker model can still cost less, even when no close one does.
+    const isCheapest = models.every((model) => model.written_price >= best.written_price);
     return {
-      title: `${bestName} is the best and the cheapest`,
+      title: isCheapest
+        ? `${bestName} is the best and the cheapest`
+        : `No close rival costs much less than ${bestName}`,
       note: `It scores ${Math.round(best.overall)} on ${scale}.`,
     };
   }

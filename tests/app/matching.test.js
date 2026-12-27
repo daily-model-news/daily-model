@@ -35,6 +35,7 @@ test('a company is found by its name, its products or as the source', () => {
   assert.ok(companyFinds('google', 'Gemini learns to draw'));
   assert.ok(companyFinds('openai', 'What GPT-9 can do'));
   assert.ok(companyFinds('anthropic', 'A new way to test models', 'Anthropic'));
+  assert.ok(companyFinds('xai', 'SpaceXSI builds a data center')); // xAI’s newer name
 });
 
 test('a company is not found inside other words, or deep in an article', () => {

@@ -87,6 +87,8 @@ test('titles follow the numbers', () => {
   ]);
   assert.equal(cheap.title, 'Bea costs 95% less than Ada'); // Cy is too far behind to compare.
   assert.match(costSummary([priced('Ada', 170, 1)]).title, /best and the cheapest/);
+  const farCheaper = costSummary([priced('Ada', 170, 1), priced('Cy', 120, 0.1)]);
+  assert.equal(farCheaper.title, 'No close rival costs much less than Ada'); // Cy is cheaper.
 
   const best = [
     { date: '2025-01-01', name: 'Ada', company: 'openai', overall: 140 },
