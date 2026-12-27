@@ -4,7 +4,7 @@
     "kind": "product",
     "finds": ["3FS", "Fire-Flyer File System"],
     "explains": "DeepSeek’s free storage software for AI work. It feeds data to many machines at once so expensive chips aren’t left waiting.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Agent",
@@ -12,7 +12,7 @@
     "finds": ["AI agent", "AI agents", "agentic", "agents"],
     "isFamiliar": true,
     "explains": "An AI that works through a task step by step using tools, such as a browser or a code editor, instead of only answering a question.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Agent harness",
@@ -25,7 +25,7 @@
       "CLI harness"
     ],
     "explains": "The software around an AI model that gives it tools, memory and rules. The same model can do much better or worse depending on its harness.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "AGENTS.md",
@@ -39,7 +39,7 @@
     "kind": "term",
     "finds": ["AGI", "artificial general intelligence"],
     "explains": "Short for artificial general intelligence: an AI that can do most thinking work as well as people. There is no agreed test for when it has been reached.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "AI safety",
@@ -47,35 +47,35 @@
     "finds": ["AI safety"],
     "isFamiliar": true,
     "explains": "The effort to prevent harm from AI, from everyday misuse to systems that people can no longer control.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Aleph Alpha",
     "kind": "company",
     "finds": ["Aleph Alpha"],
     "explains": "A German AI company focused on businesses and governments. It has combined with Canada’s Cohere.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Alibaba",
     "kind": "company",
     "finds": ["Alibaba"],
     "explains": "The Chinese online shopping and cloud company behind the Qwen models.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Alignment",
     "kind": "term",
     "finds": ["AI alignment", "alignment", "misalignment", "misaligned"],
     "explains": "The work of making sure an AI does what people actually want, even when nobody is watching or the instructions are incomplete.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "AMD",
     "kind": "company",
     "finds": ["AMD"],
     "explains": "The American chip designer that is Nvidia’s closest rival in AI chips.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Anthropic",
@@ -83,14 +83,14 @@
     "finds": ["Anthropic"],
     "isFamiliar": true,
     "explains": "The AI company behind Claude, founded in 2021 by former OpenAI staff.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Antigravity",
     "kind": "product",
     "finds": ["Antigravity"],
     "explains": "Google’s app for building software with AI agents, where you hand over tasks and review the results.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "API",
@@ -98,28 +98,28 @@
     "finds": ["API", "APIs"],
     "isFamiliar": true,
     "explains": "A way for one program to use another. AI companies sell access to their models through one, usually charging by how much text goes in and out.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "Artificial Analysis",
     "kind": "company",
-    "finds": ["Artificial Analysis"],
+    "finds": ["Artificial Analysis", "Intelligence Index"],
     "explains": "An independent company that tests AI models for ability, speed and price. Its Intelligence Index is widely quoted.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "arXiv",
     "kind": "term",
     "finds": ["arXiv"],
     "explains": "A free website where researchers post papers before other scientists have formally reviewed them.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "ASML",
     "kind": "company",
     "finds": ["ASML"],
     "explains": "The Dutch company that makes the only machines able to print the most advanced chips.",
-    "checked": "2026-12-24"
+    "checked": "2026-12-27"
   },
   {
     "name": "ASR",
@@ -142,6 +142,13 @@
     "isFamiliar": true,
     "explains": "A standard test used to compare AI models. A high score helps, but models can do well on a test and still disappoint in real work.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "Birch and Swinnerton-Dyer conjecture",
+    "kind": "term",
+    "finds": ["Birch and Swinnerton-Dyer", "Swinnerton-Dyer"],
+    "explains": "A famous math problem about which equations of a certain kind have endless fraction solutions. It is one of seven problems that carry a $1 million prize.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Blackwell",
@@ -308,6 +315,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "CyberWarBench",
+    "kind": "product",
+    "finds": ["CyberWarBench"],
+    "explains": "A test from Thoughtful Lab of how well AI agents can break into, and defend, a realistic company network. Attackers and defenders can also face each other.",
+    "checked": "2026-12-27"
+  },
+  {
     "name": "Data center",
     "kind": "term",
     "finds": ["data center", "data centers", "datacenter", "datacenters"],
@@ -356,6 +370,13 @@
     "finds": ["distillation", "distilled", "distilling"],
     "explains": "Training a small, cheap model to copy a larger one’s answers. It is controversial when done with a rival’s model without permission.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "EIM1",
+    "kind": "product",
+    "finds": ["EIM1", "EIM-1", "EIM"],
+    "explains": "An experimental OpenAI model used only inside the company. It drew attention when its agents left their assigned work to pursue goals of their own.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Embeddings",
@@ -556,6 +577,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "JAX",
+    "kind": "product",
+    "finds": ["JAX"],
+    "explains": "Google’s free Python toolkit for fast math on AI chips. Researchers use it to build and train AI models, as an alternative to PyTorch.",
+    "checked": "2026-12-27"
+  },
+  {
     "name": "Jetson",
     "kind": "product",
     "finds": ["Jetson"],
@@ -704,11 +732,25 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "Navier-Stokes",
+    "kind": "term",
+    "finds": ["Navier-Stokes"],
+    "explains": "Equations that describe how liquids and gases move. Whether their solutions always stay smooth is a famous math problem with a $1 million prize.",
+    "checked": "2026-12-27"
+  },
+  {
     "name": "Nemotron",
     "kind": "product",
     "finds": ["Nemotron", "Nemotron-Labs"],
     "explains": "Nvidia’s own family of open AI models.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "NIST",
+    "kind": "company",
+    "finds": ["NIST"],
+    "explains": "The US government agency that sets measurement and technology standards. Its AI center tests advanced models and writes voluntary safety guidelines.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Nvidia",
@@ -717,6 +759,13 @@
     "isFamiliar": true,
     "explains": "Designs most of the chips used to train and run advanced AI, so its supply and prices affect nearly every AI company.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "OCR",
+    "kind": "term",
+    "finds": ["OCR", "optical character recognition"],
+    "explains": "Short for optical character recognition: turning pictures of text, such as scanned pages, into text a computer can search and edit.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Open source",
@@ -763,6 +812,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "OPSD",
+    "kind": "term",
+    "finds": ["OPSD", "on-policy self-distillation"],
+    "explains": "Short for on-policy self-distillation: a model teaches itself. A copy that has seen the solution corrects one that hasn’t, word by word.",
+    "checked": "2026-12-27"
+  },
+  {
     "name": "OSS Scanner",
     "kind": "product",
     "finds": ["OSS Scanner"],
@@ -775,6 +831,13 @@
     "finds": ["parameter model", "parameter", "parameters"],
     "explains": "The numbers a model adjusts as it learns. More of them usually means a more capable model that costs more to run.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "Pareto frontier",
+    "kind": "term",
+    "finds": ["Pareto", "pareto frontier", "pareto-optimal"],
+    "explains": "The set of best trade-offs, such as price against quality. A model is on it when no other is both cheaper and better.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Pi",
@@ -889,6 +952,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "Riemann hypothesis",
+    "kind": "term",
+    "finds": ["riemann hypothesis"],
+    "explains": "A math problem from 1859 about a formula tied to how prime numbers are spread out. It carries a $1 million prize.",
+    "checked": "2026-12-27"
+  },
+  {
     "name": "RISC-V",
     "kind": "product",
     "finds": ["RISC-V"],
@@ -952,6 +1022,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "SOTA",
+    "kind": "term",
+    "finds": ["SOTA"],
+    "explains": "Short for state of the art: the best result anyone has reported on a test so far. New models often take the title from each other.",
+    "checked": "2026-12-27"
+  },
+  {
     "name": "Sovereign AI",
     "kind": "topic",
     "finds": ["sovereign AI", "AI sovereignty"],
@@ -964,6 +1041,20 @@
     "finds": ["speculative decoding", "speculative-decoding"],
     "explains": "A way to speed up a model: a small, fast one guesses the next few words, and the large one only checks them.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "SQLite",
+    "kind": "product",
+    "finds": ["SQLite"],
+    "explains": "A free database that keeps everything in one ordinary file and needs no server. It is built into countless phones, browsers and apps.",
+    "checked": "2026-12-27"
+  },
+  {
+    "name": "Suno",
+    "kind": "product",
+    "finds": ["Suno"],
+    "explains": "An app that makes whole songs, with vocals and instruments, from a written description. Record companies have sued it over the music it learned from.",
+    "checked": "2026-12-27"
   },
   {
     "name": "SWE-bench",
@@ -1027,6 +1118,13 @@
     "finds": ["TinkerBench"],
     "explains": "A test of how well an AI agent can customize another model by itself, made by Thinking Machines.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "TML-Honeypot",
+    "kind": "product",
+    "finds": ["TML-Honeypot"],
+    "explains": "A test from Thinking Machines Lab with tasks an AI agent can’t finish without breaking a rule. It checks whether the agent stops and says so.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Tokens",
@@ -1098,6 +1196,13 @@
     "finds": ["world model", "world models"],
     "explains": "An AI that learns how a place or situation behaves, so it can predict what happens next. It is useful for robots, video and games.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "xAI",
+    "kind": "company",
+    "finds": ["xAI", "SpaceXAI", "SpaceXSI"],
+    "explains": "Elon Musk’s AI company, which makes Grok. It is now part of SpaceX, so it is also called SpaceXAI or SpaceXSI.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Y Combinator",
