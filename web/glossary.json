@@ -1036,13 +1036,6 @@
     "checked": "2026-12-24"
   },
   {
-    "name": "SpaceXSI",
-    "kind": "company",
-    "finds": ["SpaceXSI", "SpaceXAI", "xAI"],
-    "explains": "The AI arm of Elon Musk’s SpaceX, which makes Grok. It was previously called xAI, then SpaceXAI.",
-    "checked": "2026-12-27"
-  },
-  {
     "name": "Speculative decoding",
     "kind": "term",
     "finds": ["speculative decoding", "speculative-decoding"],
@@ -1203,6 +1196,13 @@
     "finds": ["world model", "world models"],
     "explains": "An AI that learns how a place or situation behaves, so it can predict what happens next. It is useful for robots, video and games.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "xAI",
+    "kind": "company",
+    "finds": ["xAI", "SpaceXAI", "SpaceXSI"],
+    "explains": "Elon Musk’s AI company, which makes Grok. It is now part of SpaceX, so it is also called SpaceXAI or SpaceXSI.",
+    "checked": "2026-12-27"
   },
   {
     "name": "Y Combinator",
