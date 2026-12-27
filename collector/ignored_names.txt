@@ -127,3 +127,7 @@ Martin Steinegger
 Nanda
 Erdős
 Steinegger
+Friedman
+Financial Services
+Control Room
+Developer Tools
