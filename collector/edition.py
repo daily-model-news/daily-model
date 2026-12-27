@@ -75,7 +75,7 @@ def recently_printed_ids(data_folder: Path, today: date) -> set[str]:
         if path.exists():
             for story in json.loads(path.read_text())["stories"]:
                 printed.add(story["id"])
-                if story["section"] != "discussions":
+                if not story.get("has_many_voices"):  # older editions don't say
                     continue
                 # TLDR's issue page is shared by all of its stories.
                 links = [link for link in story["links"] if link["name"] != "TLDR AI"]

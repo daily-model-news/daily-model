@@ -8,8 +8,6 @@ import { escapeText, safeUrl } from './text.js';
 /** @typedef {import('./types').Story} Story */
 
 export const sections = [
-  // The strip has little room, so a long name can have a shorter one there.
-  { id: 'discussions', name: 'What people are saying', shortName: 'Voices' },
   { id: 'launches', name: 'Launches' },
   { id: 'research', name: 'Research' },
   { id: 'engineering', name: 'Engineering' },
@@ -146,10 +144,7 @@ export const pills = (label, links, currentRoute) => `
 
 /** Every section, since older stories fill the quiet ones. @param {string} currentRoute */
 export function sectionStrip(currentRoute) {
-  const links = sections.map(({ id, name, shortName }) => ({
-    route: `section-${id}`,
-    name: shortName ?? name,
-  }));
+  const links = sections.map(({ id, name }) => ({ route: `section-${id}`, name }));
   return strip('Sections', [{ route: 'today', name: 'Top stories' }, ...links], currentRoute);
 }
 

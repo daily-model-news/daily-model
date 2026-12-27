@@ -9,9 +9,8 @@ This follows one edition from the sources to the phone.
 | Read TLDR | `tldr.py` | Finds the latest issue and reads each story, its summary and its link. Sponsored items are left out. An issue more than 3 days old is ignored |
 | Find big stories | `big_stories.py` | Splits TLDR's issue headline at the commas and matches each part to a story |
 | Read the feeds | `feeds.py` | Reads the other sources, keeping recent stories that weren't in an earlier edition |
-| Combine | `merge.py` | Joins stories that share a link or most of their headline words |
+| Combine | `merge.py` | Joins stories that share a link or most of their headline words. News of many people speaking up, such as an open letter, is worded so differently that less overlap is enough (`discussions.py`) |
 | Check links | `links.py` | Opens every link. See below |
-| Pick out discussions | `discussions.py` | Moves up to two stories about many people speaking up, covered by at least two reporters, to "What people are saying". It reads news, not social media |
 | Bring in articles | `articles.py` | Opens each TLDR link and picks out the full article. See below |
 | Find pictures | `pictures.py` | Takes the picture the page offers for sharing, or else one from inside the article. Logos and site banners are skipped |
 | Arrange | `edition.py` | Ranks stories, leaves out those from earlier days, and saves the edition |

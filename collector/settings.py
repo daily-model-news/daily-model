@@ -22,8 +22,7 @@ TLDR_MAX_AGE_DAYS = 3
 STORIES_PER_FEED = 3
 STORIES_BEYOND_TLDR = 15
 
-# "What people are saying" has at most this many stories a day. Each needs this many reporters.
-MOST_DISCUSSIONS = 2
+# Something many people are talking about needs at least this many sites reporting it.
 FEWEST_DISCUSSION_SOURCES = 2
 # Older stories read from each feed, only to see whether several sources cover a discussion.
 EXTRA_DISCUSSIONS_PER_FEED = 5

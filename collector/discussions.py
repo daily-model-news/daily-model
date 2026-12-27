@@ -1,14 +1,14 @@
-"""Finds the one or two things many people are talking about.
+"""Recognizes news about something many people are talking about.
 
 It never reads social media itself. Reporters already sum up what matters there, so a discussion
 counts when a story describes many people speaking up, and several sources cover it. One popular
-post, or one company's announcement, isn't enough.
+post, or one company's announcement, isn't enough. The story goes in its usual section.
 """
 
 import re
 
 from collector.models import Story
-from collector.settings import FEWEST_DISCUSSION_SOURCES, MOST_DISCUSSIONS
+from collector.settings import FEWEST_DISCUSSION_SOURCES
 from collector.text import site_of
 
 PEOPLE = (
@@ -44,10 +44,3 @@ def count_reporters(story: Story) -> int:
     """Counts sites rather than names, since one site can appear under two names."""
     sites = {".".join(site_of(link.url).split(".")[-2:]) for link in story.links}
     return len(sites - NOT_REPORTERS)
-
-
-def mark_discussions(stories: list[Story]) -> None:
-    """Moves the most widely covered discussions to their own section."""
-    found = sorted(filter(is_discussion, stories), key=lambda story: -count_reporters(story))
-    for story in found[:MOST_DISCUSSIONS]:
-        story.section = "discussions"

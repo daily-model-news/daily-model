@@ -4,9 +4,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Literal
 
-Section = Literal[
-    "discussions", "launches", "research", "engineering", "business", "policy", "more"
-]
+Section = Literal["launches", "research", "engineering", "business", "policy", "more"]
 
 # working:   the page opened on the expected site
 # unchecked: the site turned our script away, which says nothing about the link itself

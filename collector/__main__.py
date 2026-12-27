@@ -11,10 +11,9 @@ The steps, in order:
   2. Read the other news feeds.
   3. Combine stories about the same news.
   4. Check every link.
-  5. Pick out what many people are talking about.
-  6. Bring in the full articles behind TLDR's links.
-  7. Find a picture for each story that has one.
-  8. Arrange and save the edition. With too few stories, start again with older news.
+  5. Bring in the full articles behind TLDR's links.
+  6. Find a picture for each story that has one.
+  7. Arrange and save the edition. With too few stories, start again with older news.
 
 No AI is used in any step.
 """
@@ -25,7 +24,6 @@ from datetime import UTC, date, datetime, time, timedelta
 
 from collector.articles import add_articles
 from collector.big_stories import mark_big_stories
-from collector.discussions import mark_discussions
 from collector.edition import (
     EditionTooSmallError,
     arrange_edition,
@@ -33,7 +31,6 @@ from collector.edition import (
     is_poorer_than_saved,
     recently_printed_ids,
     save_edition,
-    story_id,
 )
 from collector.feeds import fetch_all_feeds, leave_out_extra
 from collector.links import check_links
@@ -111,8 +108,6 @@ def gather_stories(
     stories = merge_duplicate_stories((issue.stories if issue else []) + feed_stories)
     # A broken link can leave an extra story with too few sources, so it is asked again.
     stories = leave_out_extra(check_links(leave_out_extra(stories)))
-    # Printed ones would take the few places and then be left out.
-    mark_discussions([story for story in stories if story_id(story) not in printed_ids])
     add_articles(stories)
     add_pictures(stories)
     return stories, unavailable + failed_feeds

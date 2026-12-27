@@ -3,14 +3,12 @@
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-import pytest
-
-from collector import __main__ as job
-from collector.discussions import has_many_voices, mark_discussions
+from collector.discussions import has_many_voices, is_discussion
 from collector.edition import arrange_edition, recently_printed_ids, save_edition, story_id
 from collector.feeds import collect_feeds, leave_out_extra
 from collector.merge import merge_duplicate_stories
 from collector.models import Link, Story
+from collector.sections import choose_section
 from collector.settings import Feed
 
 
@@ -21,8 +19,7 @@ def story(headline: str, source: str, summary: str = "") -> Story:
 
 def discussions(*stories: Story) -> list[Story]:
     merged = merge_duplicate_stories(list(stories))
-    mark_discussions(merged)
-    return [item for item in merged if item.section == "discussions"]
+    return [item for item in merged if is_discussion(item)]
 
 
 def test_a_warning_from_many_companies_is_one_story_with_every_source() -> None:
@@ -53,16 +50,6 @@ def test_different_discussions_are_not_combined() -> None:
     assert len(found) == 2
 
 
-def test_at_most_two_a_day_and_the_widest_covered_win() -> None:
-    stories = []
-    for number, topic in enumerate(("music rights", "robot pay", "chip exports"), start=2):
-        item = story(f"Artists protest {topic}", "A")
-        item.links = [Link(f"Source {n}", f"https://s{n}.com") for n in range(number)]
-        stories.append(item)
-    mark_discussions(stories)
-    assert [item.section == "discussions" for item in stories] == [False, True, True]
-
-
 def test_an_older_story_counts_only_when_another_source_covers_it_too() -> None:
     now = datetime(2026, 1, 5, 12, tzinfo=UTC)
 
@@ -90,7 +77,6 @@ def test_another_source_does_not_bring_a_printed_discussion_back(tmp_path: Path)
     day = date(2026, 1, 5)
     covered = story("Artists protest robot singer", "A")
     covered.links += [Link("B", "https://b.com/1"), Link("TLDR AI", "https://tldr.tech/ai/1")]
-    covered.section = "discussions"
     ordinary = story("Acme opens an office", "D")
     ordinary.links.append(Link("E", "https://e.com/1"))
     fillers = [story(f"Filler {'x' * number}", "C") for number in range(10)]
@@ -104,7 +90,7 @@ def test_another_source_does_not_bring_a_printed_discussion_back(tmp_path: Path)
     assert story_id(Story("Its own news", [Link("E", "https://e.com/1")])) not in printed
 
 
-def test_a_summary_from_another_source_cannot_relabel_a_story() -> None:
+def test_a_summary_from_another_source_cannot_make_a_story_a_discussion() -> None:
     assert not discussions(
         story("Acme releases Robot Nine", "A"),
         story("Acme releases Robot Nine", "B", summary="Backlash everywhere."),
@@ -117,28 +103,7 @@ def test_one_site_under_two_names_is_one_reporter() -> None:
         Link("Ars Technica", "https://arstechnica.com/1"),
         Link("arstechnica.com", "https://www.arstechnica.com/2"),
     ]
-    mark_discussions([item])
-    assert item.section != "discussions"
-
-
-def test_printed_discussions_leave_their_places_to_new_ones(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    stories = []
-    for topic in ("music rights", "robot pay", "chip exports"):
-        item = story(f"Artists protest {topic}", "A")
-        site = topic.replace(" ", "")
-        item.links = [Link("A", f"https://a.com/{site}"), Link("B", f"https://b.com/{site}")]
-        stories.append(item)
-    monkeypatch.setattr(job, "fetch_latest_issue", lambda day: None)
-    monkeypatch.setattr(job, "fetch_all_feeds", lambda *_: (stories, []))
-    monkeypatch.setattr(job, "check_links", lambda found: found)
-    monkeypatch.setattr(job, "add_articles", lambda found: None)
-    monkeypatch.setattr(job, "add_pictures", lambda found: None)
-    printed = {story_id(item) for item in stories[:2]}
-    now = datetime(2026, 1, 5, 12, tzinfo=UTC)
-    found, _ = job.gather_stories(now.date(), now, 36, printed)
-    assert [item.section == "discussions" for item in found] == [False, False, True]
+    assert not is_discussion(item)
 
 
 def test_an_endless_headline_is_cut() -> None:
@@ -150,3 +115,14 @@ def test_an_endless_headline_is_cut() -> None:
         [Feed("A", "a")], now - timedelta(hours=36), now, set(), lambda url: page
     )
     assert len(stories[0].headline) <= 301
+
+
+def test_a_discussion_goes_in_its_usual_section_ahead_of_single_reports() -> None:
+    item = story("Tech giants urge post-quantum encryption", "A")
+    item.links.append(Link("B", "https://b.com/1"))
+    item.section = choose_section(item.headline, "")
+    item.place_in_feed = 6  # read only for comparing
+    fillers = [story(f"Filler {'x' * number}", "C") for number in range(20)]
+    edition = arrange_edition(date(2026, 1, 5), [*fillers, item], set(), [])
+    assert edition.stories[0] is item
+    assert item.section == "policy"
