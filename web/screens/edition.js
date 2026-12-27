@@ -23,11 +23,10 @@ const fewestToSwipe = 3;
 
 /** @param {import('../types').ScreenContext} context */
 export function todayScreen({ edition, archive, notice }) {
-  const filledSections = edition.stories.map((story) => story.section);
   return `
     ${notice ? `<p class="notice-bar" role="status">${escapeText(notice)}</p>` : ''}
     ${dayBar(edition.date, archive)}
-    ${sectionStrip('today', filledSections)}
+    ${sectionStrip('today')}
     ${frontPage(edition, true)}
     <footer class="edition-end">
       <p>That’s the edition</p>

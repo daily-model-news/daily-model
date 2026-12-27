@@ -23,17 +23,15 @@ import { longDate, shortDate } from '../text.js';
 export function sectionScreen({ edition }, id, stories) {
   const isToday = (/** @type {DatedStory} */ { date }) => date === edition.date;
   const newest = stories.filter(isToday).map(({ story }) => story);
-  const older = stories.filter((item) => !isToday(item));
-  const filledSections = edition.stories.map((story) => story.section);
   return `
-    ${sectionStrip(`section-${id}`, filledSections)}
+    ${sectionStrip(`section-${id}`)}
     ${screenTitle(sectionName(id))}
     ${
-      stories.length
+      newest.length
         ? storiesInSection(newest, edition.date)
         : emptyMessage('Nothing here today', 'Try another section.')
     }
-    ${older.length ? groupHeading('Earlier') + older.map(olderRow).join('') : ''}`;
+    ${earlierStories(stories.filter((item) => !isToday(item)))}`;
 }
 
 /** The first story with a picture opens the section. @param {Story[]} stories @param {string} date */
@@ -44,6 +42,12 @@ function storiesInSection(stories, date) {
     ${opener ? wideStory(opener, date, { label: '' }) : ''}
     ${others.map((story) => storyRow(story, date, { label: '' })).join('')}`;
 }
+
+/** Its own place on the screen, so late ones can be added below today's. @param {DatedStory[]} older */
+export const earlierStories = (older) => `
+  <div data-earlier>
+    ${older.length ? groupHeading('Earlier') + older.map(olderRow).join('') : ''}
+  </div>`;
 
 /** @param {DatedStory} item */
 const olderRow = ({ story, date }) =>

@@ -67,11 +67,11 @@ async function drawStory(date, id, listRoute) {
 
 /** The stories on a list in reading order, so "next story" stays on it. @param {string} listRoute @param {string} date @returns {Promise<DatedStory[]>} */
 async function storiesOn(listRoute, date) {
-  const { kind } = readRoute(listRoute);
+  const { kind, id } = readRoute(listRoute);
   if (kind === 'saved') return listSaved();
   if (kind === 'following') return listFollowedStories();
   if (kind === 'models') return listedLaunches;
-  if (kind === 'section') return listSectionStories();
+  if (kind === 'section') return listSectionStories(id);
   const { stories } = await loadEdition(date);
   return stories.map((story) => ({ story, date }));
 }

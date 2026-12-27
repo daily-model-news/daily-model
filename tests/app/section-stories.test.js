@@ -5,7 +5,7 @@ import test from 'node:test';
 
 import { LockedError } from '../../web/lock.js';
 import { sectionScreen } from '../../web/screens/lists.js';
-import { listSectionStories, openSection } from '../../web/section-stories.js';
+import { listSectionStories, openSection, whenSectionIsFull } from '../../web/section-stories.js';
 
 /** @param {string} id @param {string} [section] */
 const story = (id, section = 'engineering') => ({
@@ -51,7 +51,7 @@ test('older stories fill a quiet section, newest first, up to five', async () =>
   });
   const stories = await result;
   assert.deepEqual(ids(stories), ['new', 'a', 'b', 'c', 'd']);
-  assert.deepEqual(listSectionStories(), stories); // "Next story" follows the same list.
+  assert.deepEqual(listSectionStories('engineering'), stories); // "Next story" follows the same list.
 
   const markup = sectionScreen(context, 'engineering', stories);
   assert.ok(markup.indexOf('Headline new') < markup.indexOf('Earlier'));
@@ -69,13 +69,38 @@ test('a full section keeps all of its stories and loads nothing more', async () 
   assert.ok(!sectionScreen(context, 'engineering', stories).includes('Earlier'));
 });
 
-test('a day that will not load is skipped, but a changed passcode is not hidden', async () => {
+test('a day that will not load or open is skipped', async () => {
   const { result } = open([], { '2026-01-07': [story('c')] });
   assert.deepEqual(ids(await result), ['c']);
 
   const context = { edition: edition('2026-01-09', []), archive, notice: '' };
-  const locked = async () => {
-    throw new LockedError('locked');
+  const damaged = async () => {
+    throw new LockedError('The key does not fit');
   };
-  await assert.rejects(openSection(context, 'engineering', locked), LockedError);
+  assert.deepEqual(await openSection(context, 'engineering', damaged), []);
+});
+
+test('today’s stories never wait for older ones, which arrive later', async () => {
+  /** @type {(value: import('../../web/types').Edition) => void} */
+  let answer = () => {};
+  const slow = () => new Promise((resolve) => (answer = resolve));
+  const oneDay = archive.slice(0, 2);
+  const context = { edition: edition('2026-01-09', [story('new')]), archive: oneDay, notice: '' };
+  assert.deepEqual(ids(await openSection(context, 'engineering', slow)), ['new']);
+
+  // Another section opened meanwhile keeps its own list.
+  const policy = {
+    ...context,
+    edition: edition('2026-01-09', [story('p', 'policy')]),
+    archive: [],
+  };
+  await openSection(policy, 'policy');
+  answer(edition('2026-01-08', [story('a')]));
+  assert.deepEqual(ids(await whenSectionIsFull('engineering')), ['new', 'a']);
+  assert.deepEqual(ids(listSectionStories('policy')), ['p']);
+});
+
+test('every section can be reached, even with nothing in it today', () => {
+  const context = { edition: edition('2026-01-09', [story('new')]), archive, notice: '' };
+  assert.match(sectionScreen(context, 'engineering', []), /href="#section-policy"/);
 });
