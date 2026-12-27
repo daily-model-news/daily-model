@@ -4,7 +4,9 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Literal
 
-Section = Literal["launches", "research", "engineering", "business", "policy", "more"]
+Section = Literal[
+    "discussions", "launches", "research", "engineering", "business", "policy", "more"
+]
 
 # working:   the page opened on the expected site
 # unchecked: the site turned our script away, which says nothing about the link itself
@@ -39,6 +41,7 @@ class Story:
     section: Section = "launches"
     is_big: bool = False
     is_from_tldr: bool = False
+    has_many_voices: bool = False  # it describes many people speaking up about something
     place_in_feed: int = 0  # 0 is the newest story from its source
     picture: Picture | None = None
     id: str = ""

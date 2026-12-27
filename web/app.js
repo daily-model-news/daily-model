@@ -28,7 +28,7 @@ import {
   olderStories,
   submitKeyword,
 } from './screens/following.js';
-import { earlierStories } from './screens/lists.js';
+import { earlierStories, olderRows } from './screens/lists.js';
 import { passcodeScreen, submitPasscode, togglePasscodeVisibility } from './screens/passcode.js';
 import { whenSectionIsFull } from './section-stories.js';
 import { pause, weekday } from './text.js';
@@ -217,10 +217,10 @@ async function addEarlierStories(route) {
   if (!place.isConnected || !context) return; // The reader has moved on.
   const today = context.edition.date;
   const older = stories.filter(({ date }) => date !== today);
-  // Usually they were all here from the start, and redrawing would lose a tap.
-  if (place.querySelectorAll('article').length !== older.length) {
-    place.outerHTML = earlierStories(older);
-  }
+  // Rows already here stay as they are, since redrawing one would lose a tap on it.
+  const shown = place.querySelectorAll('article').length;
+  if (shown) place.insertAdjacentHTML('beforeend', olderRows(older.slice(shown)));
+  else place.outerHTML = earlierStories(older);
 }
 
 const swipeRows = () => [...screenElement.querySelectorAll('.swipe-row')];

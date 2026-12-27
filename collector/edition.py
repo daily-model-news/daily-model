@@ -24,9 +24,13 @@ class EditionTooSmallError(Exception):
     """Raised instead of replacing a good edition with a nearly empty one."""
 
 
+def link_id(url: str) -> str:
+    return hashlib.sha256(url.encode()).hexdigest()[:12]
+
+
 def story_id(story: Story) -> str:
     """A short code made from the story's address, so it is the same on every run."""
-    return hashlib.sha256(main_link(story).url.encode()).hexdigest()[:12]
+    return link_id(main_link(story).url)
 
 
 def arrange_edition(
@@ -60,12 +64,22 @@ def arrange_edition(
 
 
 def recently_printed_ids(data_folder: Path, today: date) -> set[str]:
-    """Ids printed on earlier days. Today is left out, so today's edition can be rebuilt."""
+    """Ids printed on earlier days. Today is left out, so today's edition can be rebuilt.
+
+    Every source of a discussion counts, or tomorrow another one would bring it back. For other
+    stories that would let one wrongly combined story hide its sources' news for days.
+    """
     printed: set[str] = set()
     for days_ago in range(1, REPEAT_CHECK_DAYS + 1):
         path = edition_path(data_folder, today - timedelta(days=days_ago))
         if path.exists():
-            printed.update(story["id"] for story in json.loads(path.read_text())["stories"])
+            for story in json.loads(path.read_text())["stories"]:
+                printed.add(story["id"])
+                if story["section"] != "discussions":
+                    continue
+                # TLDR's issue page is shared by all of its stories.
+                links = [link for link in story["links"] if link["name"] != "TLDR AI"]
+                printed.update(link_id(link["url"]) for link in links)
     return printed
 
 

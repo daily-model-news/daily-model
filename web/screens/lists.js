@@ -46,12 +46,14 @@ function storiesInSection(stories, date) {
 /** Its own place on the screen, so late ones can be added below today's. @param {DatedStory[]} older */
 export const earlierStories = (older) => `
   <div data-earlier>
-    ${older.length ? groupHeading('Earlier') + older.map(olderRow).join('') : ''}
+    ${older.length ? groupHeading('Earlier') + olderRows(older) : ''}
   </div>`;
 
-/** @param {DatedStory} item */
-const olderRow = ({ story, date }) =>
-  storyRow(story, date, { label: '', note: ` · ${shortDate(date)}` });
+/** @param {DatedStory[]} older */
+export const olderRows = (older) =>
+  older
+    .map(({ story, date }) => storyRow(story, date, { label: '', note: ` · ${shortDate(date)}` }))
+    .join('');
 
 export function savedScreen() {
   const items = listSaved();
