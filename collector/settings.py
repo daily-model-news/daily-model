@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 # The clock the job follows. The app follows the phone's own clock.
 TIMEZONE = ZoneInfo("America/Denver")
 DATA_FOLDER = Path(__file__).parent.parent / "data"
+LOCKED_FOLDER_NAME = "locked"  # inside the data folder
 
 # Every story carries a topic, so other kinds of news can be added later.
 TOPIC = "ai"
@@ -38,6 +39,9 @@ EDITION_DUE_HOUR = 9
 
 # Stories already printed in this many past days are not printed again.
 REPEAT_CHECK_DAYS = 14
+
+# Editions are removed after this many days. Stories saved on the phone stay.
+KEEP_EDITIONS_DAYS = 365
 
 REQUEST_TIMEOUT_SECONDS = 15
 DOWNLOAD_SECONDS = 30  # for one whole download, however slowly it arrives
