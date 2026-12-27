@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "groups": [
     {
       "id": "coding",
@@ -396,7 +396,7 @@
       "overall": 160.3,
       "read_price": 0.834,
       "written_price": 2.501,
-      "is_makers_price": false
+      "is_makers_price": true
     },
     {
       "name": "Mistral 5 Flash Preview",
@@ -448,8 +448,8 @@
       "company": "zai",
       "is_open": true,
       "overall": 157.5,
-      "read_price": 1.4,
-      "written_price": 4.4,
+      "read_price": 1.19516,
+      "written_price": 4.18306,
       "is_makers_price": true
     },
     {
@@ -770,8 +770,8 @@
       "name": "GLM-5.4",
       "company": "zai",
       "is_open": true,
-      "read_price": 1.4,
-      "written_price": 4.4
+      "read_price": 1.19516,
+      "written_price": 4.18306
     },
     {
       "date": "2026-11-20",

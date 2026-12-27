@@ -1,38 +1,13 @@
 [
   {
-    "name": "Slack",
-    "stories": 9,
-    "mentions": 27
-  },
-  {
-    "name": "Dec",
+    "name": "Astra",
     "stories": 6,
-    "mentions": 16
+    "mentions": 13
   },
   {
     "name": "Glimmer",
     "stories": 5,
     "mentions": 23
-  },
-  {
-    "name": "Astra",
-    "stories": 5,
-    "mentions": 12
-  },
-  {
-    "name": "Pareto",
-    "stories": 5,
-    "mentions": 12
-  },
-  {
-    "name": "EIM",
-    "stories": 4,
-    "mentions": 44
-  },
-  {
-    "name": "ECI",
-    "stories": 4,
-    "mentions": 19
   },
   {
     "name": "Apache",
@@ -45,24 +20,9 @@
     "mentions": 6
   },
   {
-    "name": "SpaceX",
-    "stories": 4,
-    "mentions": 6
-  },
-  {
     "name": "WebDev",
     "stories": 4,
     "mentions": 5
-  },
-  {
-    "name": "Intelligence Index",
-    "stories": 4,
-    "mentions": 4
-  },
-  {
-    "name": "RTX",
-    "stories": 3,
-    "mentions": 37
   },
   {
     "name": "Helium",
@@ -70,72 +30,7 @@
     "mentions": 36
   },
   {
-    "name": "TML-Honeypot",
-    "stories": 3,
-    "mentions": 17
-  },
-  {
-    "name": "Riemann",
-    "stories": 3,
-    "mentions": 12
-  },
-  {
-    "name": "NIST",
-    "stories": 3,
-    "mentions": 10
-  },
-  {
-    "name": "ClaudeDevs",
-    "stories": 3,
-    "mentions": 9
-  },
-  {
-    "name": "SpaceXSI",
-    "stories": 3,
-    "mentions": 8
-  },
-  {
-    "name": "OPSD",
-    "stories": 3,
-    "mentions": 7
-  },
-  {
-    "name": "BFCL",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "Elo",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "MLX",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "OpenHands",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "Spanish",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "AlphaFold",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
     "name": "DNS",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "HTTP",
     "stories": 3,
     "mentions": 5
   },
@@ -145,7 +40,7 @@
     "mentions": 5
   },
   {
-    "name": "SOTA",
+    "name": "Millennium Prize Problem",
     "stories": 3,
     "mentions": 5
   },
@@ -155,52 +50,12 @@
     "mentions": 5
   },
   {
-    "name": "AINews",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Axios",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Huang",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Mandarin",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Nanda",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Navier-Stokes",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "OCR",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Riemann Hypothesis",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
     "name": "Unreal Engine",
     "stories": 3,
     "mentions": 4
   },
   {
-    "name": "ChatGPTCoding",
+    "name": "Birch",
     "stories": 3,
     "mentions": 3
   },
@@ -210,22 +65,7 @@
     "mentions": 3
   },
   {
-    "name": "CyberWarBench",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "DNA",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
     "name": "Developer Tools",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Erdős",
     "stories": 3,
     "mentions": 3
   },
@@ -235,68 +75,228 @@
     "mentions": 3
   },
   {
-    "name": "JAX",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Jensen Huang",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Korean",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "MachineLearning",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Martin Steinegger",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Navier",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "SQLite",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Samuel Marks",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "StableDiffusion",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Steinegger",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Suno",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Swinnerton-Dyer",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
     "name": "Turing",
     "stories": 3,
     "mentions": 3
+  },
+  {
+    "name": "Vals AI",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "WebGL",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "RIDs",
+    "stories": 2,
+    "mentions": 96
+  },
+  {
+    "name": "Chinchilla",
+    "stories": 2,
+    "mentions": 29
+  },
+  {
+    "name": "Hydrogen",
+    "stories": 2,
+    "mentions": 24
+  },
+  {
+    "name": "ArtificialAnlys",
+    "stories": 2,
+    "mentions": 21
+  },
+  {
+    "name": "NMR",
+    "stories": 2,
+    "mentions": 18
+  },
+  {
+    "name": "TML",
+    "stories": 2,
+    "mentions": 14
+  },
+  {
+    "name": "SemiAnalysis_",
+    "stories": 2,
+    "mentions": 13
+  },
+  {
+    "name": "ARR",
+    "stories": 2,
+    "mentions": 12
+  },
+  {
+    "name": "Freehand",
+    "stories": 2,
+    "mentions": 12
+  },
+  {
+    "name": "TPP",
+    "stories": 2,
+    "mentions": 12
+  },
+  {
+    "name": "TML-DestructiveActions",
+    "stories": 2,
+    "mentions": 11
+  },
+  {
+    "name": "ValsAI",
+    "stories": 2,
+    "mentions": 11
+  },
+  {
+    "name": "AECI",
+    "stories": 2,
+    "mentions": 10
+  },
+  {
+    "name": "Standard Model",
+    "stories": 2,
+    "mentions": 9
+  },
+  {
+    "name": "TML-SafeAgent",
+    "stories": 2,
+    "mentions": 8
+  },
+  {
+    "name": "Bookface",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Friedman",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Hacker News",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "OpenAIDevs",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Stripe",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "teortaxesTex",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Basalt Ogre",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "EpochAIResearch",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "TML-SimUser",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "Anduril",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "AnthropicAI",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Carbon",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Daybreak Blue",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Fairwind Program",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "FrontierCode",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "GPQA",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "ICLR",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "QAD",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "UncheatableEval",
+    "stories": 2,
+    "mentions": 5
+  },
+  {
+    "name": "Advent Day",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "AtomicChat",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "CERN",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Cyber Verification Program",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Financial Services",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Gated DeltaNet",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Jacobian",
+    "stories": 2,
+    "mentions": 4
+  },
+  {
+    "name": "Last Theorem",
+    "stories": 2,
+    "mentions": 4
   }
 ]
