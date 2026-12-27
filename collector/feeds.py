@@ -10,11 +10,18 @@ from typing import Any
 
 import feedparser
 
+from collector.discussions import has_many_voices, is_discussion
 from collector.edition import story_id
 from collector.log import note
 from collector.models import Link, Story
 from collector.sections import choose_section
-from collector.settings import FEEDS, SHORTEST_ARTICLE, STORIES_PER_FEED, Feed
+from collector.settings import (
+    EXTRA_DISCUSSIONS_PER_FEED,
+    FEEDS,
+    SHORTEST_ARTICLE,
+    STORIES_PER_FEED,
+    Feed,
+)
 from collector.text import clean_url, paragraphs, plain_text, shorten
 from collector.web import download_or_fail
 
@@ -24,6 +31,7 @@ MENTIONS_AI = re.compile(
     re.I,
 )
 LONGEST_SUMMARY = 600
+LONGEST_HEADLINE = 300  # comparing endless ones would hold up the whole edition
 
 
 def fetch_all_feeds(
@@ -73,10 +81,18 @@ def read_feed(
     stories = [story for _, entry in recent if (story := read_entry(feed, entry))]
     # Printed ones go before counting, or a new day would start with almost nothing.
     stories = [story for story in stories if story_id(story) not in printed_ids]
-    stories = stories[:STORIES_PER_FEED]
     for place, story in enumerate(stories):
         story.place_in_feed = place
-    return stories
+    # A discussion may be older news here and fresh elsewhere, so a few more are compared.
+    extra = [story for story in stories[STORIES_PER_FEED:] if story.has_many_voices]
+    return stories[:STORIES_PER_FEED] + extra[:EXTRA_DISCUSSIONS_PER_FEED]
+
+
+def leave_out_extra(stories: list[Story]) -> list[Story]:
+    """Drops the extra stories that turned out not to be a widely covered discussion."""
+    return [
+        story for story in stories if story.place_in_feed < STORIES_PER_FEED or is_discussion(story)
+    ]
 
 
 def published_at(entry: Any) -> datetime | None:
@@ -85,7 +101,7 @@ def published_at(entry: Any) -> datetime | None:
 
 
 def read_entry(feed: Feed, entry: Any) -> Story | None:
-    headline = plain_text(entry.get("title", ""))
+    headline = shorten(plain_text(entry.get("title", "")), LONGEST_HEADLINE)
     try:
         url = clean_url(entry.get("link", ""))
     except ValueError:  # One malformed link shouldn't cost the whole feed.
@@ -108,4 +124,5 @@ def read_entry(feed: Feed, entry: Any) -> Story | None:
         article_source=feed.name if article else "",
         section=choose_section(headline, summary),
         links=[Link(feed.name, url)],
+        has_many_voices=has_many_voices(headline, summary),
     )

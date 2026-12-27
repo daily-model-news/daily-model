@@ -11,7 +11,11 @@ import { pause } from './text.js';
 
 const fewestStories = 5;
 const mostDaysBack = 14;
-const longestWait = 200; // milliseconds, enough for editions this phone has already opened
+const daysAtOnce = 4; // usually enough to fill a section, without loading them all
+// In milliseconds. The first is enough for editions already opened, and too short for the app to
+// show a placeholder. See startMovingWithin in app.js.
+const longestWait = 30;
+const longestLoad = 5_000;
 
 // What each section last showed, so "next story" can follow it.
 /** @type {Map<string, DatedStory[]>} */
@@ -45,15 +49,20 @@ export async function whenSectionIsFull(id) {
 /** @param {DatedStory[]} stories @param {ScreenContext} context @param {string} id @param {(date: string) => Promise<import('./types').Edition>} load */
 async function addOlderStories(stories, { edition, archive }, id, load) {
   const older = archive.filter(({ date }) => date < edition.date).slice(0, mostDaysBack);
-  for (const { date } of older) {
+  for (let start = 0; start < older.length; start += daysAtOnce) {
     if (stories.length >= fewestStories) return;
-    try {
+    // One day that won't load or open shouldn't hide the others. Today's edition has already
+    // shown that the passcode is right.
+    const days = await Promise.allSettled(
+      older
+        .slice(start, start + daysAtOnce)
+        .map(({ date }) => Promise.race([load(date), pause(longestLoad)])),
+    );
+    for (const day of days) {
+      if (day.status === 'rejected' || !day.value) continue;
       const known = new Set(stories.map(({ story }) => story.id));
-      const more = storiesIn(await load(date), id).filter(({ story }) => !known.has(story.id));
+      const more = storiesIn(day.value, id).filter(({ story }) => !known.has(story.id));
       stories.push(...more.slice(0, fewestStories - stories.length));
-    } catch {
-      // One day that won't load or open shouldn't hide the others. Today's edition has already
-      // shown that the passcode is right.
     }
   }
 }

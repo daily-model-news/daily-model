@@ -23,6 +23,7 @@ model facts → collector/ → data/models/models.json ────────�
 | The shape of the data | `collector/models.py`, and `web/types.d.ts`, which must match it |
 | Reading a source | `collector/tldr.py`, `collector/feeds.py`, `collector/articles.py` |
 | Choosing and ordering stories | `collector/big_stories.py`, `merge.py`, `sections.py`, `edition.py` |
+| What many people are talking about | `collector/discussions.py`, and the looser match in `collector/merge.py` |
 | Opening web pages safely | `collector/web.py`, `collector/links.py`, `collector/pictures.py` |
 | The passcode lock | `collector/lock.py` and `web/lock.js`, which must match; `collector/vault.py` |
 | Which screen shows | `web/routes.js`, then `web/draw-screen.js`; `web/app.js` puts it on display |

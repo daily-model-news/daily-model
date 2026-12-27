@@ -22,6 +22,11 @@ TLDR_MAX_AGE_DAYS = 3
 STORIES_PER_FEED = 3
 STORIES_BEYOND_TLDR = 15
 
+# Something many people are talking about needs at least this many sites reporting it.
+FEWEST_DISCUSSION_SOURCES = 2
+# Older stories read from each feed, only to see whether several sources cover a discussion.
+EXTRA_DISCUSSIONS_PER_FEED = 5
+
 # Every edition has at least this many. Fewer, even after looking a week back, means that
 # something is wrong, so the edition isn't saved.
 FEWEST_STORIES = 10

@@ -7,6 +7,7 @@ from datetime import date, timedelta
 import feedparser
 from bs4 import BeautifulSoup, Tag
 
+from collector.discussions import has_many_voices
 from collector.models import Link, Section, Story, TldrIssue
 from collector.sections import choose_section
 from collector.settings import TLDR_FEED, TLDR_MAX_AGE_DAYS
@@ -87,4 +88,5 @@ def read_story(article: Tag, heading: str, issue_url: str) -> Story | None:
         section=choose_section(headline, summary, SECTION_FOR_HEADING.get(heading)),
         links=[Link(site_name(source_url), source_url), Link("TLDR AI", issue_url)],
         is_from_tldr=True,
+        has_many_voices=has_many_voices(headline, summary),
     )

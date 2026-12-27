@@ -32,7 +32,7 @@ from collector.edition import (
     recently_printed_ids,
     save_edition,
 )
-from collector.feeds import fetch_all_feeds
+from collector.feeds import fetch_all_feeds, leave_out_extra
 from collector.links import check_links
 from collector.log import note
 from collector.merge import merge_duplicate_stories
@@ -106,7 +106,8 @@ def gather_stories(
 
     feed_stories, failed_feeds = fetch_all_feeds(now, max_age_hours, printed_ids)
     stories = merge_duplicate_stories((issue.stories if issue else []) + feed_stories)
-    stories = check_links(stories)
+    # A broken link can leave an extra story with too few sources, so it is asked again.
+    stories = leave_out_extra(check_links(leave_out_extra(stories)))
     add_articles(stories)
     add_pictures(stories)
     return stories, unavailable + failed_feeds
