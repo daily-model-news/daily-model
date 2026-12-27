@@ -11,7 +11,6 @@ from cryptography.exceptions import InvalidTag
 from collector.edition import arrange_edition, save_edition
 from collector.lock import (
     KEY_ROUNDS,
-    PASSCODE_SETTING,
     LockSettings,
     PasscodeError,
     check_strength,
@@ -22,6 +21,7 @@ from collector.lock import (
     unlock,
 )
 from collector.models import Link, Story
+from collector.secret_shapes import PASSCODE_SETTING
 from collector.site import build_site
 from collector.vault import change_passcode, lock_editions, unlock_editions
 
@@ -65,7 +65,7 @@ def test_short_passcodes_are_refused(monkeypatch: pytest.MonkeyPatch) -> None:
 def make_data(folder: Path) -> None:
     stories = [
         Story(f"Secretheadline {number}", [Link("News", f"https://news.com/{number}")])
-        for number in range(6)
+        for number in range(10)
     ]
     save_edition(arrange_edition(date(2026, 1, 5), stories, set(), []), folder)
 

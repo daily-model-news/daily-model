@@ -58,3 +58,66 @@ class Edition:
     stories: list[Story]
     lead_id: str
     unavailable_sources: list[str]
+
+
+# The Models tab. These match the shapes in web/types.d.ts.
+
+
+@dataclass
+class RankedModel:
+    name: str
+    company: str  # the id of a Company in settings.py
+    is_open: bool  # anyone may download it
+    score: int  # out of 100
+    tests: int
+
+
+@dataclass
+class RankedGroup:
+    id: str
+    name: str
+    covers: str
+    test_count: int
+    ranked: list[RankedModel]  # each company's best, highest first
+    too_new: list[str]  # leading models that haven't taken enough of these tests
+
+
+@dataclass
+class PricedModel:
+    name: str
+    company: str
+    is_open: bool
+    overall: float
+    read_price: float  # dollars per million tokens
+    written_price: float
+    is_makers_price: bool
+
+
+@dataclass
+class RecordScore:
+    """A model that had the best overall score when it came out."""
+
+    date: str
+    name: str
+    company: str
+    overall: float
+
+
+@dataclass
+class NewModel:
+    date: str
+    name: str
+    company: str
+    is_open: bool
+    read_price: float | None
+    written_price: float | None
+
+
+@dataclass
+class ModelReport:
+    updated: str  # the day anything last changed
+    groups: list[RankedGroup]
+    priced: list[PricedModel]
+    best_records: list[RecordScore]
+    open_records: list[RecordScore]
+    newest: list[NewModel]

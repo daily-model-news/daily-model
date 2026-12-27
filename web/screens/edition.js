@@ -31,7 +31,7 @@ export function todayScreen({ edition, archive, notice }) {
     ${frontPage(edition, true)}
     <footer class="edition-end">
       <p>That’s the edition</p>
-      <small>The next one arrives in the morning.</small><br>
+      <small>The next one opens at midnight, and fills up by morning.</small><br>
       <a class="text-link" href="#archive">Past editions</a>
     </footer>`;
 }

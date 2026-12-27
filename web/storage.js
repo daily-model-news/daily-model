@@ -1,8 +1,9 @@
-/* This phone's database (IndexedDB). It holds saved stories, interests and the key to the news. */
+/* This phone's database (IndexedDB). It holds saved and read stories, interests and the key
+ * to the news. */
 
 const databaseName = 'daily-model';
 // Raise this number whenever a store is added, so phones create it.
-const databaseVersion = 3;
+const databaseVersion = 4;
 
 /** @returns {Promise<IDBDatabase>} */
 function openDatabase() {
@@ -18,6 +19,9 @@ function openDatabase() {
       if (!existing.contains('interests')) {
         request.result.createObjectStore('interests', { keyPath: 'id' });
       }
+      if (!existing.contains('read-stories')) {
+        request.result.createObjectStore('read-stories', { keyPath: 'id' });
+      }
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
@@ -27,7 +31,7 @@ function openDatabase() {
 /**
  * Runs one database action and waits until it is safely stored.
  * @template Result
- * @param {'saved-stories' | 'keys' | 'interests'} storeName
+ * @param {'saved-stories' | 'keys' | 'interests' | 'read-stories'} storeName
  * @param {IDBTransactionMode} mode
  * @param {(store: IDBObjectStore) => IDBRequest<Result>} action
  * @returns {Promise<Result>}

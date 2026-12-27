@@ -3,6 +3,7 @@
  *
  *   #today  #following  #saved  #archive  #choose
  *   #following-openai
+ *   #models  #models-reasoning  #models-cost  #models-new
  *   #section-research
  *   #edition-2026-12-24
  *   #story-2026-12-24-<story id>
@@ -21,6 +22,8 @@ export function readRoute(route) {
   if (section) return { kind: 'section', date: '', id: section[1] ?? '' };
   const interest = route.match(/^following-(.+)$/);
   if (interest) return { kind: 'following', date: '', id: interest[1] ?? '' };
+  const models = route.match(/^models(?:-(\w+))?$/);
+  if (models) return { kind: 'models', date: '', id: models[1] ?? '' };
   const isKnown = ['following', 'saved', 'archive', 'choose'].includes(route);
   return { kind: isKnown ? route : 'today', date: '', id: '' };
 }
@@ -30,5 +33,8 @@ export function labelFor(route) {
   const { kind, date, id } = readRoute(route);
   if (kind === 'section') return sectionName(id);
   if (kind === 'edition') return shortDate(date);
-  return { following: 'Following', saved: 'Saved', archive: 'Past editions' }[kind] ?? 'Today';
+  return (
+    { following: 'Following', models: 'Models', saved: 'Saved', archive: 'Past editions' }[kind] ??
+    'Today'
+  );
 }

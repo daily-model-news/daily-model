@@ -57,6 +57,8 @@
   --page-margin: 20px;
 
   --touch-target: 44px;
+  --read-mark: 3px;
+
   /* Movement: a quick answer to a touch, and a longer glide between screens */
   --motion: 160ms ease-out;
   --motion-time: 300ms;

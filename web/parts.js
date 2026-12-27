@@ -1,6 +1,7 @@
 /* The design system's components as markup. Styles are in design/components.css. */
 
 import { icon } from './design/icons.js';
+import { isRead } from './read-stories.js';
 import { isSaved } from './saved-stories.js';
 import { escapeText, safeUrl } from './text.js';
 
@@ -56,11 +57,14 @@ export const pictureOf = (story, className, loading = 'lazy') =>
 
 /** @param {Story} story @param {string} date */
 const headlineLink = (story, date) =>
-  `<a href="${storyRoute(story, date)}">${escapeText(story.headline)}</a>`;
+  `<a href="${storyRoute(story, date)}">${escapeText(story.headline)}${isRead(story.id) ? '<span class="for-voiceover"> (read)</span>' : ''}</a>`;
+
+/** A story that has been opened gets a thin blue line on its left. @param {Story} story */
+const readMark = (story) => (isRead(story.id) ? 'is-read' : '');
 
 /** The day's main story, and the only one in a list with a subtitle. @param {Story} story @param {string} date */
 export const leadStory = (story, date) => `
-  <article class="lead-story">
+  <article class="lead-story ${readMark(story)}">
     ${pictureOf(story, 'wide-picture', 'eager')}
     ${labelAbove(sectionName(story.section))}
     <h2 class="lead-story__headline">${headlineLink(story, date)}</h2>
@@ -75,7 +79,7 @@ export const leadStory = (story, date) => `
 
 /** A big story: a picture across the page, and a headline. @param {Story} story @param {string} date @param {RowOptions} [options] */
 export const wideStory = (story, date, { label = sectionName(story.section), note } = {}) => `
-  <article class="story-row">
+  <article class="story-row ${readMark(story)}">
     ${pictureOf(story, 'wide-picture')}
     ${labelAbove(label)}
     <h3 class="story-row__headline story-row__headline--large">${headlineLink(story, date)}</h3>
@@ -84,7 +88,7 @@ export const wideStory = (story, date, { label = sectionName(story.section), not
 
 /** A smaller story: a headline, with its picture on the right. @param {Story} story @param {string} date @param {RowOptions} [options] */
 export const storyRow = (story, date, { label = sectionName(story.section), note } = {}) => `
-  <article class="story-row">
+  <article class="story-row ${readMark(story)}">
     <div class="story-row__body">
       <div class="story-row__words">
         ${labelAbove(label)}
@@ -101,7 +105,7 @@ export const swipeRow = (stories, date) => `
     ${stories
       .map(
         (story) => `
-          <article class="story-card">
+          <article class="story-card ${readMark(story)}">
             ${pictureOf(story, 'wide-picture')}
             <h3 class="story-row__headline">${headlineLink(story, date)}</h3>
             ${sourceLine(story, date)}
@@ -123,6 +127,17 @@ export const strip = (label, links, currentRoute) => `
       .map(({ route, name }) => {
         const current = route === currentRoute ? 'aria-current="page"' : '';
         return `<a class="section-strip__link" href="#${escapeText(route)}" ${current}>${escapeText(name)}</a>`;
+      })
+      .join('')}
+  </nav>`;
+
+/** Choices within a screen, on one line. @param {string} label @param {{route: string, name: string}[]} links @param {string} currentRoute */
+export const pills = (label, links, currentRoute) => `
+  <nav class="pill-row" aria-label="${label}">
+    ${links
+      .map(({ route, name }) => {
+        const current = route === currentRoute ? 'aria-current="page"' : '';
+        return `<a class="pill" href="#${escapeText(route)}" ${current}><span>${escapeText(name)}</span></a>`;
       })
       .join('')}
   </nav>`;

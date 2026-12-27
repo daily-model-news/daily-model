@@ -7,8 +7,10 @@ It needs no passcode, because collector/vault.py has already locked the editions
 import hashlib
 import json
 import shutil
+from dataclasses import asdict
 from pathlib import Path
 
+from collector.model_check import ReportError, read_report, report_path
 from collector.settings import DATA_FOLDER
 from collector.vault import LOCKED_FOLDER_NAME
 
@@ -32,6 +34,17 @@ def build_site(data_folder: Path = DATA_FOLDER, site_folder: Path = SITE_FOLDER)
     fill_in_service_worker(site_folder, app_files)
     # Only locked copies are taken. Readable editions stay in the data folder.
     shutil.copytree(data_folder / LOCKED_FOLDER_NAME, site_folder / "data")
+    publish_model_report(data_folder, site_folder)
+
+
+def publish_model_report(data_folder: Path, site_folder: Path) -> None:
+    """Writes out only what passed the checks, rather than copying a file from the internet."""
+    try:
+        report = read_report(report_path(data_folder))
+    except ReportError as problem:
+        print(f"The Models tab was left out: {problem}")
+        return
+    (site_folder / "data" / "models.json").write_text(json.dumps(asdict(report)) + "\n")
 
 
 def choose_left_out_files(folder: str, names: list[str]) -> set[str]:

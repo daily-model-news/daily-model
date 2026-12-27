@@ -8,7 +8,7 @@ This follows one edition from the sources to the phone.
 |---|---|---|
 | Read TLDR | `tldr.py` | Finds the latest issue and reads each story, its summary and its link. Sponsored items are left out. An issue more than 3 days old is ignored |
 | Find big stories | `big_stories.py` | Splits TLDR's issue headline at the commas and matches each part to a story |
-| Read the feeds | `feeds.py` | Reads the other sources, keeping stories from the last 36 hours that weren't in an earlier edition |
+| Read the feeds | `feeds.py` | Reads the other sources, keeping recent stories that weren't in an earlier edition |
 | Combine | `merge.py` | Joins stories that share a link or most of their headline words |
 | Check links | `links.py` | Opens every link. See below |
 | Bring in articles | `articles.py` | Opens each TLDR link and picks out the full article. See below |
@@ -16,6 +16,16 @@ This follows one edition from the sources to the phone.
 | Arrange | `edition.py` | Ranks stories, leaves out those from earlier days, and saves the edition |
 
 `sections.py` chooses a story's section from its words. `models.py` describes the data.
+
+### Every day has an edition
+
+- **It's ready before midnight.** From 5 PM Mountain Time, the job prepares *tomorrow's* edition. The phone
+  keeps it, and shows it when midnight comes on its own clock. The morning's runs then add to it.
+- **It's never nearly empty.** An edition needs at least 10 stories. On a quiet day the script starts again
+  with news from the last 3 days, then the last 7. Nothing printed before is repeated.
+
+The numbers are `FEWEST_STORIES`, `NEWS_MAX_AGES` and `NEXT_EDITION_HOUR` in `settings.py`. From Europe eastward,
+midnight comes before 5 PM Mountain Time, so a new edition would open a few hours into the day.
 
 ### What the link check decides
 
@@ -66,12 +76,35 @@ After locking, the job lists names in the last 14 editions that `web/glossary.js
 them to `data/new-names.json`. It goes by how names are written, so people and places slip in. The cloud
 tasks in [ai-checks.md](ai-checks.md) turn the useful ones into explanations for a person to approve.
 
+### Facts for the Models tab (`python -m collector.model_report`)
+
+No AI is involved. Each run downloads two public files and works out everything the tab shows:
+
+| File | What it does |
+|---|---|
+| `model_sources.py` | Downloads test results from Epoch AI, and prices and release dates from models.dev |
+| `model_scores.py` | Ranks models in each group of tasks, and finds which model held the record when |
+| `model_prices.py` | Matches models to prices, and lists new releases |
+| `model_report.py` | Puts it together and saves `data/models/models.json`, only if something changed |
+| `model_check.py` | Refuses a report with anything unexpected in it, both here and again before publishing |
+
+- **Overall score:** Epoch AI's own, called the Epoch Capabilities Index.
+- **Score for a group of tasks:** ours. Every test has its own scale, so for each test we take the share of
+  other leading models that a model beats, and average those. One middling result is added, so two lucky tests
+  can't beat six good ones. A model needs two tests to be ranked.
+- **Price:** the maker's own. If the maker lists none, it's the commonest price among resellers, and says so.
+- **Limited models,** which only chosen customers may use, are left out.
+- These facts are public, so they aren't locked.
+- The container works on a copy. `python -m collector.model_check` brings the new facts back only if they pass,
+  so a damaged or hostile file can't replace the good ones or stop the news.
+
 ## 3. Publishing (`.github/workflows/daily.yml`)
 
-GitHub runs the job at 17 minutes past midnight, 1, 3, 5, 7, 9 and 11 AM, and 1 PM, São Paulo time. GitHub
-often starts runs late or skips them, which is why there are so many. The first edition after midnight is
-short, and grows when TLDR arrives in the morning. Each run unlocks past editions,
-collects the news, locks the result, saves it to the repository, and publishes the site.
+GitHub runs the job on its own computers, so yours can be off. It starts at 17 minutes past 3, 4, 5, 6, 7 and
+9 AM, and 5, 6, 7 and 9 PM, Mountain Time. GitHub often starts runs late or skips them, which is why there are
+so many. An edition starts short in the evening, and grows when TLDR arrives in the morning. Each run updates the
+Models tab, unlocks past editions, collects the news, locks the result, saves it to the repository, and
+publishes the site.
 `python -m collector.site` puts the app and the locked editions together in `site/`. The app's version
 is made from its files' contents, so phones update whenever any file changes.
 
@@ -81,6 +114,7 @@ The work is split so that a hostile web page has nothing to steal:
 
 | Part | Can read web pages | Can see the passcode | Can change the site |
 |---|---|---|---|
+| Sealed container that updates the Models tab, before anything is unlocked | Yes | No | No |
 | Sealed container that collects the news | Yes | No | No |
 | Lock and save | No | Yes | Saves locked editions |
 | Publish | No | No | Yes |
@@ -106,6 +140,9 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
 - The app opens from the phone's own copy, then checks for newer news and redraws only if there is some.
   Pictures load as you scroll near them, and long lists are drawn the same way.
 - Arrows beside the date lead to the days on either side. The day before is loaded ahead of time.
+- `read-stories.js` remembers which stories were opened, on this phone only. Lists mark them with a blue line.
+- `models.js` loads the facts for the Models tab, and `screens/models.js` draws them. `charts.js` draws the
+  charts, and `label-places.js` finds a place for every name so that none overlap.
 - `saved-stories.js` stores a full copy of each saved story on the phone.
 - Following gathers stories about chosen companies and keywords. `interests.js` keeps the choices on the
   phone, and they never leave it. `matching.js` looks for the words in a story's headline, summary and
@@ -121,7 +158,8 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
 |---|---|
 | A source is down | It's skipped, and listed in the edition's `unavailable_sources` |
 | TLDR is down | The other sources fill the edition |
-| Fewer than 5 new stories | Nothing is saved, and the last edition stays up. From 11 AM, a day without an edition counts as a failed run |
+| Fewer than 10 new stories in a week | Nothing is saved, and the last edition stays up. From 9 AM Mountain Time, a day without an edition counts as a failed run |
+| Epoch AI or models.dev is down, or changes its files | The Models tab keeps its last good facts |
 | The script runs twice | The same day's edition is updated, never duplicated |
 | TLDR is down on a later run | The fuller edition from the earlier run is kept |
 | GitHub skips a run | The next one that day repairs it |

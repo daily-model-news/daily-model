@@ -59,7 +59,7 @@ def test_tldr_stories_are_not_combined_for_sharing_an_issue_page() -> None:
 def test_big_stories_come_first_and_one_with_a_picture_leads() -> None:
     plain_big, pictured_big = story("big-1", True, True), story("big-2", True, True)
     pictured_big.picture = Picture("https://news.com/p.jpg", 1200, 630, "News")
-    stories = [*many(4), story("tldr", True), plain_big, pictured_big]
+    stories = [*many(8), story("tldr", True), plain_big, pictured_big]
     edition = arrange_edition(MONDAY, stories, set(), [])
     assert [item.headline for item in edition.stories[:3]] == ["big-1", "big-2", "tldr"]
     assert edition.lead_id == pictured_big.id
@@ -67,20 +67,20 @@ def test_big_stories_come_first_and_one_with_a_picture_leads() -> None:
 
 def test_a_nearly_empty_edition_is_refused() -> None:
     with pytest.raises(EditionTooSmallError):
-        arrange_edition(MONDAY, many(4), set(), [])
+        arrange_edition(MONDAY, many(9), set(), [])
 
 
 def test_running_twice_gives_the_same_edition(tmp_path: Path) -> None:
     for _ in range(2):
         printed = recently_printed_ids(tmp_path, MONDAY)
-        save_edition(arrange_edition(MONDAY, many(6), printed, []), tmp_path)
-    assert [line["story_count"] for line in list_archive(tmp_path)] == [6]
+        save_edition(arrange_edition(MONDAY, many(12), printed, []), tmp_path)
+    assert [line["story_count"] for line in list_archive(tmp_path)] == [12]
 
 
 def test_the_archive_keeps_old_editions_and_news_is_not_repeated(tmp_path: Path) -> None:
-    save_edition(arrange_edition(MONDAY, many(6), set(), []), tmp_path)
+    save_edition(arrange_edition(MONDAY, many(12), set(), []), tmp_path)
     printed = recently_printed_ids(tmp_path, TUESDAY)
-    tuesday = arrange_edition(TUESDAY, many(6) + many(5, "new"), printed, [])
+    tuesday = arrange_edition(TUESDAY, many(12) + many(10, "new"), printed, [])
     save_edition(tuesday, tmp_path)
     assert all(item.headline.startswith("new") for item in tuesday.stories)
     assert [line["date"] for line in list_archive(tmp_path)] == ["2026-01-06", "2026-01-05"]
@@ -122,8 +122,8 @@ def test_every_source_is_heard_before_any_source_repeats() -> None:
 
 
 def test_a_rerun_without_tldr_does_not_replace_a_fuller_edition(tmp_path: Path) -> None:
-    full = arrange_edition(MONDAY, [*many(5), story("tldr", True)], set(), [])
-    without_tldr = arrange_edition(MONDAY, many(9), set(), ["TLDR AI"])
+    full = arrange_edition(MONDAY, [*many(9), story("tldr", True)], set(), [])
+    without_tldr = arrange_edition(MONDAY, many(12), set(), ["TLDR AI"])
     assert not is_poorer_than_saved(full, tmp_path)
     save_edition(full, tmp_path)
     assert is_poorer_than_saved(without_tldr, tmp_path)

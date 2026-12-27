@@ -20,6 +20,8 @@ test('reads each kind of address', () => {
   });
   assert.equal(readRoute('edition-2026-01-05').kind, 'edition');
   assert.equal(readRoute('section-research').id, 'research');
+  assert.deepEqual(readRoute('models-cost'), { kind: 'models', date: '', id: 'cost' });
+  assert.equal(readRoute('models').kind, 'models');
   assert.equal(readRoute('../../secrets').kind, 'today');
   assert.equal(labelFor('section-research'), 'Research');
 });
@@ -59,6 +61,9 @@ test('each tap moves in the direction it leads', () => {
   assert.equal(movementBetween('today', 'section-launches'), 'next');
   assert.equal(movementBetween('section-research', 'section-launches'), 'previous');
   assert.equal(movementBetween('saved', 'today'), 'previous');
+  assert.equal(movementBetween('models', 'models-cost'), 'next');
+  assert.equal(movementBetween('models-new', 'models-cost'), 'previous');
+  assert.equal(movementBetween('models-cost', 'saved'), 'next');
   assert.equal(movementBetween('edition-2026-01-05', 'archive'), 'back');
   assert.equal(movementBetween('today', 'edition-2026-01-05'), 'previous');
   assert.equal(movementBetween('edition-2026-01-04', 'edition-2026-01-05'), 'next');

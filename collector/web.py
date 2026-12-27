@@ -140,14 +140,14 @@ def is_public_site(host: str) -> bool:
     return all(ipaddress.ip_address(entry[4][0]).is_global for entry in found)
 
 
-def download_or_fail(url: str) -> bytes:
+def download_or_fail(url: str, largest_bytes: int = LARGEST_DOWNLOAD_BYTES) -> bytes:
     """Downloads a page and treats an error page as a failure. Tries twice."""
     try:
-        page = download(url)
+        page = download(url, largest_bytes)
     except UnsafeAddressError:
         raise
     except DownloadError:
-        page = download(url)
+        page = download(url, largest_bytes)
     if page.status != 200:
         raise DownloadError(f"the site answered {page.status}")
     return page.content

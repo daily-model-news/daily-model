@@ -161,6 +161,51 @@ button {
   content: '';
 }
 
+/* Read mark: a thin blue line in the margin of a story that has been opened */
+
+.is-read {
+  position: relative;
+}
+
+.is-read::before {
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-3);
+  left: calc(var(--space-3) * -1);
+  border-left: var(--read-mark) solid var(--color-accent);
+  content: '';
+}
+
+.lead-story.is-read::before {
+  left: calc(var(--page-margin) - var(--space-3));
+}
+
+/* Between cards there is already a line, which turns blue. */
+.story-card.is-read::before {
+  top: 0;
+}
+
+.story-card + .story-card.is-read::before {
+  bottom: 0;
+  left: calc(var(--read-mark) / -2);
+}
+
+.model-row.is-read::before {
+  top: var(--space-3);
+}
+
+/* Words only VoiceOver says */
+
+.for-voiceover {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Lead story */
 
 .lead-story {
@@ -690,7 +735,7 @@ button {
 
 .bottom-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding-bottom: env(safe-area-inset-bottom, 0);
   border-top: 1px solid var(--color-rule);
   background: var(--color-page);
@@ -703,7 +748,7 @@ button {
   min-height: 56px;
   padding-block: var(--space-2);
   color: var(--color-secondary);
-  font-size: var(--text-label);
+  font-size: min(var(--text-label), 3.6vw); /* four words must fit side by side */
   font-weight: 500;
 }
 
@@ -764,6 +809,7 @@ button {
   padding: var(--space-6) var(--page-margin) var(--space-4);
   font: 700 var(--text-lead) / 1.1 var(--font-reading);
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 /* A title with a link on the right */
@@ -928,4 +974,341 @@ button {
 
 .opening__cursor {
   fill: var(--color-accent);
+}
+
+/* Pills: choices within a screen, always on one line. The space around each can be tapped too. */
+
+.pill-row {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--page-margin) 0;
+  scrollbar-width: none;
+}
+
+.pill-row::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: var(--text-label);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.pill span {
+  flex: 1;
+  padding: calc(var(--space-2) - 2px) var(--space-2);
+  border: 1px solid var(--color-secondary);
+  border-radius: 100px;
+  color: var(--color-secondary);
+  text-align: center;
+}
+
+.pill[aria-current] span {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-page);
+}
+
+/* Models: a symbol, a name with a line below, and a number */
+
+.company-symbol {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: currentColor;
+}
+
+.model-list {
+  margin: 0 var(--page-margin);
+  padding: 0;
+  list-style: none;
+}
+
+.model-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: 52px;
+  padding-block: var(--space-3);
+}
+
+.model-list > li + li {
+  border-top: 1px solid var(--color-rule);
+}
+
+.model-row__words small {
+  display: block;
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.model-row__name {
+  font: 600 var(--text-brief) / 1.25 var(--font-reading);
+  overflow-wrap: anywhere;
+}
+
+.model-row__number {
+  font: 600 var(--text-headline) / 1.2 var(--font-reading);
+  font-variant-numeric: tabular-nums;
+}
+
+.model-row > .icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--color-secondary);
+}
+
+/* The mark never ends up alone on a line, away from the name. */
+.open-mark {
+  margin-left: 0.3em;
+  color: var(--color-accent);
+}
+
+.stays-together {
+  white-space: nowrap;
+}
+
+.open-mark .icon {
+  width: 0.9em;
+  height: 0.9em;
+  stroke-width: 2;
+  vertical-align: -0.08em;
+}
+
+.score-bar {
+  grid-column: 2 / -1;
+  width: 100%;
+  height: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.score-bar__track {
+  fill: var(--color-rule);
+}
+
+.score-bar__fill {
+  fill: var(--color-text);
+}
+
+.score-bar__fill.is-open {
+  fill: var(--color-accent);
+}
+
+.day-heading {
+  margin: var(--space-6) var(--page-margin) 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-text);
+  font: 650 var(--text-label) / 1.5 var(--font-interface);
+}
+
+/* Charts: blue is for open models, and the text color is for everything else */
+
+.chart {
+  display: block;
+  width: calc(100% - 2 * var(--page-margin));
+  height: auto;
+  margin: var(--space-3) var(--page-margin) 0;
+  font-family: var(--font-interface);
+}
+
+.chart__scale {
+  fill: var(--color-secondary);
+}
+
+/* A thin edge in the page's color keeps the lines behind from running through a name. */
+.chart__name {
+  fill: var(--color-text);
+  font-weight: 550;
+  paint-order: stroke;
+  stroke: var(--color-page);
+  stroke-width: 4px;
+}
+
+.chart__rule {
+  stroke: var(--color-rule);
+}
+
+.chart__pointer {
+  stroke: var(--color-secondary);
+}
+
+.chart__dot {
+  fill: var(--color-text);
+}
+
+/* A ring as well as a color, for readers who can't tell the colors apart. */
+.chart__dot.is-open {
+  fill: var(--color-page);
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.chart__line {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.chart__line.is-open {
+  stroke: var(--color-accent);
+}
+
+.chart-note {
+  margin: calc(var(--space-2) * -1) var(--page-margin) 0;
+  color: var(--color-secondary);
+  font: 400 var(--text-summary) / 1.45 var(--font-reading);
+}
+
+.group-heading + .chart-note {
+  margin-top: 0;
+}
+
+.chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-3) var(--page-margin) 0;
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+.chart-key .open-mark {
+  margin-left: 0;
+}
+
+.chart-key .open-mark .icon {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.2em;
+}
+
+.chart-key + .model-list {
+  margin-top: var(--space-2);
+}
+
+.key-dot,
+.key-line {
+  display: inline-block;
+  margin-right: var(--space-2);
+  vertical-align: middle;
+}
+
+.key-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.key-line {
+  width: var(--space-4);
+  border-top: 2px solid var(--color-text);
+}
+
+.key-dot.is-open {
+  border: 2.5px solid var(--color-accent);
+  background: none;
+}
+
+.key-line.is-open {
+  border-color: var(--color-accent);
+}
+
+.chart-source {
+  padding: var(--space-4) var(--page-margin) var(--space-12);
+  color: var(--color-secondary);
+  font-size: var(--text-label);
+}
+
+.chart-source p {
+  margin: var(--space-2) 0 0;
+}
+
+/* Tall enough to tap, without moving the lines around it. */
+.chart-source .inline-link {
+  padding-block: 14px;
+}
+
+.inline-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Price table */
+
+.price-table-place {
+  container-type: inline-size;
+  margin: var(--space-3) var(--page-margin) 0;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table th {
+  padding: var(--space-3) 0;
+  font-weight: 500;
+  text-align: left;
+}
+
+.price-table thead {
+  color: var(--color-secondary);
+}
+
+.price-table :is(td, thead th + th) {
+  padding-right: 0;
+  padding-left: var(--space-2);
+  text-align: right;
+}
+
+.price-table tbody tr {
+  border-top: 1px solid var(--color-rule);
+}
+
+.price-table__model {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.price-table .model-row__name {
+  font-size: var(--text-summary);
+}
+
+/* On the narrowest phones, or with large text, each model's numbers go below its name. */
+@container (max-width: 17rem) {
+  .price-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .price-table th:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .price-table thead th:first-child {
+    padding-bottom: 0;
+  }
+
+  .price-table tbody td {
+    padding-bottom: var(--space-3);
+  }
+
+  .price-table :is(td, thead th + th) {
+    padding-left: 0;
+    text-align: left;
+  }
 }

@@ -23,7 +23,7 @@ body {
 }
 
 #screen :focus:not(:focus-visible),
-#screen [tabindex='-1']:focus {
+#screen [data-placed-by-app]:focus {
   outline: none;
 }
 

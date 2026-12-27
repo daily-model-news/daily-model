@@ -9,13 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from collector.lock import PASSCODE_SETTING
+from collector.secret_shapes import PASSCODE_SETTING, SECRET_SHAPE
 from collector.site import build_site
 
 PROJECT = Path(__file__).parent.parent
-LOOKS_SECRET = re.compile(
-    rb"BEGIN [A-Z ]*PRIVATE KEY|sk-ant-|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}"
-)
+LOOKS_SECRET = re.compile(SECRET_SHAPE.pattern.encode())
 
 
 @pytest.fixture(scope="module")
@@ -38,7 +36,9 @@ def test_the_browser_never_receives_a_secret(site: Path) -> None:
 
 def test_only_locked_news_is_published(site: Path) -> None:
     for path in files_in(site / "data"):
-        assert path.name == "lock.json" or path.suffix == ".locked", path
+        # Facts about models are public. Everything about the news is locked.
+        is_public = path.relative_to(site).as_posix() in ("data/lock.json", "data/models.json")
+        assert is_public or path.suffix == ".locked", path
         if path.suffix == ".locked":
             assert not re.search(rb"headline|https://", path.read_bytes()), path
 
@@ -54,5 +54,5 @@ def test_git_holds_no_secret_or_readable_edition() -> None:
     for name in listed.stdout.splitlines():
         assert not name.startswith(("data/editions/", "site/", ".env")), name
         path = PROJECT / name
-        if path.is_file() and path != Path(__file__):
+        if path.is_file():
             assert not LOOKS_SECRET.search(path.read_bytes()), name

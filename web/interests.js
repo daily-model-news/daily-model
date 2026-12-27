@@ -24,11 +24,16 @@ export const companies = [
   { id: 'microsoft', name: 'Microsoft', alsoFinds: ['Copilot'] },
   { id: 'apple', name: 'Apple', alsoFinds: ['Siri'] },
   { id: 'amazon', name: 'Amazon', alsoFinds: ['AWS', 'Alexa'] },
-  { id: 'xai', name: 'xAI', alsoFinds: ['Grok'] },
+  { id: 'xai', name: 'xAI', alsoFinds: ['Grok', 'SpaceXAI', 'SpaceXSI'] },
   { id: 'mistral', name: 'Mistral', alsoFinds: ['Le Chat'] },
   { id: 'deepseek', name: 'DeepSeek', alsoFinds: ['deepseek-ai'] },
   { id: 'alibaba', name: 'Alibaba', alsoFinds: ['Qwen'] },
   { id: 'huggingface', name: 'Hugging Face', alsoFinds: ['HuggingFace'] },
+  { id: 'moonshot', name: 'Moonshot', alsoFinds: ['Kimi'] },
+  { id: 'zai', name: 'Z.ai', alsoFinds: ['Zhipu', 'GLM'] },
+  { id: 'tencent', name: 'Tencent', alsoFinds: ['Hunyuan', 'Hy4'] },
+  { id: 'thinkingmachines', name: 'Thinking Machines', alsoFinds: ['Inkling'] },
+  { id: 'minimax', name: 'MiniMax', alsoFinds: [] },
   { id: 'cohere', name: 'Cohere', alsoFinds: ['Aleph Alpha'] },
 ];
 

@@ -14,7 +14,7 @@ from collector.edition import story_id
 from collector.log import note
 from collector.models import Link, Story
 from collector.sections import choose_section
-from collector.settings import FEEDS, NEWS_MAX_AGE_HOURS, SHORTEST_ARTICLE, STORIES_PER_FEED, Feed
+from collector.settings import FEEDS, SHORTEST_ARTICLE, STORIES_PER_FEED, Feed
 from collector.text import clean_url, paragraphs, plain_text, shorten
 from collector.web import download_or_fail
 
@@ -26,18 +26,25 @@ MENTIONS_AI = re.compile(
 LONGEST_SUMMARY = 600
 
 
-def fetch_all_feeds(now: datetime, printed_ids: set[str]) -> tuple[list[Story], list[str]]:
+def fetch_all_feeds(
+    now: datetime, max_age_hours: int, printed_ids: set[str]
+) -> tuple[list[Story], list[str]]:
     """Reads every feed at once. Returns the stories and the names of feeds that failed."""
-    return collect_feeds(FEEDS, now, printed_ids, download_or_fail)
+    oldest = now - timedelta(hours=max_age_hours)
+    return collect_feeds(FEEDS, oldest, now, printed_ids, download_or_fail)
 
 
 def collect_feeds(
-    feeds: list[Feed], now: datetime, printed_ids: set[str], fetch: Callable[[str], bytes]
+    feeds: list[Feed],
+    oldest: datetime,
+    now: datetime,
+    printed_ids: set[str],
+    fetch: Callable[[str], bytes],
 ) -> tuple[list[Story], list[str]]:
     def read(feed: Feed) -> list[Story] | None:
         # One broken feed must never stop the edition, whatever went wrong with it.
         try:
-            return read_feed(feed, fetch(feed.url), now, printed_ids)
+            return read_feed(feed, fetch(feed.url), oldest, now, printed_ids)
         except Exception as problem:
             note(f"{feed.name} was unavailable", str(problem))
             return None
@@ -49,13 +56,14 @@ def collect_feeds(
     return stories, unavailable
 
 
-def read_feed(feed: Feed, content: bytes, now: datetime, printed_ids: set[str]) -> list[Story]:
+def read_feed(
+    feed: Feed, content: bytes, oldest: datetime, now: datetime, printed_ids: set[str]
+) -> list[Story]:
     """Turns one feed into stories that weren't in earlier editions, newest first."""
     parsed = feedparser.parse(io.BytesIO(content))  # never a file name
     if not parsed.entries:
         raise ValueError("the feed had no stories")
 
-    oldest = now - timedelta(hours=NEWS_MAX_AGE_HOURS)
     recent = [
         (published, entry)
         for entry in parsed.entries
