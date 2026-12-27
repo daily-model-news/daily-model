@@ -22,7 +22,7 @@ from collector.settings import (
     STORIES_PER_FEED,
     Feed,
 )
-from collector.text import clean_url, paragraphs, plain_text, shorten
+from collector.text import clean_url, limit_article, paragraphs, plain_text, shorten
 from collector.web import download_or_fail
 
 MENTIONS_AI = re.compile(
@@ -113,7 +113,7 @@ def read_entry(feed: Feed, entry: Any) -> Story | None:
     if feed.covers_other_topics and not MENTIONS_AI.search(f"{headline} {summary}"):
         return None
 
-    article = paragraphs(body) if feed.shares_full_articles else []
+    article = limit_article(paragraphs(body)) if feed.shares_full_articles else []
     if sum(map(len, article)) < SHORTEST_ARTICLE:
         article = []
     return Story(
