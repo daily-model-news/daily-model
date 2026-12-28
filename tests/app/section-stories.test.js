@@ -104,3 +104,17 @@ test('every section can be reached, even with nothing in it today', () => {
   const context = { edition: edition('2026-01-09', [story('new')]), archive, notice: '' };
   assert.match(sectionScreen(context, 'engineering', []), /href="#section-policy"/);
 });
+
+test('a day that never answers does not hide the days before it', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const load = (/** @type {string} */ date) =>
+    date === '2026-01-08'
+      ? new Promise(() => {})
+      : Promise.resolve(edition(date, [story(`on-${date}`)]));
+  const context = { edition: edition('2026-01-09', [story('new')]), archive, notice: '' };
+  const opened = openSection(context, 'engineering', load);
+  t.mock.timers.tick(6_000);
+  await opened;
+  const stories = await whenSectionIsFull('engineering');
+  assert.deepEqual(ids(stories), ['new', 'on-2026-01-07', 'on-2026-01-06']);
+});

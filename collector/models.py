@@ -39,6 +39,7 @@ class Story:
     section: Section = "launches"
     is_big: bool = False
     is_from_tldr: bool = False
+    has_many_voices: bool = False  # it describes many people speaking up about something
     place_in_feed: int = 0  # 0 is the newest story from its source
     picture: Picture | None = None
     id: str = ""
