@@ -30,6 +30,11 @@
     "mentions": 36
   },
   {
+    "name": "Stripe",
+    "stories": 3,
+    "mentions": 8
+  },
+  {
     "name": "DNS",
     "stories": 3,
     "mentions": 5
@@ -50,9 +55,19 @@
     "mentions": 5
   },
   {
+    "name": "United States",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
     "name": "Unreal Engine",
     "stories": 3,
     "mentions": 4
+  },
+  {
+    "name": "Atlas",
+    "stories": 3,
+    "mentions": 3
   },
   {
     "name": "Birch",
@@ -66,6 +81,11 @@
   },
   {
     "name": "Developer Tools",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "HLE-Diamond",
     "stories": 3,
     "mentions": 3
   },
@@ -98,11 +118,6 @@
     "name": "Chinchilla",
     "stories": 2,
     "mentions": 29
-  },
-  {
-    "name": "Hydrogen",
-    "stories": 2,
-    "mentions": 24
   },
   {
     "name": "ArtificialAnlys",
@@ -155,9 +170,24 @@
     "mentions": 10
   },
   {
+    "name": "AI Gateway",
+    "stories": 2,
+    "mentions": 10
+  },
+  {
+    "name": "Ling",
+    "stories": 2,
+    "mentions": 9
+  },
+  {
     "name": "Standard Model",
     "stories": 2,
     "mentions": 9
+  },
+  {
+    "name": "Doctorow",
+    "stories": 2,
+    "mentions": 8
   },
   {
     "name": "TML-SafeAgent",
@@ -175,17 +205,17 @@
     "mentions": 7
   },
   {
+    "name": "Gaussian",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
     "name": "Hacker News",
     "stories": 2,
     "mentions": 7
   },
   {
     "name": "OpenAIDevs",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Stripe",
     "stories": 2,
     "mentions": 7
   },
@@ -205,6 +235,11 @@
     "mentions": 6
   },
   {
+    "name": "NeurIPS",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
     "name": "TML-SimUser",
     "stories": 2,
     "mentions": 6
@@ -220,12 +255,12 @@
     "mentions": 5
   },
   {
-    "name": "Carbon",
+    "name": "Daybreak Blue",
     "stories": 2,
     "mentions": 5
   },
   {
-    "name": "Daybreak Blue",
+    "name": "Facebook",
     "stories": 2,
     "mentions": 5
   },
@@ -261,41 +296,6 @@
   },
   {
     "name": "Advent Day",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "AtomicChat",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "CERN",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Cyber Verification Program",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Financial Services",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Gated DeltaNet",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Jacobian",
-    "stories": 2,
-    "mentions": 4
-  },
-  {
-    "name": "Last Theorem",
     "stories": 2,
     "mentions": 4
   }
