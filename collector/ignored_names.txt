@@ -131,3 +131,8 @@ Friedman
 Financial Services
 Control Room
 Developer Tools
+Birch
+CERN
+Hacker News
+Stripe
+teortaxesTex

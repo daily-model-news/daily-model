@@ -470,6 +470,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "FrontierCode",
+    "kind": "term",
+    "finds": ["FrontierCode"],
+    "explains": "A coding test from Cognition, built with open-source maintainers, that asks whether an AI's code change would be merged into a real project, not just whether its tests pass.",
+    "checked": "2026-12-28"
+  },
+  {
     "name": "Gemini",
     "kind": "product",
     "finds": ["Gemini"],
@@ -561,6 +568,13 @@
     "finds": ["HBM", "high-bandwidth memory"],
     "explains": "Very fast memory placed right beside an AI chip. Only a few companies make it, so shortages can hold back the whole industry.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "Hopper",
+    "kind": "product",
+    "finds": ["Hopper", "Nvidia Hopper"],
+    "explains": "Nvidia's chip design from 2022, behind the H100 graphics chip that many AI labs used to train and run their models.",
+    "checked": "2026-12-28"
   },
   {
     "name": "Hugging Face",
@@ -1233,11 +1247,25 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "UncheatableEval",
+    "kind": "term",
+    "finds": ["UncheatableEval"],
+    "explains": "A test that scores language models on newly published text, such as recent papers and news, so they are unlikely to have memorized it during training.",
+    "checked": "2026-12-28"
+  },
+  {
     "name": "Unreal Engine",
     "kind": "product",
     "finds": ["Unreal Engine", "Unreal Engine 5"],
     "explains": "Epic Games’ 3D engine, used for games and films. It shows changes as artists make them, instead of waiting for slow renders.",
     "checked": "2026-12-27"
+  },
+  {
+    "name": "Vals AI",
+    "kind": "company",
+    "finds": ["Vals AI", "ValsAI"],
+    "explains": "An independent company that builds AI tests from real professional work, such as law, finance and coding, and publishes how models score on them.",
+    "checked": "2026-12-28"
   },
   {
     "name": "Vera Rubin",
