@@ -136,3 +136,9 @@ CERN
 Hacker News
 Stripe
 teortaxesTex
+United States
+Facebook
+AnthropicAI
+OpenAIDevs
+Doctorow
+EpochAIResearch
