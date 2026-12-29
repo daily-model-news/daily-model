@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "groups": [
     {
       "id": "coding",
@@ -348,7 +348,7 @@
       "name": "Claude Opus 5.6",
       "company": "anthropic",
       "is_open": false,
-      "overall": 174.7,
+      "overall": 175.8,
       "read_price": 4.0,
       "written_price": 20.0,
       "is_makers_price": true
@@ -357,7 +357,7 @@
       "name": "GPT-6.3 Astra",
       "company": "openai",
       "is_open": false,
-      "overall": 174.7,
+      "overall": 174.8,
       "read_price": 8.0,
       "written_price": 40.0,
       "is_makers_price": true
@@ -384,7 +384,7 @@
       "name": "Kimi K3.1 Pro",
       "company": "moonshot",
       "is_open": true,
-      "overall": 161.1,
+      "overall": 161.0,
       "read_price": 2.0,
       "written_price": 10.0,
       "is_makers_price": true
@@ -411,7 +411,7 @@
       "name": "Qwen4-Max",
       "company": "alibaba",
       "is_open": false,
-      "overall": 159.6,
+      "overall": 159.5,
       "read_price": 1.413,
       "written_price": 4.24,
       "is_makers_price": true
@@ -429,7 +429,7 @@
       "name": "Inkling 2 Small",
       "company": "thinkingmachines",
       "is_open": true,
-      "overall": 158.5,
+      "overall": 158.4,
       "read_price": 0.3,
       "written_price": 1.0,
       "is_makers_price": true
@@ -448,8 +448,8 @@
       "company": "zai",
       "is_open": true,
       "overall": 157.5,
-      "read_price": 1.19516,
-      "written_price": 4.18306,
+      "read_price": 1.4,
+      "written_price": 4.4,
       "is_makers_price": true
     },
     {
@@ -473,13 +473,13 @@
       "date": "2025-02-24",
       "name": "Claude 3.7 Sonnet",
       "company": "anthropic",
-      "overall": 141.3
+      "overall": 141.2
     },
     {
       "date": "2025-03-31",
       "name": "Gemini 2.5 Pro (Mar 2025)",
       "company": "google",
-      "overall": 144.3
+      "overall": 144.2
     },
     {
       "date": "2025-04-16",
@@ -521,7 +521,7 @@
       "date": "2026-03-05",
       "name": "GPT-5.4 Pro",
       "company": "openai",
-      "overall": 160.3
+      "overall": 160.9
     },
     {
       "date": "2026-04-23",
@@ -539,13 +539,13 @@
       "date": "2026-07-24",
       "name": "Claude Opus 5",
       "company": "anthropic",
-      "overall": 164.3
+      "overall": 164.2
     },
     {
       "date": "2026-09-01",
       "name": "Claude Fable 5.1",
       "company": "anthropic",
-      "overall": 166.3
+      "overall": 166.2
     },
     {
       "date": "2026-09-03",
@@ -563,7 +563,13 @@
       "date": "2026-12-11",
       "name": "GPT-6.3 Astra",
       "company": "openai",
-      "overall": 174.7
+      "overall": 174.8
+    },
+    {
+      "date": "2026-12-21",
+      "name": "Claude Opus 5.6",
+      "company": "anthropic",
+      "overall": 175.8
     }
   ],
   "open_records": [
@@ -571,7 +577,7 @@
       "date": "2025-01-01",
       "name": "DeepSeek-V3",
       "company": "deepseek",
-      "overall": 131.7
+      "overall": 131.5
     },
     {
       "date": "2025-01-20",
@@ -601,13 +607,13 @@
       "date": "2025-11-06",
       "name": "Kimi K2 Thinking",
       "company": "moonshot",
-      "overall": 145.8
+      "overall": 145.7
     },
     {
       "date": "2025-12-01",
       "name": "DeepSeek-V3.2",
       "company": "deepseek",
-      "overall": 145.9
+      "overall": 146.0
     },
     {
       "date": "2026-01-27",
@@ -619,7 +625,7 @@
       "date": "2026-04-07",
       "name": "GLM-5.1",
       "company": "zai",
-      "overall": 150.3
+      "overall": 150.4
     },
     {
       "date": "2026-04-20",
@@ -637,7 +643,7 @@
       "date": "2026-07-16",
       "name": "Kimi K3",
       "company": "moonshot",
-      "overall": 158.4
+      "overall": 158.3
     },
     {
       "date": "2026-10-17",
@@ -649,7 +655,7 @@
       "date": "2026-10-23",
       "name": "Kimi K3.1 Pro",
       "company": "moonshot",
-      "overall": 161.1
+      "overall": 161.0
     }
   ],
   "newest": [
@@ -770,8 +776,8 @@
       "name": "GLM-5.4",
       "company": "zai",
       "is_open": true,
-      "read_price": 1.19516,
-      "written_price": 4.18306
+      "read_price": 1.4,
+      "written_price": 4.4
     },
     {
       "date": "2026-11-20",
@@ -791,19 +797,19 @@
     },
     {
       "date": "2026-11-17",
-      "name": "GPT-6.2 Sol",
-      "company": "openai",
-      "is_open": false,
-      "read_price": 2.0,
-      "written_price": 10.0
-    },
-    {
-      "date": "2026-11-17",
       "name": "GPT-6.2 Astra",
       "company": "openai",
       "is_open": false,
       "read_price": 8.0,
       "written_price": 40.0
+    },
+    {
+      "date": "2026-11-17",
+      "name": "GPT-6.2 Sol",
+      "company": "openai",
+      "is_open": false,
+      "read_price": 2.0,
+      "written_price": 10.0
     },
     {
       "date": "2026-11-16",
