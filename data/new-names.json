@@ -1,8 +1,13 @@
 [
   {
     "name": "Astra",
+    "stories": 7,
+    "mentions": 14
+  },
+  {
+    "name": "Apache",
     "stories": 6,
-    "mentions": 13
+    "mentions": 10
   },
   {
     "name": "Glimmer",
@@ -10,12 +15,12 @@
     "mentions": 23
   },
   {
-    "name": "Apache",
+    "name": "Epoch",
     "stories": 4,
-    "mentions": 7
+    "mentions": 6
   },
   {
-    "name": "Epoch",
+    "name": "United States",
     "stories": 4,
     "mentions": 6
   },
@@ -25,14 +30,54 @@
     "mentions": 5
   },
   {
+    "name": "iPad",
+    "stories": 4,
+    "mentions": 5
+  },
+  {
+    "name": "GQA",
+    "stories": 4,
+    "mentions": 4
+  },
+  {
     "name": "Helium",
     "stories": 3,
     "mentions": 36
   },
   {
+    "name": "ArtificialAnlys",
+    "stories": 3,
+    "mentions": 22
+  },
+  {
+    "name": "AWS",
+    "stories": 3,
+    "mentions": 12
+  },
+  {
+    "name": "Hacker News",
+    "stories": 3,
+    "mentions": 9
+  },
+  {
+    "name": "teortaxesTex",
+    "stories": 3,
+    "mentions": 9
+  },
+  {
+    "name": "OpenAIDevs",
+    "stories": 3,
+    "mentions": 8
+  },
+  {
     "name": "Stripe",
     "stories": 3,
     "mentions": 8
+  },
+  {
+    "name": "GRPO",
+    "stories": 3,
+    "mentions": 7
   },
   {
     "name": "DNS",
@@ -55,12 +100,27 @@
     "mentions": 5
   },
   {
-    "name": "United States",
+    "name": "VCs",
     "stories": 3,
     "mentions": 5
   },
   {
+    "name": "iPhone",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "AndrewCurran_",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
     "name": "Unreal Engine",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "Yann LeCun",
     "stories": 3,
     "mentions": 4
   },
@@ -75,12 +135,22 @@
     "mentions": 3
   },
   {
+    "name": "ClementDelangue",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
     "name": "Control Room",
     "stories": 3,
     "mentions": 3
   },
   {
     "name": "Developer Tools",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "EMNLP",
     "stories": 3,
     "mentions": 3
   },
@@ -95,7 +165,27 @@
     "mentions": 3
   },
   {
+    "name": "PCIe",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "PDFs",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "TRACE Act",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
     "name": "Turing",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "U.S",
     "stories": 3,
     "mentions": 3
   },
@@ -110,6 +200,11 @@
     "mentions": 3
   },
   {
+    "name": "Zechner",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
     "name": "RIDs",
     "stories": 2,
     "mentions": 96
@@ -118,11 +213,6 @@
     "name": "Chinchilla",
     "stories": 2,
     "mentions": 29
-  },
-  {
-    "name": "ArtificialAnlys",
-    "stories": 2,
-    "mentions": 21
   },
   {
     "name": "NMR",
@@ -200,103 +290,13 @@
     "mentions": 7
   },
   {
+    "name": "DRAM",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
     "name": "Friedman",
     "stories": 2,
     "mentions": 7
-  },
-  {
-    "name": "Gaussian",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Hacker News",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "OpenAIDevs",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "teortaxesTex",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Basalt Ogre",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "EpochAIResearch",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "NeurIPS",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "TML-SimUser",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "Anduril",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "AnthropicAI",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Daybreak Blue",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Facebook",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Fairwind Program",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "FrontierCode",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "GPQA",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "ICLR",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "QAD",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "UncheatableEval",
-    "stories": 2,
-    "mentions": 5
-  },
-  {
-    "name": "Advent Day",
-    "stories": 2,
-    "mentions": 4
   }
 ]
