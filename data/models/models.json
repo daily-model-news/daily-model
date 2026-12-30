@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "groups": [
     {
       "id": "coding",
@@ -448,8 +448,8 @@
       "company": "zai",
       "is_open": true,
       "overall": 157.5,
-      "read_price": 1.4,
-      "written_price": 4.4,
+      "read_price": 1.19516,
+      "written_price": 4.18306,
       "is_makers_price": true
     },
     {
@@ -776,8 +776,8 @@
       "name": "GLM-5.4",
       "company": "zai",
       "is_open": true,
-      "read_price": 1.4,
-      "written_price": 4.4
+      "read_price": 1.19516,
+      "written_price": 4.18306
     },
     {
       "date": "2026-11-20",
@@ -797,19 +797,19 @@
     },
     {
       "date": "2026-11-17",
-      "name": "GPT-6.2 Astra",
-      "company": "openai",
-      "is_open": false,
-      "read_price": 8.0,
-      "written_price": 40.0
-    },
-    {
-      "date": "2026-11-17",
       "name": "GPT-6.2 Sol",
       "company": "openai",
       "is_open": false,
       "read_price": 2.0,
       "written_price": 10.0
+    },
+    {
+      "date": "2026-11-17",
+      "name": "GPT-6.2 Astra",
+      "company": "openai",
+      "is_open": false,
+      "read_price": 8.0,
+      "written_price": 40.0
     },
     {
       "date": "2026-11-16",
