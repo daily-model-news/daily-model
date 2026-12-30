@@ -535,6 +535,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "GQA",
+    "kind": "term",
+    "finds": ["GQA", "grouped-query attention", "grouped query attention"],
+    "explains": "A design trick that cuts the memory an AI model needs while it works, by sharing some of its stored data. It makes long inputs cheaper to run.",
+    "checked": "2026-12-30"
+  },
+  {
     "name": "Greptile",
     "kind": "product",
     "finds": ["Greptile"],
@@ -547,6 +554,13 @@
     "finds": ["Grok"],
     "explains": "The AI assistant from Elon Musk’s AI company, built into the social network X.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "GRPO",
+    "kind": "term",
+    "finds": ["GRPO"],
+    "explains": "A reinforcement learning method that trains an AI model by comparing a group of its attempts at one task, with no separate helper model. DeepSeek used it for reasoning models.",
+    "checked": "2026-12-30"
   },
   {
     "name": "GSM8K",
@@ -568,6 +582,13 @@
     "finds": ["HBM", "high-bandwidth memory"],
     "explains": "Very fast memory placed right beside an AI chip. Only a few companies make it, so shortages can hold back the whole industry.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "HLE-Diamond",
+    "kind": "term",
+    "finds": ["HLE-Diamond", "HLE Diamond"],
+    "explains": "A 1,000-question subset of Humanity’s Last Exam, a hard test of expert-level questions, cleaned up by the Center for AI Safety and Scale AI. Leaderboards use it to compare models.",
+    "checked": "2026-12-30"
   },
   {
     "name": "Hopper",
@@ -753,6 +774,13 @@
     "checked": "2026-12-27"
   },
   {
+    "name": "MiMo",
+    "kind": "product",
+    "finds": ["MiMo"],
+    "explains": "Xiaomi’s family of AI language models, starting with an open-source 7-billion-parameter reasoning model in 2025. Later versions include larger flagship models.",
+    "checked": "2026-12-30"
+  },
+  {
     "name": "MiniMax",
     "kind": "company",
     "finds": ["MiniMax"],
@@ -915,6 +943,13 @@
     "finds": ["Pareto", "pareto frontier", "pareto-optimal"],
     "explains": "The set of best trade-offs, such as price against quality. A model is on it when no other is both cheaper and better.",
     "checked": "2026-12-27"
+  },
+  {
+    "name": "PCIe",
+    "kind": "term",
+    "finds": ["PCIe", "PCI Express"],
+    "explains": "The standard high-speed connection that links a computer’s processor to graphics cards, storage drives and network cards. Each new version moves data faster.",
+    "checked": "2026-12-30"
   },
   {
     "name": "Pi",
