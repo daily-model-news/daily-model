@@ -25,6 +25,11 @@
     "mentions": 6
   },
   {
+    "name": "iPhone",
+    "stories": 4,
+    "mentions": 6
+  },
+  {
     "name": "WebDev",
     "stories": 4,
     "mentions": 5
@@ -36,6 +41,11 @@
   },
   {
     "name": "GQA",
+    "stories": 4,
+    "mentions": 4
+  },
+  {
+    "name": "U.S",
     "stories": 4,
     "mentions": 4
   },
@@ -90,6 +100,16 @@
     "mentions": 5
   },
   {
+    "name": "IPO",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "MiMo",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
     "name": "Millennium Prize Problem",
     "stories": 3,
     "mentions": 5
@@ -101,11 +121,6 @@
   },
   {
     "name": "VCs",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "iPhone",
     "stories": 3,
     "mentions": 5
   },
@@ -181,11 +196,6 @@
   },
   {
     "name": "Turing",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "U.S",
     "stories": 3,
     "mentions": 3
   },
@@ -286,16 +296,6 @@
   },
   {
     "name": "Bookface",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "DRAM",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Friedman",
     "stories": 2,
     "mentions": 7
   }
