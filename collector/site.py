@@ -11,8 +11,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from collector.model_check import ReportError, read_report, report_path
-from collector.settings import DATA_FOLDER
-from collector.vault import LOCKED_FOLDER_NAME
+from collector.settings import DATA_FOLDER, LOCKED_FOLDER_NAME
 
 PROJECT_FOLDER = Path(__file__).parent.parent
 APP_FOLDER = PROJECT_FOLDER / "web"

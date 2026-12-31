@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 # The clock the job follows. The app follows the phone's own clock.
 TIMEZONE = ZoneInfo("America/Denver")
 DATA_FOLDER = Path(__file__).parent.parent / "data"
+LOCKED_FOLDER_NAME = "locked"  # inside the data folder
 
 # Every story carries a topic, so other kinds of news can be added later.
 TOPIC = "ai"
@@ -39,6 +40,9 @@ EDITION_DUE_HOUR = 9
 # Stories already printed in this many past days are not printed again.
 REPEAT_CHECK_DAYS = 14
 
+# Editions are removed after this many days. Stories saved on the phone stay.
+KEEP_EDITIONS_DAYS = 365
+
 REQUEST_TIMEOUT_SECONDS = 15
 DOWNLOAD_SECONDS = 30  # for one whole download, however slowly it arrives
 LARGEST_DOWNLOAD_BYTES = 6_000_000
@@ -49,6 +53,8 @@ USER_AGENT = f"Mozilla/5.0 (compatible; {USER_AGENT_NAME}/1.0; personal news rea
 
 # Anything with fewer characters is a teaser rather than a full article.
 SHORTEST_ARTICLE = 1_200
+# In characters, more than an hour of reading. A longer one would be slow to open on a phone.
+LONGEST_ARTICLE = 100_000
 
 # TLDR links here to a page about a paper, not to the paper itself.
 SITES_WITHOUT_ARTICLES = {"arxiv.org"}

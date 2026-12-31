@@ -20,7 +20,7 @@ from collector.settings import (
     SITES_WITHOUT_ARTICLES,
     USER_AGENT_NAME,
 )
-from collector.text import HEADING_MARK, key_words, paragraphs, site_of
+from collector.text import HEADING_MARK, key_words, limit_article, paragraphs, site_of
 from collector.web import DownloadError, download
 
 LONGEST_LABEL = 60
@@ -71,7 +71,7 @@ def read_article(markup: str, headline: str) -> list[str]:
     article = trim_ends(paragraphs(body or ""), headline)
     if sum(map(len, article)) < SHORTEST_ARTICLE:
         raise ValueError("no article text was found")
-    return article
+    return limit_article(article)
 
 
 def needs_subscription(markup: str) -> bool:

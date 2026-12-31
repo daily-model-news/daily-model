@@ -5,7 +5,7 @@ from pathlib import Path
 
 from collector.edition import story_id
 from collector.feeds import collect_feeds
-from collector.settings import Feed
+from collector.settings import LONGEST_ARTICLE, Feed
 
 NOW = datetime(2026, 1, 5, 12, tzinfo=UTC)
 OLDEST = NOW - timedelta(hours=36)
@@ -97,3 +97,14 @@ def test_a_feed_cannot_name_a_file_on_this_computer(tmp_path: Path) -> None:
     )
     assert stories == []
     assert unavailable == ["News"]
+
+
+def test_an_endless_article_in_a_feed_is_cut() -> None:
+    content = feed_with(entry("Essay")).replace(
+        b"</item>",
+        f'<content:encoded xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+        f"<![CDATA[{LONG_ARTICLE * 300}]]></content:encoded></item>".encode(),
+    )
+    sharing = Feed("Essays", "https://essays.com", shares_full_articles=True)
+    stories, _ = collect_feeds([sharing], OLDEST, NOW, set(), lambda url: content)
+    assert sum(map(len, stories[0].article)) < LONGEST_ARTICLE + 200

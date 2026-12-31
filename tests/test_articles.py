@@ -5,7 +5,8 @@ import pytest
 from collector import articles
 from collector.articles import fetch_article, read_article
 from collector.models import Link, Story
-from collector.text import plain_text
+from collector.settings import LONGEST_ARTICLE
+from collector.text import limit_article, plain_text
 from collector.web import Page
 
 SENTENCE = "This sentence is part of a long and careful report about how robots learn to walk. "
@@ -72,3 +73,12 @@ def test_tldrs_own_link_comes_before_another_sources_article(
         ["From a feed"],
         ["From a feed"],
     ]
+
+
+def test_an_endless_article_is_cut_and_says_so() -> None:
+    page = "".join(f"<p>Paragraph {n}. {'Words. ' * 60}</p>" for n in range(1_000))
+    article = read_article(f"<html><body><article>{page}</article></body></html>", "Headline")
+    assert sum(map(len, article)) < LONGEST_ARTICLE + 200
+    assert article[0].startswith("Paragraph 0.")
+    assert "rest is at its source" in article[-1]
+    assert sum(map(len, limit_article(["x" * 1_000_000]))) < LONGEST_ARTICLE + 200

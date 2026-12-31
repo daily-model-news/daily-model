@@ -8,6 +8,7 @@ Run it with one of:
 
 import argparse
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from cryptography.exceptions import InvalidTag
@@ -21,9 +22,8 @@ from collector.lock import (
     read_passcode,
     unlock,
 )
-from collector.settings import DATA_FOLDER
-
-LOCKED_FOLDER_NAME = "locked"
+from collector.old_editions import remove_old_editions
+from collector.settings import DATA_FOLDER, LOCKED_FOLDER_NAME, TIMEZONE
 
 
 def lock_editions(passcode: str, data_folder: Path = DATA_FOLDER) -> int:
@@ -42,6 +42,15 @@ def lock_editions(passcode: str, data_folder: Path = DATA_FOLDER) -> int:
             continue
         write_locked(locked_path, lock(contents, name, key))
         changed += 1
+    return changed
+
+
+def lock_and_tidy(passcode: str, data_folder: Path = DATA_FOLDER) -> int:
+    changed = lock_editions(passcode, data_folder)
+    # Only after locking, which proves that the passcode is right.
+    if removed := remove_old_editions(data_folder, datetime.now(TIMEZONE).date()):
+        print(f"Removed {removed} editions more than a year old")
+        changed += lock_editions(passcode, data_folder)  # the list of editions is shorter now
     return changed
 
 
@@ -120,7 +129,7 @@ def main() -> None:
     action = parser.parse_args().action
     try:
         if action == "lock":
-            print(f"Locked {lock_editions(read_passcode())} new or changed files")
+            print(f"Locked {lock_and_tidy(read_passcode())} new or changed files")
         elif action == "unlock":
             print(f"Unlocked {unlock_editions(read_passcode())} files")
         else:

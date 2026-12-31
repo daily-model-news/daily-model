@@ -65,6 +65,7 @@ The site and code are public, so editions are locked with a passcode (`lock.py` 
 - A passcode that doesn't fit the locked editions stops the job and changes nothing.
 - The phone keeps a key made from the passcode, not the passcode itself.
 - `data/locked/lock.json` isn't secret. Keep it, because replacing it signs the phone out.
+- Editions are removed after a year (`old_editions.py`), except from git history. Stories saved on the phone stay.
 - A forgotten passcode can't be recovered from the locked files.
 
 What stays visible to anyone: the app's code, names in recent stories that aren't explained yet, the dates of editions, their file sizes, and which
@@ -131,6 +132,7 @@ at a fixed size and time. Story details never appear in GitHub's logs, which are
   two weeks before follow under "Earlier". Today's never wait for them.
 - `movement.js` moves forward, back or sideways between screens, and not at all with Reduce Motion on.
 - `service-worker.js` keeps copies for offline use. News comes from the network first, then the copy.
+  A past day that isn't opened for two weeks loses its copy, and is downloaded again when opened.
 - The name and the tabs belong to `index.html`, so they stay still while screens move between them.
 - `message.js` briefly says what a tap did, such as following a company.
 - `updates.js` keeps an open app up to date. It looks for news and a new version of the app when you return
