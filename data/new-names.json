@@ -15,44 +15,9 @@
     "mentions": 25
   },
   {
-    "name": "GRPO",
-    "stories": 6,
-    "mentions": 10
-  },
-  {
-    "name": "U.S",
-    "stories": 6,
-    "mentions": 9
-  },
-  {
-    "name": "iPad",
-    "stories": 5,
-    "mentions": 6
-  },
-  {
-    "name": "United States",
-    "stories": 4,
-    "mentions": 6
-  },
-  {
-    "name": "iPhone",
-    "stories": 4,
-    "mentions": 6
-  },
-  {
     "name": "WebDev",
     "stories": 4,
     "mentions": 5
-  },
-  {
-    "name": "Yann LeCun",
-    "stories": 4,
-    "mentions": 5
-  },
-  {
-    "name": "GQA",
-    "stories": 4,
-    "mentions": 4
   },
   {
     "name": "Turing",
@@ -65,19 +30,9 @@
     "mentions": 36
   },
   {
-    "name": "TTFT",
-    "stories": 3,
-    "mentions": 26
-  },
-  {
     "name": "Dynamo",
     "stories": 3,
     "mentions": 24
-  },
-  {
-    "name": "ArtificialAnlys",
-    "stories": 3,
-    "mentions": 22
   },
   {
     "name": "ARR",
@@ -90,67 +45,12 @@
     "mentions": 13
   },
   {
-    "name": "Wang",
-    "stories": 3,
-    "mentions": 10
-  },
-  {
-    "name": "Hacker News",
-    "stories": 3,
-    "mentions": 9
-  },
-  {
-    "name": "teortaxesTex",
-    "stories": 3,
-    "mentions": 9
-  },
-  {
-    "name": "OpenAIDevs",
-    "stories": 3,
-    "mentions": 8
-  },
-  {
-    "name": "Stripe",
-    "stories": 3,
-    "mentions": 8
-  },
-  {
     "name": "AgentX",
     "stories": 3,
     "mentions": 7
   },
   {
-    "name": "TFLOPS",
-    "stories": 3,
-    "mentions": 7
-  },
-  {
-    "name": "Addy Osmani",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
     "name": "BSD",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "Chen",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "Facebook",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "FrontierCode",
-    "stories": 3,
-    "mentions": 6
-  },
-  {
-    "name": "JEPA",
     "stories": 3,
     "mentions": 6
   },
@@ -165,27 +65,7 @@
     "mentions": 5
   },
   {
-    "name": "Hopper",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "MiMo",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "Millennium Prize Problem",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
     "name": "Q8_0",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "TTS",
     "stories": 3,
     "mentions": 5
   },
@@ -195,27 +75,12 @@
     "mentions": 5
   },
   {
-    "name": "VCs",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "AndrewCurran_",
+    "name": "ByteDance",
     "stories": 3,
     "mentions": 4
   },
   {
     "name": "GDM",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "GDPR",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "IPO",
     "stories": 3,
     "mentions": 4
   },
@@ -230,7 +95,7 @@
     "mentions": 4
   },
   {
-    "name": "Pachocki",
+    "name": "TechCrunch",
     "stories": 3,
     "mentions": 4
   },
@@ -240,37 +105,7 @@
     "mentions": 4
   },
   {
-    "name": "Unreal Engine",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
     "name": "Atlas",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Beijing",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Birch",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Bradley",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "ClementDelangue",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Control Room",
     "stories": 3,
     "mentions": 3
   },
@@ -280,23 +115,188 @@
     "mentions": 3
   },
   {
-    "name": "Delangue",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
-    "name": "Developer Tools",
-    "stories": 3,
-    "mentions": 3
-  },
-  {
     "name": "EMNLP",
     "stories": 3,
     "mentions": 3
   },
   {
-    "name": "Elon Musk",
+    "name": "Financial Times",
     "stories": 3,
     "mentions": 3
+  },
+  {
+    "name": "Huawei Ascend",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "IDE",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "IQ2_XXS",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "Intel",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "MiB",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "TRACE Act",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "UK AI Security",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "WhatsApp",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "RIDs",
+    "stories": 2,
+    "mentions": 96
+  },
+  {
+    "name": "ADR",
+    "stories": 2,
+    "mentions": 22
+  },
+  {
+    "name": "NMR",
+    "stories": 2,
+    "mentions": 18
+  },
+  {
+    "name": "LessWrong",
+    "stories": 2,
+    "mentions": 15
+  },
+  {
+    "name": "TML",
+    "stories": 2,
+    "mentions": 14
+  },
+  {
+    "name": "TPP",
+    "stories": 2,
+    "mentions": 12
+  },
+  {
+    "name": "UTC",
+    "stories": 2,
+    "mentions": 12
+  },
+  {
+    "name": "TML-DestructiveActions",
+    "stories": 2,
+    "mentions": 11
+  },
+  {
+    "name": "AECI",
+    "stories": 2,
+    "mentions": 10
+  },
+  {
+    "name": "AI Gateway",
+    "stories": 2,
+    "mentions": 10
+  },
+  {
+    "name": "IAM",
+    "stories": 2,
+    "mentions": 10
+  },
+  {
+    "name": "MAGI",
+    "stories": 2,
+    "mentions": 10
+  },
+  {
+    "name": "Ling",
+    "stories": 2,
+    "mentions": 9
+  },
+  {
+    "name": "Standard Model",
+    "stories": 2,
+    "mentions": 9
+  },
+  {
+    "name": "Umber Finch",
+    "stories": 2,
+    "mentions": 9
+  },
+  {
+    "name": "TML-SafeAgent",
+    "stories": 2,
+    "mentions": 8
+  },
+  {
+    "name": "ASI",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Bookface",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "DRAM",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "FP4-only",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Gaussian",
+    "stories": 2,
+    "mentions": 7
+  },
+  {
+    "name": "Basalt Ogre",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "DeClaude",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "GGUFs",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "InferenceX",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "LPDDR5X",
+    "stories": 2,
+    "mentions": 6
+  },
+  {
+    "name": "NeurIPS",
+    "stories": 2,
+    "mentions": 6
   }
 ]
