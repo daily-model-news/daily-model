@@ -5,7 +5,7 @@ No AI runs in the daily job or in the app.
 
 | | Daily | Weekly |
 |---|---|---|
-| Job | Explain new names | Explain new names, look for bugs, look for security problems |
+| Job | Explain new names | Look after the whole app: how it runs, bugs, security, new names, design and ideas |
 | Result | At most one pull request | At most one pull request, and a short report |
 
 ## Rules for both
@@ -19,6 +19,8 @@ No AI runs in the daily job or in the app.
   Describe the change in the report instead.
 - Follow `CLAUDE.md`. Run `./check.sh` before opening the pull request. To set up the checks, use the
   commands in the `check` job of `.github/workflows/daily.yml`.
+- Suggest, don't decide. Anything a reader would notice, other than a small bug fix or an explanation, is
+  described and left for the owner to choose.
 - If there is nothing worth changing, change nothing and say so. That is a good result.
 
 ## Explaining new names
@@ -40,6 +42,25 @@ No AI runs in the daily job or in the app.
 
 Weekly, also check the 15 entries with the oldest `checked` date. Correct any that are wrong and update the date.
 
+## Looking after the app (weekly)
+
+The weekly check is in charge of keeping the app running well and getting better. Start from the newest
+`main`, as merged, and run `./check.sh` on it before changing anything. If it fails, that comes first. Then do
+the parts below in this order, so that if time runs short, ideas are what is missed.
+
+### How it is running
+
+Compare with last week, using GitHub's run list and the files on `main`:
+
+- **Runs:** how many scheduled runs started, failed or were skipped, and the usual and longest time taken.
+- **Editions:** whether each day was ready before midnight and grew in the morning, and any that is unusually
+  small. The files' sizes and git history show this without unlocking anything.
+- **Growth:** the size of `data/locked/` and of the repository. GitHub allows 1 GB for the published site, and
+  recommends no more than that for the repository.
+- **Open pull requests:** which ones are waiting for the owner, and whether any has a conflict.
+
+Report a number only when it needs attention or has clearly changed.
+
 ## Looking for bugs and security problems (weekly)
 
 1. Read what changed in the last week, then the files most likely to break: `collector/web.py`,
@@ -51,6 +72,22 @@ Weekly, also check the 15 entries with the oldest `checked` date. Correct any th
 5. **This repository is public.** Never describe a security problem in a branch, commit, pull request or
    issue. Put it only in your final message, which only the owner can see.
 
+## Improving the design (weekly)
+
+1. Build the site with made-up stories and a throwaway passcode, in a folder outside the repository. Never use
+   the real editions. `collector/vault.py` locks the stories and `collector/site.py` builds the site.
+2. Look at each tab, a section and a story in a phone-sized browser, in light and dark, and with large text.
+3. Fix what is broken, with a test. Suggest what could be clearer, faster or easier to reach, with the reason.
+
+## Ideas from other news apps (weekly)
+
+1. Read `docs/ideas.md` first. Don't suggest again what the owner has turned down.
+2. Look at what other news apps have recently added or improved, using their own announcements or reviews.
+3. Suggest at most three ideas that suit one reader, need no AI in the daily job, cost nothing to run and keep
+   the news private. For each, say what the reader gains, where it was seen, and how big the work is.
+4. Add them to `docs/ideas.md` in the week's pull request. Don't build one until the owner says yes.
+
 ## The final message
 
-Under 150 words, in plain English: any security problem first, then what you changed and what needs a decision.
+Under 150 words, in plain English: any security problem first, then anything wrong with how the app is running,
+what you changed, the best idea of the week, and what needs a decision. The rest goes in the pull request.
