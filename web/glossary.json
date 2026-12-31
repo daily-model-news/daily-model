@@ -122,6 +122,13 @@
     "checked": "2026-12-27"
   },
   {
+    "name": "ASI",
+    "kind": "term",
+    "finds": ["ASI", "artificial superintelligence"],
+    "explains": "Artificial superintelligence: a hypothetical AI that would surpass humans in nearly every field. It does not exist yet, and it is a central topic in AI safety debates.",
+    "checked": "2026-12-31"
+  },
+  {
     "name": "ASML",
     "kind": "company",
     "finds": ["ASML"],
@@ -508,7 +515,7 @@
   {
     "name": "Google DeepMind",
     "kind": "company",
-    "finds": ["Google DeepMind", "DeepMind"],
+    "finds": ["Google DeepMind", "DeepMind", "GDM"],
     "explains": "Google’s main AI lab, which makes Gemini. It is also known for AlphaGo and AlphaFold.",
     "checked": "2026-12-24"
   },
@@ -723,6 +730,13 @@
     "finds": ["Legora"],
     "explains": "A startup that makes AI software for lawyers. Harvey is its best-known rival.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "LessWrong",
+    "kind": "topic",
+    "finds": ["LessWrong"],
+    "explains": "A community blog and forum founded in 2009 to improve clear thinking and decision-making. It is also a major meeting place for AI safety discussion.",
+    "checked": "2026-12-31"
   },
   {
     "name": "LFM",
@@ -1272,6 +1286,13 @@
     "finds": ["TinkerBench"],
     "explains": "A test of how well an AI agent can customize another model by itself, made by Thinking Machines.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "TML",
+    "kind": "company",
+    "finds": ["TML", "Thinking Machines Lab"],
+    "explains": "Thinking Machines Lab, an AI research and product company founded in 2025 by former OpenAI CTO Mira Murati. It builds tools for customizing and studying AI models.",
+    "checked": "2026-12-31"
   },
   {
     "name": "TML-Honeypot",
