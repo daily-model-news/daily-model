@@ -26,6 +26,7 @@ model facts → collector/ → data/models/models.json ────────�
 | What many people are talking about | `collector/discussions.py`, and the looser match in `collector/merge.py` |
 | Opening web pages safely | `collector/web.py`, `collector/links.py`, `collector/pictures.py` |
 | The passcode lock | `collector/lock.py` and `web/lock.js`, which must match; `collector/vault.py` |
+| Removing editions after a year | `collector/old_editions.py` |
 | Which screen shows | `web/routes.js`, then `web/draw-screen.js`; `web/app.js` puts it on display |
 | Explaining words and names | `web/glossary.json`, `web/glossary.js`, `web/definition-panel.js`; `collector/new_names.py` lists what is missing |
 | The daily and weekly AI checks | `docs/ai-checks.md` |
