@@ -29,7 +29,7 @@ model facts → collector/ → data/models/models.json ────────�
 | Removing editions after a year | `collector/old_editions.py` |
 | Which screen shows | `web/routes.js`, then `web/draw-screen.js`; `web/app.js` puts it on display |
 | Explaining words and names | `web/glossary.json`, `web/glossary.js`, `web/definition-panel.js`; `collector/new_names.py` lists what is missing |
-| The daily and weekly AI checks | `docs/ai-checks.md` |
+| The daily and weekly AI checks | `docs/ai-checks.md`, and `docs/ideas.md` for what has been suggested |
 | The Models tab | `collector/model_report.py` for the facts, then `web/models.js`, `web/screens/models.js`, `web/charts.js` and `web/label-places.js` |
 | Names shaped like a key, which are never published | `collector/secret_shapes.py` |
 | Following | `web/interests.js`, `web/matching.js`, `web/following-feed.js`, `web/screens/following.js` |
