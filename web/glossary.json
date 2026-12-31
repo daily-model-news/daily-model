@@ -477,6 +477,13 @@
     "checked": "2026-12-28"
   },
   {
+    "name": "GDPR",
+    "kind": "topic",
+    "finds": ["GDPR"],
+    "explains": "The EU’s main privacy law. It sets rules for how companies collect and use personal data about people in the EU, with fines of up to €20 million or 4% of global turnover.",
+    "checked": "2026-12-31"
+  },
+  {
     "name": "Gemini",
     "kind": "product",
     "finds": ["Gemini"],
@@ -659,6 +666,13 @@
     "finds": ["JAX"],
     "explains": "Google’s free Python toolkit for fast math on AI chips. Researchers use it to build and train AI models, as an alternative to PyTorch.",
     "checked": "2026-12-27"
+  },
+  {
+    "name": "JEPA",
+    "kind": "term",
+    "finds": ["JEPA"],
+    "explains": "A way to train AI by predicting the meaning of hidden parts of an image or video, not every pixel. Yann LeCun proposed it as a route to AI that understands the physical world.",
+    "checked": "2026-12-31"
   },
   {
     "name": "Jetson",
@@ -1218,6 +1232,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "TFLOPS",
+    "kind": "term",
+    "finds": ["TFLOPS", "teraFLOPS", "teraflops"],
+    "explains": "One trillion floating-point calculations per second. Chipmakers use it to rate how much math a chip can do, though real speed depends on the work.",
+    "checked": "2026-12-31"
+  },
+  {
     "name": "Things",
     "kind": "product",
     "finds": ["to-do app Things"],
@@ -1280,6 +1301,20 @@
     "finds": ["TSMC"],
     "explains": "The Taiwanese company that manufactures most of the world’s advanced chips, including Nvidia’s.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "TTFT",
+    "kind": "term",
+    "finds": ["TTFT", "time to first token"],
+    "explains": "How long a user waits before an AI model starts its reply, from sending the request to the first word of output. Long prompts usually make it slower.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "TTS",
+    "kind": "term",
+    "finds": ["TTS", "text-to-speech", "text to speech"],
+    "explains": "Software that turns written text into spoken audio. Modern versions use AI to make the voice sound natural, with pauses and emphasis.",
+    "checked": "2026-12-31"
   },
   {
     "name": "UncheatableEval",
