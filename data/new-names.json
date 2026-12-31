@@ -6,8 +6,8 @@
   },
   {
     "name": "Apache",
-    "stories": 7,
-    "mentions": 11
+    "stories": 8,
+    "mentions": 12
   },
   {
     "name": "Glimmer",
@@ -15,9 +15,34 @@
     "mentions": 25
   },
   {
+    "name": "Tesla",
+    "stories": 5,
+    "mentions": 14
+  },
+  {
+    "name": "Helium",
+    "stories": 4,
+    "mentions": 46
+  },
+  {
+    "name": "Moonshot",
+    "stories": 4,
+    "mentions": 6
+  },
+  {
     "name": "WebDev",
     "stories": 4,
     "mentions": 5
+  },
+  {
+    "name": "MiB",
+    "stories": 4,
+    "mentions": 4
+  },
+  {
+    "name": "TRACE Act",
+    "stories": 4,
+    "mentions": 4
   },
   {
     "name": "Turing",
@@ -25,14 +50,19 @@
     "mentions": 4
   },
   {
-    "name": "Helium",
-    "stories": 3,
-    "mentions": 36
-  },
-  {
     "name": "Dynamo",
     "stories": 3,
     "mentions": 24
+  },
+  {
+    "name": "Haiku",
+    "stories": 3,
+    "mentions": 16
+  },
+  {
+    "name": "Umber Finch",
+    "stories": 3,
+    "mentions": 15
   },
   {
     "name": "ARR",
@@ -45,12 +75,47 @@
     "mentions": 13
   },
   {
+    "name": "Ling",
+    "stories": 3,
+    "mentions": 10
+  },
+  {
+    "name": "AA-Omniscience",
+    "stories": 3,
+    "mentions": 9
+  },
+  {
+    "name": "AA-Briefcase",
+    "stories": 3,
+    "mentions": 8
+  },
+  {
+    "name": "Musk",
+    "stories": 3,
+    "mentions": 8
+  },
+  {
+    "name": "NVMe",
+    "stories": 3,
+    "mentions": 8
+  },
+  {
     "name": "AgentX",
     "stories": 3,
     "mentions": 7
   },
   {
+    "name": "AutomationBench-AA",
+    "stories": 3,
+    "mentions": 7
+  },
+  {
     "name": "BSD",
+    "stories": 3,
+    "mentions": 6
+  },
+  {
+    "name": "ICLR",
     "stories": 3,
     "mentions": 6
   },
@@ -65,6 +130,26 @@
     "mentions": 5
   },
   {
+    "name": "GDPval-AA",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "Gated DeltaNet",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "Jacobian",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "LiteLoaderCC",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
     "name": "Q8_0",
     "stories": 3,
     "mentions": 5
@@ -75,7 +160,12 @@
     "mentions": 5
   },
   {
-    "name": "ByteDance",
+    "name": "AI Mode",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "FlashAttention",
     "stories": 3,
     "mentions": 4
   },
@@ -85,7 +175,17 @@
     "mentions": 4
   },
   {
+    "name": "GoodfireAI",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
     "name": "IQ1_M",
+    "stories": 3,
+    "mentions": 4
+  },
+  {
+    "name": "LTX",
     "stories": 3,
     "mentions": 4
   },
@@ -95,7 +195,7 @@
     "mentions": 4
   },
   {
-    "name": "TechCrunch",
+    "name": "RGBA",
     "stories": 3,
     "mentions": 4
   },
@@ -103,6 +203,11 @@
     "name": "Ubuntu",
     "stories": 3,
     "mentions": 4
+  },
+  {
+    "name": "Ampere",
+    "stories": 3,
+    "mentions": 3
   },
   {
     "name": "Atlas",
@@ -145,17 +250,37 @@
     "mentions": 3
   },
   {
-    "name": "MiB",
+    "name": "MLA",
     "stories": 3,
     "mentions": 3
   },
   {
-    "name": "TRACE Act",
+    "name": "NYT",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "PowerPoint",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "RisingSayak",
     "stories": 3,
     "mentions": 3
   },
   {
     "name": "UK AI Security",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "UnslothAI",
+    "stories": 3,
+    "mentions": 3
+  },
+  {
+    "name": "WebAssembly",
     "stories": 3,
     "mentions": 3
   },
@@ -170,133 +295,8 @@
     "mentions": 96
   },
   {
-    "name": "ADR",
+    "name": "HTML",
     "stories": 2,
-    "mentions": 22
-  },
-  {
-    "name": "NMR",
-    "stories": 2,
-    "mentions": 18
-  },
-  {
-    "name": "LessWrong",
-    "stories": 2,
-    "mentions": 15
-  },
-  {
-    "name": "TML",
-    "stories": 2,
-    "mentions": 14
-  },
-  {
-    "name": "TPP",
-    "stories": 2,
-    "mentions": 12
-  },
-  {
-    "name": "UTC",
-    "stories": 2,
-    "mentions": 12
-  },
-  {
-    "name": "TML-DestructiveActions",
-    "stories": 2,
-    "mentions": 11
-  },
-  {
-    "name": "AECI",
-    "stories": 2,
-    "mentions": 10
-  },
-  {
-    "name": "AI Gateway",
-    "stories": 2,
-    "mentions": 10
-  },
-  {
-    "name": "IAM",
-    "stories": 2,
-    "mentions": 10
-  },
-  {
-    "name": "MAGI",
-    "stories": 2,
-    "mentions": 10
-  },
-  {
-    "name": "Ling",
-    "stories": 2,
-    "mentions": 9
-  },
-  {
-    "name": "Standard Model",
-    "stories": 2,
-    "mentions": 9
-  },
-  {
-    "name": "Umber Finch",
-    "stories": 2,
-    "mentions": 9
-  },
-  {
-    "name": "TML-SafeAgent",
-    "stories": 2,
-    "mentions": 8
-  },
-  {
-    "name": "ASI",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Bookface",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "DRAM",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "FP4-only",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Gaussian",
-    "stories": 2,
-    "mentions": 7
-  },
-  {
-    "name": "Basalt Ogre",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "DeClaude",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "GGUFs",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "InferenceX",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "LPDDR5X",
-    "stories": 2,
-    "mentions": 6
-  },
-  {
-    "name": "NeurIPS",
-    "stories": 2,
-    "mentions": 6
+    "mentions": 31
   }
 ]
