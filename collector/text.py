@@ -7,7 +7,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
-from collector.settings import SITE_NAMES
+from collector.settings import LONGEST_ARTICLE, SITE_NAMES
 
 TRACKING_PREFIXES = ("utm_", "mc_")
 TRACKING_NAMES = {"ref", "ref_src", "fbclid", "gclid"}
@@ -58,6 +58,20 @@ def shorten(text: str, longest: int) -> str:
     if sentence_end > longest // 2:
         return kept[: sentence_end + 1]
     return kept.rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def limit_article(article: list[str]) -> list[str]:
+    """Keeps the start of an extremely long article, and says that there is more."""
+    if sum(map(len, article)) <= LONGEST_ARTICLE:
+        return article
+    kept: list[str] = []
+    room = LONGEST_ARTICLE
+    for block in article:
+        kept.append(shorten(block, room))
+        room -= len(block)
+        if room <= 0:
+            break
+    return [*kept, "This article is very long. The rest is at its source."]
 
 
 def clean_url(url: str) -> str:

@@ -49,6 +49,8 @@ USER_AGENT = f"Mozilla/5.0 (compatible; {USER_AGENT_NAME}/1.0; personal news rea
 
 # Anything with fewer characters is a teaser rather than a full article.
 SHORTEST_ARTICLE = 1_200
+# In characters, more than an hour of reading. A longer one would be slow to open on a phone.
+LONGEST_ARTICLE = 100_000
 
 # TLDR links here to a page about a paper, not to the paper itself.
 SITES_WITHOUT_ARTICLES = {"arxiv.org"}
