@@ -1,18 +1,18 @@
 [
   {
     "name": "Astra",
-    "stories": 12,
-    "mentions": 26
+    "stories": 13,
+    "mentions": 29
   },
   {
     "name": "Apache",
-    "stories": 8,
-    "mentions": 12
+    "stories": 9,
+    "mentions": 13
   },
   {
     "name": "Tesla",
-    "stories": 7,
-    "mentions": 17
+    "stories": 8,
+    "mentions": 20
   },
   {
     "name": "Glimmer",
@@ -20,14 +20,44 @@
     "mentions": 25
   },
   {
-    "name": "Musk",
-    "stories": 4,
-    "mentions": 15
+    "name": "MLA",
+    "stories": 6,
+    "mentions": 19
   },
   {
     "name": "ARR",
+    "stories": 5,
+    "mentions": 16
+  },
+  {
+    "name": "Jacobian",
+    "stories": 5,
+    "mentions": 8
+  },
+  {
+    "name": "MiB",
+    "stories": 5,
+    "mentions": 7
+  },
+  {
+    "name": "Ubuntu",
+    "stories": 5,
+    "mentions": 6
+  },
+  {
+    "name": "TRACE Act",
+    "stories": 5,
+    "mentions": 5
+  },
+  {
+    "name": "HTML",
     "stories": 4,
-    "mentions": 14
+    "mentions": 33
+  },
+  {
+    "name": "Musk",
+    "stories": 4,
+    "mentions": 15
   },
   {
     "name": "AA-Omniscience",
@@ -40,17 +70,32 @@
     "mentions": 11
   },
   {
+    "name": "MFU",
+    "stories": 4,
+    "mentions": 10
+  },
+  {
     "name": "AA-Briefcase",
     "stories": 4,
     "mentions": 9
   },
   {
-    "name": "ICLR",
+    "name": "NVMe",
+    "stories": 4,
+    "mentions": 9
+  },
+  {
+    "name": "ModelScope",
+    "stories": 4,
+    "mentions": 8
+  },
+  {
+    "name": "Gated DeltaNet",
     "stories": 4,
     "mentions": 7
   },
   {
-    "name": "Jacobian",
+    "name": "ICLR",
     "stories": 4,
     "mentions": 7
   },
@@ -65,17 +110,17 @@
     "mentions": 5
   },
   {
+    "name": "KYC",
+    "stories": 4,
+    "mentions": 5
+  },
+  {
     "name": "WebDev",
     "stories": 4,
     "mentions": 5
   },
   {
-    "name": "MLA",
-    "stories": 4,
-    "mentions": 4
-  },
-  {
-    "name": "MiB",
+    "name": "Intel",
     "stories": 4,
     "mentions": 4
   },
@@ -90,12 +135,12 @@
     "mentions": 4
   },
   {
-    "name": "TRACE Act",
+    "name": "Turing",
     "stories": 4,
     "mentions": 4
   },
   {
-    "name": "Turing",
+    "name": "WebAssembly",
     "stories": 4,
     "mentions": 4
   },
@@ -120,22 +165,27 @@
     "mentions": 13
   },
   {
+    "name": "UTC",
+    "stories": 3,
+    "mentions": 13
+  },
+  {
+    "name": "Goodfire",
+    "stories": 3,
+    "mentions": 11
+  },
+  {
+    "name": "DRAM",
+    "stories": 3,
+    "mentions": 8
+  },
+  {
     "name": "DeClaude",
     "stories": 3,
     "mentions": 8
   },
   {
     "name": "Gaussian",
-    "stories": 3,
-    "mentions": 8
-  },
-  {
-    "name": "NVMe",
-    "stories": 3,
-    "mentions": 8
-  },
-  {
-    "name": "WildVariable",
     "stories": 3,
     "mentions": 8
   },
@@ -170,7 +220,7 @@
     "mentions": 6
   },
   {
-    "name": "ModelScope",
+    "name": "RLVR",
     "stories": 3,
     "mentions": 6
   },
@@ -190,7 +240,17 @@
     "mentions": 5
   },
   {
+    "name": "CEOs",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
     "name": "DNS",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "Engram",
     "stories": 3,
     "mentions": 5
   },
@@ -210,11 +270,6 @@
     "mentions": 5
   },
   {
-    "name": "Gated DeltaNet",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
     "name": "GergelyOrosz",
     "stories": 3,
     "mentions": 5
@@ -225,12 +280,17 @@
     "mentions": 5
   },
   {
-    "name": "LiteLoaderCC",
+    "name": "KiB",
     "stories": 3,
     "mentions": 5
   },
   {
-    "name": "MFU",
+    "name": "Language Models",
+    "stories": 3,
+    "mentions": 5
+  },
+  {
+    "name": "LiteLoaderCC",
     "stories": 3,
     "mentions": 5
   },
@@ -238,65 +298,5 @@
     "name": "Q8_0",
     "stories": 3,
     "mentions": 5
-  },
-  {
-    "name": "Spark",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "TruthBenchmark",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "AI Mode",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "AutomationBench",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Code Review",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "ComfyUI",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Dario",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "FlashAttention",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "GDM",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "GoodfireAI",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "Harvey",
-    "stories": 3,
-    "mentions": 4
-  },
-  {
-    "name": "IQ1_M",
-    "stories": 3,
-    "mentions": 4
   }
 ]

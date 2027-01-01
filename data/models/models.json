@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "groups": [
     {
       "id": "coding",
@@ -46,7 +46,7 @@
           "name": "Qwen4-Max",
           "company": "alibaba",
           "is_open": false,
-          "score": 48,
+          "score": 49,
           "tests": 2
         },
         {
@@ -677,19 +677,19 @@
     },
     {
       "date": "2026-12-21",
-      "name": "Claude Opus 5.6",
-      "company": "anthropic",
-      "is_open": false,
-      "read_price": 4.0,
-      "written_price": 20.0
-    },
-    {
-      "date": "2026-12-21",
       "name": "Claude Sonnet 5.6",
       "company": "anthropic",
       "is_open": false,
       "read_price": 2.0,
       "written_price": 10.0
+    },
+    {
+      "date": "2026-12-21",
+      "name": "Claude Opus 5.6",
+      "company": "anthropic",
+      "is_open": false,
+      "read_price": 4.0,
+      "written_price": 20.0
     },
     {
       "date": "2026-12-18",
