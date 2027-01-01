@@ -186,6 +186,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "ByteDance",
+    "kind": "company",
+    "finds": ["ByteDance"],
+    "explains": "The Beijing company that owns TikTok and Douyin. It also makes the Doubao AI assistant and the Seed models behind it.",
+    "checked": "2027-01-01"
+  },
+  {
     "name": "Chain of thought",
     "kind": "term",
     "finds": ["chain of thought", "chain-of-thought", "CoT"],
@@ -612,6 +619,13 @@
     "checked": "2026-12-28"
   },
   {
+    "name": "Huawei Ascend",
+    "kind": "product",
+    "finds": ["Huawei Ascend", "Ascend 910", "Ascend 950"],
+    "explains": "Huawei’s family of AI chips, its main alternative to Nvidia’s. U.S. sanctions limit how advanced they can be, so Huawei links many into large systems.",
+    "checked": "2027-01-01"
+  },
+  {
     "name": "Hugging Face",
     "kind": "company",
     "finds": ["Hugging Face"],
@@ -885,6 +899,13 @@
     "isFamiliar": true,
     "explains": "Designs most of the chips used to train and run advanced AI, so its supply and prices affect nearly every AI company.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "NVIDIA Dynamo",
+    "kind": "product",
+    "finds": ["NVIDIA Dynamo", "Dynamo 1.0"],
+    "explains": "NVIDIA’s open-source software for running AI models across many chips at once. It splits each answer’s work across separate chips to speed it up.",
+    "checked": "2027-01-01"
   },
   {
     "name": "OCR",
@@ -1336,6 +1357,13 @@
     "finds": ["TTS", "text-to-speech", "text to speech"],
     "explains": "Software that turns written text into spoken audio. Modern versions use AI to make the voice sound natural, with pauses and emphasis.",
     "checked": "2026-12-31"
+  },
+  {
+    "name": "UK AI Security Institute",
+    "kind": "company",
+    "finds": ["UK AI Security Institute", "AI Security Institute", "UK AI Security"],
+    "explains": "UK government body that studies and tests advanced AI for risks. Set up in 2023 as the AI Safety Institute and renamed in 2025 to cover security.",
+    "checked": "2027-01-01"
   },
   {
     "name": "UncheatableEval",
