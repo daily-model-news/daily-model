@@ -122,6 +122,13 @@
     "checked": "2026-12-27"
   },
   {
+    "name": "ASI",
+    "kind": "term",
+    "finds": ["ASI", "artificial superintelligence"],
+    "explains": "Artificial superintelligence: a hypothetical AI that would surpass humans in nearly every field. It does not exist yet, and it is a central topic in AI safety debates.",
+    "checked": "2026-12-31"
+  },
+  {
     "name": "ASML",
     "kind": "company",
     "finds": ["ASML"],
@@ -177,6 +184,13 @@
     "finds": ["Blender"],
     "explains": "A popular free program for making 3D pictures and animation.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "ByteDance",
+    "kind": "company",
+    "finds": ["ByteDance"],
+    "explains": "The Beijing company that owns TikTok and Douyin. It also makes the Doubao AI assistant and the Seed models behind it.",
+    "checked": "2027-01-01"
   },
   {
     "name": "Chain of thought",
@@ -508,7 +522,7 @@
   {
     "name": "Google DeepMind",
     "kind": "company",
-    "finds": ["Google DeepMind", "DeepMind"],
+    "finds": ["Google DeepMind", "DeepMind", "GDM"],
     "explains": "Google’s main AI lab, which makes Gemini. It is also known for AlphaGo and AlphaFold.",
     "checked": "2026-12-24"
   },
@@ -603,6 +617,13 @@
     "finds": ["Hopper", "Nvidia Hopper"],
     "explains": "Nvidia's chip design from 2022, behind the H100 graphics chip that many AI labs used to train and run their models.",
     "checked": "2026-12-28"
+  },
+  {
+    "name": "Huawei Ascend",
+    "kind": "product",
+    "finds": ["Huawei Ascend", "Ascend 910", "Ascend 950"],
+    "explains": "Huawei’s family of AI chips, its main alternative to Nvidia’s. U.S. sanctions limit how advanced they can be, so Huawei links many into large systems.",
+    "checked": "2027-01-01"
   },
   {
     "name": "Hugging Face",
@@ -723,6 +744,13 @@
     "finds": ["Legora"],
     "explains": "A startup that makes AI software for lawyers. Harvey is its best-known rival.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "LessWrong",
+    "kind": "topic",
+    "finds": ["LessWrong"],
+    "explains": "A community blog and forum founded in 2009 to improve clear thinking and decision-making. It is also a major meeting place for AI safety discussion.",
+    "checked": "2026-12-31"
   },
   {
     "name": "LFM",
@@ -871,6 +899,13 @@
     "isFamiliar": true,
     "explains": "Designs most of the chips used to train and run advanced AI, so its supply and prices affect nearly every AI company.",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "NVIDIA Dynamo",
+    "kind": "product",
+    "finds": ["NVIDIA Dynamo", "Dynamo 1.0"],
+    "explains": "NVIDIA’s open-source software for running AI models across many chips at once. It splits each answer’s work across separate chips to speed it up.",
+    "checked": "2027-01-01"
   },
   {
     "name": "OCR",
@@ -1274,6 +1309,13 @@
     "checked": "2026-12-24"
   },
   {
+    "name": "TML",
+    "kind": "company",
+    "finds": ["TML", "Thinking Machines Lab"],
+    "explains": "Thinking Machines Lab, an AI research and product company founded in 2025 by former OpenAI CTO Mira Murati. It builds tools for customizing and studying AI models.",
+    "checked": "2026-12-31"
+  },
+  {
     "name": "TML-Honeypot",
     "kind": "product",
     "finds": ["TML-Honeypot"],
@@ -1315,6 +1357,13 @@
     "finds": ["TTS", "text-to-speech", "text to speech"],
     "explains": "Software that turns written text into spoken audio. Modern versions use AI to make the voice sound natural, with pauses and emphasis.",
     "checked": "2026-12-31"
+  },
+  {
+    "name": "UK AI Security Institute",
+    "kind": "company",
+    "finds": ["UK AI Security Institute", "AI Security Institute", "UK AI Security"],
+    "explains": "UK government body that studies and tests advanced AI for risks. Set up in 2023 as the AI Safety Institute and renamed in 2025 to cover security.",
+    "checked": "2027-01-01"
   },
   {
     "name": "UncheatableEval",
