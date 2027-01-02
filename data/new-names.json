@@ -140,6 +140,11 @@
     "mentions": 4
   },
   {
+    "name": "URLs",
+    "stories": 4,
+    "mentions": 4
+  },
+  {
     "name": "WebAssembly",
     "stories": 4,
     "mentions": 4
@@ -291,11 +296,6 @@
   },
   {
     "name": "LiteLoaderCC",
-    "stories": 3,
-    "mentions": 5
-  },
-  {
-    "name": "Q8_0",
     "stories": 3,
     "mentions": 5
   }
